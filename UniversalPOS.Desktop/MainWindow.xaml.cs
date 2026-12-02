@@ -38,7 +38,11 @@ namespace UniversalPOS.Desktop
             new("Reports", "Chart", "التقارير", "Reports"),
             new("Settings", "Settings", "الإعدادات", "Settings"),
             new("Suppliers", "Truck", "الموردين", "Suppliers", true),
-            new("Inventory", "Inventory", "المخزون والجرد", "Inventory & stocktaking", true),
+            new("SupplierAccounts", "Truck", "حسابات الموردين", "Supplier accounts", true),
+            new("Inventory", "Inventory", "المخزون", "Inventory", true),
+            new("InventoryCount", "Check", "الجرد", "Inventory count", true),
+            new("Batches", "Inventory", "التشغيلات والصلاحية", "Batches & expiry", true),
+            new("Expiry", "Bell", "الصلاحية والتنبيهات", "Expiry & alerts", true),
             new("StockMovements", "Swap", "حركات المخزون", "Stock movements", true),
             new("Shifts", "Clock", "الورديات والعهدة", "Shifts & cash", true),
             new("Returns", "Return", "المرتجعات", "Returns", true),
@@ -46,10 +50,15 @@ namespace UniversalPOS.Desktop
             new("Accounts", "Account", "حسابات الدخول", "Login accounts", true),
         };
 
+        /// <summary>The sidebar of a cashier, in this exact order. Only the entries the cashier may open are shown.</summary>
+        private static readonly string[] CashierOrder =
+        {
+            "Sales", "Products", "Purchases", "Inventory", "InventoryCount", "StockMovements", "Shifts", "Returns"
+        };
+
         private readonly CurrentUserSession _session;
         private readonly PermissionChecker _permissionChecker;
         private readonly Dictionary<string, Button> _navButtons = new();
-        private IServiceScope? _pageScope;
         private string _currentKey = "Home";
         private bool _ready;
 
@@ -59,18 +68,19 @@ namespace UniversalPOS.Desktop
             _session = App.Services.GetRequiredService<CurrentUserSession>();
             _permissionChecker = App.Services.GetRequiredService<PermissionChecker>();
             Loaded += MainWindow_Loaded;
-            Closed += (_, _) => { _pageScope?.Dispose(); _pageScope = null; };
         }
 
         private bool IsAdmin => _session.Roles.Contains("Admin", StringComparer.OrdinalIgnoreCase);
         private bool IsCashier => _session.Roles.Contains("Cashier", StringComparer.OrdinalIgnoreCase);
+        /// <summary>A user whose only role is Cashier gets the cashier sidebar. Admin, Manager and Accountant keep the menu their permissions give.</summary>
+        private bool CashierLayout => _session.Roles.Count > 0 && _session.Roles.All(r => string.Equals(r, "Cashier", StringComparison.OrdinalIgnoreCase));
         private static string T(string arabic, string english) => UiKit.T(arabic, english);
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             if (!_session.IsAuthenticated)
             {
-                MessageBox.Show(T("يجب تسجيل الدخول أولاً.", "Please sign in first."), T("تسجيل الدخول", "Sign in"),
+                MessageBox.Show(AppLanguage.R("Main_PleaseSignInFirst"), AppLanguage.R("Main_SignIn"),
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 Close();
                 return;
@@ -78,15 +88,34 @@ namespace UniversalPOS.Desktop
 
             _ready = true;
             BuildChrome();
-            Navigate("Home");
+
+            if (CashierLayout)
+            {
+                // Sales is the first screen of a cashier; the home page stays behind it as the background.
+                ShowPage("Home");
+                _currentKey = "Sales";
+                HighlightNav();
+                Navigate("Sales");
+            }
+            else
+            {
+                Navigate("Home");
+            }
+
+            // A saved dark preference is applied as soon as the shell is shown.
+            if (AppearanceManager.Current.IsDark)
+                Dispatcher.BeginInvoke(new Action(() => AppearanceManager.Current.ApplyThemeTo(this)), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
-        /// <summary>Called by AppearanceManager when the language changes. The new shell is light-only, so the theme is ignored.</summary>
+        /// <summary>Called by AppearanceManager when the language or the theme changes. The chrome and the current page are rebuilt
+        /// with the light palette, then re-coloured for the dark theme once they are laid out.</summary>
         public void ApplyGlobalPreferences(string language, string theme)
         {
             if (!_ready) return;
             BuildChrome();
             ShowPage(_currentKey);
+            // Always applied (light too): it restores the window-level colours that a previous dark pass changed.
+            Dispatcher.BeginInvoke(new Action(() => AppearanceManager.Current.ApplyThemeTo(this)), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private bool Can(params string[] codes)
@@ -96,21 +125,30 @@ namespace UniversalPOS.Desktop
             return codes.Any(code => _permissionChecker.HasPermission(code));
         }
 
+        // Uses the real permission codes (PermissionCodes). Admin passes every check inside Can().
         private bool Allowed(string key) => key switch
         {
             "Home" or "Settings" => true,
             "Employees" => Can(PermissionCodes.Employees.View, PermissionCodes.Users.View),
             // Cashiers only see the low-stock list under "Products", as before.
-            "Products" => IsCashier || Can("Products.View", "Products.Create", "Products.Update"),
-            "Purchases" or "Suppliers" => Can("Purchases.View", "Purchases.Create", "Suppliers.View", "SupplierPayments.View"),
+            "Products" => IsCashier || Can(PermissionCodes.Products.View, PermissionCodes.Categories.View),
+            "Purchases" => Can(PermissionCodes.Purchases.View, PermissionCodes.Purchases.Create),
+            "Suppliers" => Can(PermissionCodes.Suppliers.View, PermissionCodes.SupplierPayments.View),
+            "SupplierAccounts" => Can(PermissionCodes.SupplierBalances.View),
             // Current approved cashier policy: sales and returns are always available to Cashier accounts.
-            "Sales" => IsCashier || Can("Sales.View", "Sales.Create", "Sales.CreateSale"),
-            "Returns" => IsCashier || Can("Returns.View", "Returns.Create", "Returns.Process"),
-            "Reports" => Can("Reports.View", "Reports.Sales", "Reports.Inventory"),
-            "Inventory" or "StockMovements" => Can("Inventory.View", "Inventory.Adjust", "Inventory.Manage"),
-            "Shifts" => Can("Shifts.View", "Shifts.Open", "Shifts.Close", "CashShifts.View", "CashShifts.Open"),
-            "Roles" => Can("Roles.View", "Roles.Manage", "Permissions.View"),
-            "Accounts" => Can("Users.View", "Users.Create", "Users.Manage"),
+            "Sales" => IsCashier || Can(PermissionCodes.Sales.View, PermissionCodes.Sales.Create),
+            "Returns" => IsCashier || Can(PermissionCodes.Returns.View, PermissionCodes.Returns.Create),
+            "Reports" => Can(PermissionCodes.Reports.Sales, PermissionCodes.Reports.Payments, PermissionCodes.Reports.Returns,
+                PermissionCodes.Reports.Shifts, PermissionCodes.Reports.Inventory, PermissionCodes.Reports.Purchases,
+                PermissionCodes.Reports.Profit),
+            "Inventory" or "StockMovements" => Can(PermissionCodes.Inventory.ViewBalances, PermissionCodes.Inventory.ViewMovements,
+                PermissionCodes.Inventory.CountStock, PermissionCodes.Inventory.AdjustStock),
+            "InventoryCount" => Can(PermissionCodes.Inventory.CountStock, PermissionCodes.Inventory.ApproveCount),
+            "Batches" => Can(PermissionCodes.Inventory.ViewBalances),
+            "Expiry" => Can(PermissionCodes.Inventory.ViewBalances),
+            "Shifts" => Can(PermissionCodes.Shifts.ViewOwn, PermissionCodes.Shifts.ViewAll, PermissionCodes.Shifts.Open, PermissionCodes.Shifts.Close),
+            "Roles" => Can(PermissionCodes.Roles.View, PermissionCodes.Roles.ManagePermissions),
+            "Accounts" => Can(PermissionCodes.Users.View),
             _ => false
         };
 
@@ -118,7 +156,9 @@ namespace UniversalPOS.Desktop
 
         private void BuildChrome()
         {
-            var direction = LocalizationManager.Current.FlowDirection;
+            var direction = AppLanguage.Direction;
+            FlowDirection = direction;
+            RootGrid.FlowDirection = direction;      // column 0 (the sidebar) is on the right in Arabic and on the left in English
             ContentRoot.FlowDirection = direction;
             SidebarBorder.FlowDirection = direction;
             Title = "NexusPOS";
@@ -130,13 +170,12 @@ namespace UniversalPOS.Desktop
         private void BuildBrand()
         {
             BrandPanel.Children.Clear();
-            var logo = new Border
+            // The same emblem file that is used for the application icon; it never changes with the language or theme.
+            BrandPanel.Children.Add(new Image
             {
-                Width = 38, Height = 38, CornerRadius = new CornerRadius(10),
-                Background = new LinearGradientBrush(UiKit.B("#1A8CFF").Color, UiKit.B("#0A5FD6").Color, 45),
-                Child = new TextBlock { Text = "N", Foreground = Brushes.White, FontSize = 22, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
-            };
-            BrandPanel.Children.Add(logo);
+                Source = BrandAssets.Emblem, Width = 44, Height = 44, Stretch = Stretch.Uniform,
+                VerticalAlignment = VerticalAlignment.Center
+            });
             BrandPanel.Children.Add(new TextBlock
             {
                 Text = "NexusPOS", Foreground = Brushes.White, FontSize = 22, FontWeight = FontWeights.Bold,
@@ -150,17 +189,22 @@ namespace UniversalPOS.Desktop
             SidebarFooter.Children.Clear();
             _navButtons.Clear();
 
+            bool cashierLayout = CashierLayout;
+            IEnumerable<NavItem> items = cashierLayout
+                ? CashierOrder.Select(key => NavItems.First(n => n.Key == key))
+                : NavItems;
+
             bool extrasHeaderAdded = false;
-            foreach (var item in NavItems)
+            foreach (var item in items)
             {
                 if (!Allowed(item.Key)) continue;
-                if (item.Extra && !extrasHeaderAdded)
+                if (!cashierLayout && item.Extra && !extrasHeaderAdded)
                 {
                     extrasHeaderAdded = true;
                     NavPanel.Children.Add(new Border { Height = 1, Background = UiKit.B("#1D4575"), Margin = new Thickness(6, 12, 6, 8) });
                     NavPanel.Children.Add(new TextBlock
                     {
-                        Text = T("أقسام إضافية", "More sections"), Foreground = UiKit.B("#8FB0D8"), FontSize = 11,
+                        Text = AppLanguage.R("Main_MoreSections"), Foreground = UiKit.B("#8FB0D8"), FontSize = 11,
                         Margin = new Thickness(10, 0, 0, 6)
                     });
                 }
@@ -171,7 +215,7 @@ namespace UniversalPOS.Desktop
                 NavPanel.Children.Add(button);
             }
 
-            var logout = NavButton("Logout", T("تسجيل الخروج", "Sign out"), UiKit.B("#F4B6B6"));
+            var logout = NavButton("Logout", AppLanguage.R("Main_SignOut"), UiKit.B("#F4B6B6"));
             logout.Click += (_, _) => Logout();
             SidebarFooter.Children.Add(new Border { Height = 1, Background = UiKit.B("#1D4575"), Margin = new Thickness(6, 0, 6, 8) });
             SidebarFooter.Children.Add(logout);
@@ -220,25 +264,49 @@ namespace UniversalPOS.Desktop
             {
                 Style = (Style)System.Windows.Application.Current.FindResource("ShellButton"), Background = Brushes.Transparent, BorderBrush = Brushes.Transparent,
                 Width = 40, Height = 40, Padding = new Thickness(0), Margin = new Thickness(22, 0, 0, 0),
-                ToolTip = T("الأصناف منخفضة المخزون", "Low-stock items"), Content = UiKit.Icon("Bell", 22, UiKit.B("#0A74F0"))
+                ToolTip = AppLanguage.R("Main_LowStockItems"), Content = UiKit.Icon("Bell", 22, UiKit.B("#0A74F0"))
             };
-            bell.Click += (_, _) => { if (Allowed("Inventory") || IsCashier) ShowSection("LowStock", T("الأصناف منخفضة المخزون", "Low-stock products")); };
+            bell.Click += (_, _) => { if (Allowed("Inventory") || IsCashier) ShowSection("LowStock", AppLanguage.R("Main_LowStockProducts")); };
 
             user.Children.Add(avatar); user.Children.Add(texts); user.Children.Add(bell);
             grid.Children.Add(user);
 
             // Language switch, same choices as the sign-in screen; the preference is saved and shared by both.
             var language = BuildLanguageSwitch();
-            language.HorizontalAlignment = HorizontalAlignment.Right;
-            language.VerticalAlignment = VerticalAlignment.Center;
-            grid.Children.Add(language);
+            var theme = BuildThemeSwitch();
+            theme.Margin = new Thickness(0, 0, 10, 0);
+            var switches = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+            switches.Children.Add(theme);
+            switches.Children.Add(language);
+            grid.Children.Add(switches);
 
             HeaderBorder.Child = grid;
         }
 
+        /// <summary>Light / Dark switch next to the language selector. The label is localized and shows the mode a click switches to.</summary>
+        private FrameworkElement BuildThemeSwitch()
+        {
+            bool dark = AppearanceManager.Current.IsDark;
+            var content = new StackPanel { Orientation = Orientation.Horizontal };
+            content.Children.Add(UiKit.Icon(dark ? "Sun" : "Moon", 20, UiKit.B("#0B5FCC")));
+            content.Children.Add(new TextBlock
+            {
+                Text = AppLanguage.R(dark ? "Main_ThemeToLight" : "Main_ThemeToDark"), Margin = new Thickness(8, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center, FontWeight = FontWeights.SemiBold, Foreground = UiKit.Ink
+            });
+            var button = new Button
+            {
+                Style = (Style)System.Windows.Application.Current.FindResource("ShellButton"), Background = Brushes.White, BorderBrush = UiKit.B("#D3E2F5"),
+                Foreground = UiKit.Ink, Height = 40, Padding = new Thickness(12, 0, 12, 0),
+                ToolTip = AppLanguage.R("Main_ChangeTheme"), Content = content
+            };
+            button.Click += (_, _) => AppearanceManager.Current.SetTheme(dark ? "Light" : "Dark");   // saved, then every open window is refreshed
+            return button;
+        }
+
         private FrameworkElement BuildLanguageSwitch()
         {
-            bool arabic = UiKit.IsArabic;
+            bool arabic = AppLanguage.IsArabic;
             var host = new Grid();
 
             var content = new StackPanel { Orientation = Orientation.Horizontal };
@@ -254,7 +322,7 @@ namespace UniversalPOS.Desktop
             {
                 Style = (Style)System.Windows.Application.Current.FindResource("ShellButton"), Background = Brushes.White, BorderBrush = UiKit.B("#D3E2F5"),
                 Foreground = UiKit.Ink, Height = 40, Padding = new Thickness(12, 0, 12, 0),
-                ToolTip = T("تغيير اللغة", "Change language"), Content = content
+                ToolTip = AppLanguage.R("Main_ChangeLanguage"), Content = content
             };
 
             var popup = new Popup
@@ -262,7 +330,7 @@ namespace UniversalPOS.Desktop
                 PlacementTarget = button, Placement = PlacementMode.Bottom, StaysOpen = false,
                 AllowsTransparency = true, PopupAnimation = PopupAnimation.Fade
             };
-            var menu = new StackPanel { FlowDirection = LocalizationManager.Current.FlowDirection };
+            var menu = new StackPanel { FlowDirection = AppLanguage.Direction };
             menu.Children.Add(LanguageOption("العربية", "ar", arabic, popup));
             menu.Children.Add(LanguageOption("English", "en", !arabic, popup));
             popup.Child = new Border
@@ -281,13 +349,15 @@ namespace UniversalPOS.Desktop
         private static Button LanguageOption(string text, string code, bool selected, Popup popup)
         {
             var row = new Grid { MinWidth = 150 };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(26) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            row.Children.Add(new TextBlock { Text = text, FontWeight = FontWeights.SemiBold, Foreground = UiKit.Ink, VerticalAlignment = VerticalAlignment.Center });
             var check = UiKit.Icon("Check", 18, UiKit.Blue);
-            check.Visibility = selected ? Visibility.Visible : Visibility.Hidden;
-            Grid.SetColumn(check, 1);
+            check.Visibility = selected ? Visibility.Visible : Visibility.Hidden;   // selected == the language that is actually active
+            check.HorizontalAlignment = HorizontalAlignment.Left;
             row.Children.Add(check);
+            var label = new TextBlock { Text = text, FontWeight = FontWeights.SemiBold, Foreground = UiKit.Ink, VerticalAlignment = VerticalAlignment.Center };
+            Grid.SetColumn(label, 1);
+            row.Children.Add(label);
 
             var option = new Button
             {
@@ -311,30 +381,118 @@ namespace UniversalPOS.Desktop
 
             switch (key)
             {
-                case "Sales": OpenDialog(T("تعذر فتح شاشة المبيعات", "Could not open Sales"), () => ShowDialogWindow(App.Services.GetRequiredService<SalesWindow>())); return;
-                case "Returns": OpenDialog(T("تعذر فتح شاشة المرتجعات", "Could not open Returns"), () => ShowDialogWindow(App.Services.GetRequiredService<ReturnsWindow>())); return;
-                case "Roles": OpenDialog(T("تعذر فتح شاشة الأدوار", "Could not open Roles"), OpenRoles); return;
-                case "Accounts": OpenDialog(T("تعذر فتح حسابات الدخول", "Could not open login accounts"), () =>
-                    ShowDialogWindow(new UserAccountsWindow(App.Services.GetRequiredService<UserAccountManagementService>(), _permissionChecker))); return;
+                // Each of these is its own window (not modal, so the main window stays usable) and exists only once.
+                case "Sales": OpenSingle("Sales", AppLanguage.R("Main_CouldNotOpenSales"), () => App.Services.GetRequiredService<SalesWindow>()); return;
+                case "InventoryCount": OpenSingle("InventoryCount", AppLanguage.R("Main_CouldNotOpenInventoryCount"), () => new StockCountsWindow()); return;
+                case "Returns": OpenSingle("Returns", AppLanguage.R("Main_CouldNotOpenReturns"), () => new SaleReturnWindow()); return;
+                case "Roles": OpenRoles(); return;
+                case "Accounts": OpenSingle("Accounts", AppLanguage.R("Main_CouldNotOpenLoginAccounts"), () => new AccountsManagementWindow()); return;
             }
+
+            if (IsModuleKey(key)) { OpenModule(key); return; }
 
             _currentKey = key;
             HighlightNav();
             ShowPage(key);
         }
 
-        private void ShowDialogWindow(Window window)
+        // ------------------------------------------------------------------ module windows
+
+        private readonly Dictionary<string, ModuleWindow> _moduleWindows = new();
+
+        /// <summary>Screens that open in their own window. Home and Settings stay inside the main window.</summary>
+        private static bool IsModuleKey(string key) => key is "Employees" or "Products" or "Purchases" or "Reports" or "Suppliers"
+            or "Inventory" or "StockMovements" or "Shifts" or "LowStock" or "Batches" or "Expiry" or "SupplierAccounts";
+
+        private string ModuleTitle(string key)
         {
-            window.Owner = this;
-            window.ShowDialog();
+            if (key == "LowStock") return AppLanguage.R("Main_LowStockProducts");
+            var item = NavItems.First(n => n.Key == key);
+            return "NexusPOS - " + T(item.Arabic, item.English);
+        }
+
+        private void OpenModule(string key)
+        {
+            // Never a second copy of the same screen: bring the open one to the front.
+            if (_moduleWindows.TryGetValue(key, out var open))
+            {
+                if (open.WindowState == WindowState.Minimized) open.WindowState = WindowState.Normal;
+                open.Activate();
+                return;
+            }
+
+            OpenDialog(AppLanguage.R("Main_CouldNotOpenScreen"), () =>
+            {
+                var window = new ModuleWindow(key, () => ModuleTitle(key), scope => BuildModulePage(key, scope)) { Owner = this };
+                window.Closed += (_, _) => _moduleWindows.Remove(key);
+                _moduleWindows[key] = window;
+                window.Show();
+            });
+        }
+
+        private UIElement BuildModulePage(string key, IServiceScope scope)
+        {
+            AppDbContext Db() => scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            return key switch
+            {
+                "Employees" => new EmployeesPage(scope.ServiceProvider.GetRequiredService<EmployeeService>(), _permissionChecker),
+                "Products" when IsCashier => new InventoryPage(Db(), lowStockOnly: true, title: AppLanguage.R("Main_LowStockProducts_2")),
+                "Products" => new ProductsPage(Db()),
+                "Purchases" => new PurchasesPage(),
+                "Reports" => new ReportsPage(Db()),
+                "Suppliers" => Api.ApiMode.IsEnabled
+                    ? new SuppliersApiPage(Can(PermissionCodes.Suppliers.Create), Can(PermissionCodes.Suppliers.Edit), Can(PermissionCodes.Suppliers.Deactivate))
+                    : new SuppliersPage(Db(), Can(PermissionCodes.Suppliers.Create), Can(PermissionCodes.Suppliers.Edit), Can(PermissionCodes.Suppliers.Deactivate)),
+                "Inventory" => new InventoryPage(Db()),
+                "StockMovements" => new StockMovementsPage(Db()),
+                "Batches" => new BatchesPage(scope.ServiceProvider.GetRequiredService<UniversalPOS.Application.Batches.BatchTrackingService>(), scope.ServiceProvider.GetRequiredService<UniversalPOS.Application.Batches.BatchReceiptService>(), Can(PermissionCodes.Inventory.ViewCost)),
+                "Expiry" => new ExpiryPage(scope.ServiceProvider.GetRequiredService<UniversalPOS.Application.Batches.ExpiryReportService>(), scope.ServiceProvider.GetRequiredService<UniversalPOS.Application.Settings.SettingsService>(), Can(PermissionCodes.Settings.Manage)),
+                "SupplierAccounts" => new SupplierAccountsPage(scope.ServiceProvider.GetRequiredService<UniversalPOS.Application.Suppliers.SupplierAccountService>(), scope.ServiceProvider.GetRequiredService<UniversalPOS.Application.Suppliers.PurchaseReturnService>()),
+                "Shifts" => new ShiftsPage(),
+                "LowStock" => new InventoryPage(Db(), lowStockOnly: true, title: AppLanguage.R("Main_LowStockProducts")),
+                _ => throw new InvalidOperationException("Unknown module: " + key)
+            };
+        }
+
+        private readonly Dictionary<string, Window> _singleWindows = new();
+
+        /// <summary>Shows a window next to the main window, once: asking again brings the open one to the front.</summary>
+        private void OpenSingle(string key, string errorTitle, Func<Window> create, Action? afterClosed = null)
+        {
+            if (_singleWindows.TryGetValue(key, out var open))
+            {
+                if (open.WindowState == WindowState.Minimized) open.WindowState = WindowState.Normal;
+                open.Activate();
+                return;
+            }
+
+            OpenDialog(errorTitle, () =>
+            {
+                var window = create();
+                window.Owner = this;
+                window.Closed += (_, _) => { _singleWindows.Remove(key); afterClosed?.Invoke(); };
+                _singleWindows[key] = window;
+                window.Show();
+            });
         }
 
         private void OpenRoles()
         {
-            // The roles screen works on its own DbContext, disposed together with the dialog.
-            using var scope = App.Services.CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            ShowDialogWindow(new RolePermissionsWindow(new RolePermissionManagementService(db, _session)));
+            if (Api.ApiMode.IsEnabled)
+            {
+                // The server decides who may manage which role; nothing here touches the database.
+                OpenSingle("Roles", AppLanguage.R("Main_CouldNotOpenRoles"), () => new RolePermissionsWindow(new Api.ApiRolePermissionGateway()));
+                return;
+            }
+
+            // The roles screen works on its own DbContext; it lives as long as the window and is released when it closes.
+            IServiceScope? scope = null;
+            OpenSingle("Roles", AppLanguage.R("Main_CouldNotOpenRoles"), () =>
+            {
+                scope = App.Services.CreateScope();
+                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                return new RolePermissionsWindow(new Api.DirectRolePermissionGateway(new RolePermissionManagementService(db, _session)));
+            }, () => scope?.Dispose());
         }
 
         private void OpenDialog(string errorTitle, Action open)
@@ -346,26 +504,14 @@ namespace UniversalPOS.Desktop
             }
         }
 
+        /// <summary>Only the screens that live inside the main window (Home and Settings); every module has its own window.</summary>
         private void ShowPage(string key)
         {
-            var oldScope = _pageScope;
-            _pageScope = null;
             try
             {
                 UIElement page = key switch
                 {
-                    "Home" => new HomePage(_session.DisplayName ?? string.Empty, HomeTiles()),
-                    "Employees" => new EmployeesPage(App.Services.GetRequiredService<EmployeeService>(), _permissionChecker),
-                    "Products" when IsCashier => SectionPage("LowStock", T("المنتجات القريبة من النفاد", "Low-stock products")),
-                    "Products" => new ProductsPage(NewScopeDb()),
-                    "Purchases" => new PurchasesPage(NewScopeDb()),
-                    "Reports" => new ReportsPage(NewScopeDb()),
                     "Settings" => new SettingsPage(_session, ShowMyPermissions),
-                    "Suppliers" => SectionPage("Suppliers", T("الموردون", "Suppliers")),
-                    "Inventory" => SectionPage("Inventory", T("المخزون والجرد", "Inventory & stocktaking")),
-                    "StockMovements" => SectionPage("StockMovements", T("حركات المخزون", "Stock movements")),
-                    "Shifts" => SectionPage("Shifts", T("الورديات والعهدة", "Shifts & cash")),
-                    "LowStock" => SectionPage("LowStock", T("الأصناف منخفضة المخزون", "Low-stock products")),
                     _ => new HomePage(_session.DisplayName ?? string.Empty, HomeTiles())
                 };
                 PageHost.Content = page;
@@ -379,32 +525,9 @@ namespace UniversalPOS.Desktop
                     TextWrapping = TextWrapping.Wrap, Margin = new Thickness(8)
                 };
             }
-            finally
-            {
-                oldScope?.Dispose();   // release the previous screen's DbContext after the new page replaced it
-            }
         }
 
-        private AppDbContext NewScopeDb()
-        {
-            // Each data screen gets its own DbContext, kept alive while the screen is shown (same rule as the old section windows).
-            _pageScope?.Dispose();
-            _pageScope = App.Services.CreateScope();
-            return _pageScope.ServiceProvider.GetRequiredService<AppDbContext>();
-        }
-
-        private UIElement SectionPage(string section, string title) => new SectionView(NewScopeDb(), section, title);
-
-        private void ShowSection(string section, string title)
-        {
-            _currentKey = IsCashier ? "Products" : "Inventory";
-            HighlightNav();
-            var oldScope = _pageScope;
-            _pageScope = null;
-            try { PageHost.Content = SectionPage(section, title); }
-            catch (Exception ex) { MessageBox.Show(ErrorMessageMapper.ToUserMessage(ex), T("تعذر فتح الشاشة", "Could not open screen"), MessageBoxButton.OK, MessageBoxImage.Error); }
-            finally { oldScope?.Dispose(); }
-        }
+        private void ShowSection(string section, string title) => OpenModule(section == "LowStock" ? "LowStock" : "Inventory");
 
         private IEnumerable<HomeTile> HomeTiles()
         {
@@ -417,8 +540,11 @@ namespace UniversalPOS.Desktop
                 ["Reports"] = ("ملخصات المبيعات والمشتريات", "Sales and purchase summaries"),
                 ["Settings"] = ("اللغة وبيانات حسابك", "Language and your account"),
                 ["Suppliers"] = ("بيانات الموردين", "Supplier records"),
+                ["SupplierAccounts"] = ("المشتريات والمدفوعات والمرتجعات وكشف حساب كل مورد", "Purchases, payments, returns and each supplier's statement"),
                 ["Inventory"] = ("أرصدة المخزون والجرد", "Stock balances and stocktaking"),
                 ["StockMovements"] = ("سجل حركات المخزون", "Stock movement history"),
+                ["Batches"] = ("تشغيلات الأدوية وتواريخ الصلاحية", "Medicine batches and expiry dates"),
+                ["Expiry"] = ("الأدوية القريبة من انتهاء الصلاحية والمنتهية", "Medicines near expiry and expired"),
                 ["Shifts"] = ("متابعة النقدية والورديات", "Track cash and shifts"),
                 ["Returns"] = ("إدارة مرتجعات البيع", "Manage sales returns"),
                 ["Roles"] = ("تحديد صلاحيات كل دور", "Set the permissions of each role"),
@@ -433,27 +559,12 @@ namespace UniversalPOS.Desktop
             }
         }
 
-        private void ShowMyPermissions()
-        {
-            var message = new System.Text.StringBuilder();
-            message.AppendLine(T($"المستخدم: {_session.DisplayName}", $"User: {_session.DisplayName}"));
-            message.AppendLine(T($"الأدوار: {string.Join(", ", _session.Roles)}", $"Roles: {string.Join(", ", _session.Roles)}"));
-            message.AppendLine();
-            if (IsAdmin)
-                message.AppendLine(T("حساب Admin لديه صلاحية الوصول لجميع أقسام النظام.", "The Admin account can access all system sections."));
-            else if (_session.Permissions.Count == 0)
-                message.AppendLine(T("لا توجد صلاحيات مسجلة لهذا الحساب.", "No permissions are registered for this account."));
-            else
-            {
-                message.AppendLine(T("رموز الصلاحيات الممنوحة لحسابك:", "Your assigned permission codes:"));
-                foreach (string permission in _session.Permissions.OrderBy(p => p)) message.AppendLine($"• {permission}");
-            }
-            MessageBox.Show(message.ToString(), T("صلاحياتي", "My permissions"), MessageBoxButton.OK, MessageBoxImage.Information);
-        }
+        private void ShowMyPermissions() =>
+            new MyPermissionsWindow(_session) { Owner = this }.ShowDialog();
 
         private void Logout()
         {
-            var result = MessageBox.Show(T("هل تريد تسجيل الخروج؟", "Do you want to sign out?"), T("تسجيل الخروج", "Sign out"),
+            var result = MessageBox.Show(AppLanguage.R("Main_DoYouWantToSign"), AppLanguage.R("Main_SignOut"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result != MessageBoxResult.Yes) return;
 
@@ -481,8 +592,8 @@ namespace UniversalPOS.Desktop
 
         private void ShowDenied()
         {
-            MessageBox.Show(T("ليس لديك صلاحية لتنفيذ هذا الإجراء.", "You do not have permission to perform this action."),
-                T("صلاحيات غير كافية", "Insufficient permissions"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(AppLanguage.R("Main_YouDoNotHavePermission"),
+                AppLanguage.R("Main_InsufficientPermissions"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

@@ -33,7 +33,8 @@ namespace UniversalPOS.Domain.Entities
             : TaxIncluded
                 ? decimal.Round(TaxableAmount - TaxableAmount / (1m + TaxRate.Value / 100m), 2, MidpointRounding.AwayFromZero)
                 : decimal.Round(TaxableAmount * TaxRate.Value / 100m, 2, MidpointRounding.AwayFromZero);
-        public decimal TotalAmount => TaxableAmount + (TaxRate is not null && !TaxIncluded ? TaxAmount : 0m);
+        public decimal TotalAmount => decimal.Round(
+            TaxableAmount + (TaxRate is not null && !TaxIncluded ? TaxAmount : 0m), 2, MidpointRounding.AwayFromZero);
         public IReadOnlyCollection<SaleItem> Items => _items.AsReadOnly();
         public IReadOnlyCollection<Payment> Payments => _payments.AsReadOnly();
         public decimal PaidAmount => _payments.Sum(payment => payment.Amount);
@@ -175,10 +176,11 @@ namespace UniversalPOS.Domain.Entities
             {
                 existingItem.ChangeQuantity(existingItem.Quantity + quantity);
                 existingItem.ChangeUnitPrice(product.Price);
+                existingItem.ChangeUnitCost(product.CostPrice);
                 return;
             }
 
-            SaleItem newItem = new SaleItem(product.Id,product.Price,quantity);
+            SaleItem newItem = new SaleItem(product.Id,product.Price,quantity,product.CostPrice);
             _items.Add(newItem);
         }
         public void AddPayment(Payment payment)

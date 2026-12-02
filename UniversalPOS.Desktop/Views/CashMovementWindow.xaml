@@ -1,7 +1,8 @@
 ﻿<Window x:Class="UniversalPOS.Desktop.Views.CashMovementWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="تسجيل حركة نقدية"
+        xmlns:loc="clr-namespace:UniversalPOS.Desktop"
+        Title="{loc:Tr Ui_RecordCashMovement}"
         Width="540"
         MinWidth="480"
         SizeToContent="Height"
@@ -72,12 +73,12 @@
                     Padding="22,18">
                 <StackPanel>
                     <TextBlock x:Name="HeaderTitle"
-                               Text="تسجيل حركة نقدية"
+                               Text="{loc:Tr Ui_RecordCashMovement}"
                                FontSize="20"
                                FontWeight="Bold"
                                Foreground="White"/>
                     <TextBlock x:Name="HeaderSubtitle"
-                               Text="إضافة إيداع أو سحب أو مصروف أو توريد للخزنة"
+                               Text="{loc:Tr Ui_AddADepositWithdrawalExpense}"
                                Margin="0,6,0,0"
                                FontSize="12"
                                Foreground="#D9E7FA"/>
@@ -95,7 +96,7 @@
 
                 <StackPanel Grid.Row="0" Margin="0,0,0,18">
                     <TextBlock x:Name="MovementTypeLabel"
-                               Text="نوع الحركة"
+                               Text="{loc:Tr Ui_MovementType}"
                                Style="{StaticResource FieldLabelStyle}"/>
                     <ComboBox x:Name="MovementTypeCombo"
                               Style="{StaticResource InputStyle}"
@@ -105,7 +106,7 @@
 
                 <StackPanel Grid.Row="1" Margin="0,0,0,18">
                     <TextBlock x:Name="AmountLabel"
-                               Text="المبلغ (جنيه مصري)"
+                               Text="{loc:Tr Ui_AmountEGP}"
                                Style="{StaticResource FieldLabelStyle}"/>
                     <TextBox x:Name="AmountTextBox"
                              Style="{StaticResource InputStyle}"
@@ -114,7 +115,7 @@
 
                 <StackPanel Grid.Row="2" Margin="0,0,0,8">
                     <TextBlock x:Name="ReasonLabel"
-                               Text="السبب / الملاحظات (إجباري)"
+                               Text="{loc:Tr Ui_ReasonNotesRequired}"
                                Style="{StaticResource FieldLabelStyle}"/>
                     <TextBox x:Name="ReasonTextBox"
                              MinHeight="100"
@@ -142,13 +143,13 @@
                             HorizontalAlignment="Left"
                             Margin="0,4,0,0">
                     <Button x:Name="SaveButton"
-                            Content="حفظ الحركة"
+                            Content="{loc:Tr Ui_SaveMovement}"
                             Style="{StaticResource PrimaryButtonStyle}"
                             Click="Save_Click"
                             IsDefault="True"/>
 
                     <Button x:Name="CancelButton"
-                            Content="إلغاء"
+                            Content="{loc:Tr Ui_Cancel}"
                             Style="{StaticResource SecondaryButtonStyle}"
                             Margin="10,0,0,0"
                             Click="Cancel_Click"

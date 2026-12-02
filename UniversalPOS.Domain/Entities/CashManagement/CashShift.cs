@@ -14,6 +14,17 @@ public class CashShift
     public decimal? ExpectedCash {get; private set;} 
     public decimal? Difference {get; private set;} 
     public CashShiftStatus Status {get; private set;}=CashShiftStatus.Open; 
+    // ---- shift number, branch and the settlement by payment method (older shifts have none of these)
+    public string? ShiftNumber {get; private set;}
+    public int? BranchId {get; private set;}
+    public int? ClosedByUserId {get; private set;}
+    public decimal? ExpectedTotal {get; private set;}
+    public decimal? ActualTotal {get; private set;}
+    public decimal? TotalDifference {get; private set;}
+    /// <summary>Concurrency token: a shift cannot be closed twice at the same moment.</summary>
+    public byte[] RowVersion {get; private set;} = Array.Empty<byte>();
+    private readonly List<CashShiftSettlement> _settlements = new();
+    public IReadOnlyCollection<CashShiftSettlement> Settlements => _settlements.AsReadOnly();
     public string? CloseNotes {get; private set;} public int? DifferenceApprovedByUserId {get; private set;} public DateTime? DifferenceApprovedAtUtc {get; private set;} private CashShift(){} 
     public CashShift(int userId,int terminalId,decimal openingFloat)
     {
@@ -42,7 +53,51 @@ public class CashShift
         CloseNotes = notes?.Trim();
         ClosedAtUtc = DateTime.UtcNow;
         Status = Difference == 0m ? CashShiftStatus.Closed : CashShiftStatus.PendingApproval;
-    } public void ApproveDifference(int approverUserId)
+    }
+
+    /// <summary>Opens a shift with its generated number and branch.</summary>
+    public static CashShift Start(int userId, int terminalId, decimal openingFloat, int branchId, string shiftNumber, DateTime openedAtUtc)
+    {
+        if (branchId <= 0) throw new ArgumentOutOfRangeException(nameof(branchId));
+        if (string.IsNullOrWhiteSpace(shiftNumber)) throw new ArgumentException("Shift number is required.", nameof(shiftNumber));
+        var shift = new CashShift(userId, terminalId, openingFloat)
+        {
+            BranchId = branchId,
+            ShiftNumber = shiftNumber.Trim()
+        };
+        shift.OpenedAtUtc = openedAtUtc;
+        return shift;
+    }
+
+    /// <summary>
+    /// Closes the shift with one settlement line per payment method. The cash line also fills the cash columns used by older
+    /// screens. The shift is Closed when every method matches, otherwise PendingApproval until another user approves it.
+    /// </summary>
+    public void CloseWithSettlements(int closedByUserId, IReadOnlyCollection<CashShiftSettlement> lines, string? notes, DateTime closedAtUtc)
+    {
+        if (Status != CashShiftStatus.Open)
+            throw new InvalidOperationException("Only open shifts can be closed.");
+        if (closedByUserId <= 0) throw new ArgumentOutOfRangeException(nameof(closedByUserId));
+        ArgumentNullException.ThrowIfNull(lines);
+        var cash = lines.FirstOrDefault(l => l.Method == PaymentMethod.Cash)
+            ?? throw new ArgumentException("The cash line is required.", nameof(lines));
+        if (lines.GroupBy(l => l.Method).Any(g => g.Count() > 1))
+            throw new ArgumentException("Each payment method can appear once.", nameof(lines));
+
+        _settlements.AddRange(lines);
+        ExpectedCash = cash.ExpectedAmount;
+        CountedCash = cash.ActualAmount;
+        Difference = cash.Difference;
+        ExpectedTotal = lines.Sum(l => l.ExpectedAmount);
+        ActualTotal = lines.Sum(l => l.ActualAmount);
+        TotalDifference = ActualTotal - ExpectedTotal;
+        ClosedByUserId = closedByUserId;
+        ClosedAtUtc = closedAtUtc;
+        CloseNotes = notes?.Trim();
+        Status = lines.All(l => l.Difference == 0m) ? CashShiftStatus.Closed : CashShiftStatus.PendingApproval;
+    }
+
+    public void ApproveDifference(int approverUserId)
     {
         if(Status!=CashShiftStatus.PendingApproval)
             throw new InvalidOperationException("No discrepancy is awaiting approval.");

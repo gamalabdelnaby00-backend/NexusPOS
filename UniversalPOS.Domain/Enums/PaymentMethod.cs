@@ -9,7 +9,8 @@ namespace UniversalPOS.Domain.Enums
         Cash,
         Card,
         EWallet,
-        InstaPay
+        InstaPay,
+        BankTransfer
     }
 }
 

@@ -72,17 +72,41 @@ public sealed class AppearanceManager : INotifyPropertyChanged
         {
             foreach (Window window in app.Windows)
             {
-                window.FlowDirection = LocalizationManager.Current.FlowDirection;
+                window.FlowDirection = AppLanguage.Direction;
                 if (window is Views.LoginWindow) continue;   // the sign-in screen keeps its own fixed design
                 if (window is MainWindow main)
                 {
                     main.ApplyGlobalPreferences(Language, Theme);
                     continue;
                 }
+                if (window is Views.ModuleWindow module) { module.Refresh(); continue; }   // rebuilt with the new language, then themed
                 ApplyWindowTheme(window);
             }
             AppearanceChanged?.Invoke(this, EventArgs.Empty);
         });
+    }
+
+    /// <summary>Re-colours one window for the current theme (used by the main window after it rebuilt its pages).</summary>
+    public void ApplyThemeTo(Window window)
+    {
+        if (window is Views.LoginWindow) return;
+        if (window is MainWindow main)
+        {
+            // Elements that live as long as the window are put back to their light values first, so that a switch back
+            // from dark never keeps a dark leftover (window, header bar, page area). Rebuilt pages are already light.
+            window.Background = Brush("#EAF1FA");
+            if (main.FindName("HeaderBorder") is Border header) { header.Background = Brushes.White; header.BorderBrush = Brush("#D8E4F3"); }
+            if (main.FindName("ContentRoot") is Panel root) root.Background = null;
+            if (!IsDark) return;
+
+            window.Background = Brush("#111827");
+            if (main.FindName("HeaderBorder") is Border darkHeader) { darkHeader.Background = Brush("#1F2937"); darkHeader.BorderBrush = Brush("#4B5563"); }
+            // The sidebar keeps its own navy palette; the header contents and the page area follow the theme.
+            if (main.FindName("ContentRoot") is DependencyObject content)
+                ApplyControlTree(content, Brush("#111827"), Brush("#1F2937"), Brush("#F9FAFB"), Brush("#C0CAD8"), Brush("#4B5563"), true);
+            return;
+        }
+        ApplyWindowTheme(window);
     }
 
     private void ApplyWindowTheme(Window window)

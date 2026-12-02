@@ -31,17 +31,24 @@ public static class UiKit
     public static readonly SolidColorBrush TableHeader = B("#EEF3F9");
     public static readonly SolidColorBrush Soft = B("#F2F7FD");
 
-    public static bool IsArabic => LocalizationManager.Current.LanguageCode.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    public static bool IsArabic => AppLanguage.IsArabic;
     public static string T(string arabic, string english) => IsArabic ? arabic : english;
-    public static bool IsRtl => LocalizationManager.Current.FlowDirection == FlowDirection.RightToLeft;
+    public static bool IsRtl => AppLanguage.IsArabic;
 
     public static Geometry Geo(string icon) => (Geometry)System.Windows.Application.Current.FindResource("Icon." + icon);
 
-    public static Shapes.Path Icon(string icon, double size, Brush fill) => new()
+    public static Shapes.Path Icon(string icon, double size, Brush fill)
     {
-        Data = Geo(icon), Fill = fill, Width = size, Height = size,
-        Stretch = Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center
-    };
+        var path = new Shapes.Path
+        {
+            Data = Geo(icon), Fill = fill, Width = size, Height = size,
+            Stretch = Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center
+        };
+        // A tick must look the same in Arabic and English; by default it is mirrored in RTL windows.
+        // All other icons keep inheriting the window's flow direction.
+        if (icon == "Check") path.FlowDirection = FlowDirection.LeftToRight;
+        return path;
+    }
 
     private static Style ShellStyle(string key) => (Style)System.Windows.Application.Current.FindResource(key);
 
@@ -72,8 +79,8 @@ public static class UiKit
         var b = new Button
         {
             Style = ShellStyle("ShellButton"), Background = bg, Foreground = fg, BorderBrush = bg,
-            Width = 36, Height = 34, Padding = new Thickness(0), Margin = new Thickness(3, 0, 3, 0),
-            ToolTip = tooltip, Content = Icon(icon, 18, fg)
+            Width = 30, Height = 30, Padding = new Thickness(0), Margin = new Thickness(2, 0, 2, 0),
+            ToolTip = tooltip, Content = Icon(icon, 16, fg)
         };
         return b;
     }
@@ -127,12 +134,13 @@ public static class UiKit
         return (root, box);
     }
 
-    /// <summary>Status pill. kind: green, orange, red or gray.</summary>
+    /// <summary>Status pill. kind: green, blue, orange, red or gray.</summary>
     public static Border Chip(string text, string kind)
     {
         (string bg, string fg, string border) = kind switch
         {
             "green" => ("#DDF3E3", "#2B7A43", "#BFE5C9"),
+            "blue" => ("#DDEBFB", "#1262C4", "#BBD3F2"),
             "orange" => ("#FDEBCB", "#B66A0A", "#F6D79C"),
             "red" => ("#FDE0E0", "#C23B3B", "#F5B9B9"),
             _ => ("#E9EEF5", "#5A6B82", "#D3DCE8")
@@ -160,7 +168,7 @@ public static class UiKit
     public static TextBlock Text(string text, double size = 13, Brush? fg = null, FontWeight? weight = null) => new()
     {
         Text = text, FontSize = size, Foreground = fg ?? Ink, FontWeight = weight ?? FontWeights.Normal,
-        VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis
+        VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = text
     };
 
     /// <summary>Round avatar: the picture when the file exists, otherwise a neutral person placeholder.</summary>

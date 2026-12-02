@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Linq;
 using System.Windows;
@@ -7,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using UniversalPOS.Domain.Entities;
 using UniversalPOS.Infrastructure.Data;
+using UniversalPOS.Desktop.UI;
 
 namespace UniversalPOS.Desktop.Views;
 
@@ -15,35 +17,58 @@ public sealed partial class CategoryManagementWindow : Window
     private readonly AppDbContext _db;
     private readonly bool _ar;
 
-    private Category? _selected;
+    private CategoryRow? _selected;
+    private List<CategoryRow> _rows = new();
+
+    private static string Msg(Exception ex) => Api.ApiMode.IsEnabled ? Api.ApiErrors.ToUserMessage(ex) : CatalogFactory.ToUserMessage(ex);
+
+    private readonly FormValidator _form = new();
 
     public CategoryManagementWindow(AppDbContext db)
     {
         InitializeComponent();
+        FlowDirection = AppLanguage.Direction;
 
         _db = db;
 
         _ar = LocalizationManager.Current.LanguageCode
             .StartsWith("ar", StringComparison.OrdinalIgnoreCase);
 
+        // the category name is required: the red * and the message appear only when saving with it empty
+        var nameLabel = (NameTextBox.Parent as Panel)?.Children.OfType<TextBlock>().FirstOrDefault();
+        _form.Require(NameTextBox, _ar ? "اسم التصنيف مطلوب." : "The category name is required.", nameLabel);
+
         Loaded += (_, _) => LoadCategories();
     }
 
-    private void LoadCategories(int? selectId = null)
+    private async void LoadCategories(int? selectId = null)
     {
-        var categories = _db.Categories
-            .AsNoTracking()
-            .OrderBy(c => c.Name)
-            .Select(c => new CategoryRow
-            {
-                Id = c.Id,
-                Name = c.Name,
-                Code = c.Code,
-                IsActive = c.IsActive,
-                ProductCount = _db.Products.Count(
-                    p => p.CategoryId == c.Id)
-            })
-            .ToList();
+        List<CategoryRow> categories;
+        try
+        {
+            categories = Api.ApiMode.IsEnabled
+                ? (await Api.ApiMode.Client.GetAsync<List<CategoryRow>>("api/categories") ?? new List<CategoryRow>()).OrderBy(c => c.Name).ToList()
+                : _db.Categories
+                    .AsNoTracking()
+                    .OrderBy(c => c.Name)
+                    .Select(c => new CategoryRow
+                    {
+                        Id = c.Id,
+                        Name = c.Name,
+                        Code = c.Code,
+                        IsActive = c.IsActive,
+                        ProductCount = _db.Products.Count(
+                            p => p.CategoryId == c.Id)
+                    })
+                    .ToList();
+        }
+        catch (Exception ex)
+        {
+            Warn((_ar ? "تعذر تحميل التصنيفات: " : "Could not load the categories: ") + Msg(ex));
+            return;
+        }
+
+        _rows = categories;
 
         CategoriesGrid.ItemsSource = categories;
 
@@ -69,8 +94,7 @@ public sealed partial class CategoryManagementWindow : Window
 
     private void SelectCategory(int id)
     {
-        _selected = _db.Categories
-            .SingleOrDefault(c => c.Id == id);
+        _selected = _rows.FirstOrDefault(c => c.Id == id);
 
         if (_selected is null)
             return;
@@ -89,8 +113,19 @@ public sealed partial class CategoryManagementWindow : Window
         SaveCategory(update: true);
     }
 
-    private void SaveCategory(bool update)
+    /// <summary>The permission is checked here as well as by the buttons, so the change cannot happen without it.</summary>
+    private bool Permitted(string code)
     {
+        var checker = App.Services.GetRequiredService<UniversalPOS.Application.Security.PermissionChecker>();
+        if (checker.HasPermission(code)) return true;
+        MessageBox.Show(AppLanguage.R("Main_YouDoNotHavePermission"), Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+        return false;
+    }
+
+    private async void SaveCategory(bool update)
+    {
+        if (!Permitted(update ? UniversalPOS.Application.Security.PermissionCodes.Categories.Edit
+                              : UniversalPOS.Application.Security.PermissionCodes.Categories.Create)) return;
         try
         {
             string name = NameTextBox.Text.Trim();
@@ -99,13 +134,8 @@ public sealed partial class CategoryManagementWindow : Window
                 ? null
                 : CodeTextBox.Text.Trim();
 
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                Warn(_ar
-                    ? "اكتب اسم التصنيف."
-                    : "Enter a category name.");
+            if (!_form.Validate())
                 return;
-            }
 
             if (update && _selected is null)
             {
@@ -115,72 +145,51 @@ public sealed partial class CategoryManagementWindow : Window
                 return;
             }
 
-            bool duplicateName = _db.Categories.Any(c =>
-                c.Name == name &&
-                (!update || c.Id != _selected!.Id));
-
-            if (duplicateName)
-            {
-                Warn(_ar
-                    ? "اسم التصنيف مستخدم بالفعل."
-                    : "Category name already exists.");
-                return;
-            }
-
-            bool duplicateCode = code is not null &&
-                _db.Categories.Any(c =>
-                    c.Code == code &&
-                    (!update || c.Id != _selected!.Id));
-
-            if (duplicateCode)
-            {
-                Warn(_ar
-                    ? "كود التصنيف مستخدم بالفعل."
-                    : "Category code already exists.");
-                return;
-            }
-
+            // Duplicate names/codes, permissions and the audit entry are handled by the service (on the server in API mode).
             int id;
 
-            if (update)
+            if (Api.ApiMode.IsEnabled)
             {
-                _selected!.UpdateDetails(name, code);
-                id = _selected.Id;
+                if (update)
+                {
+                    id = _selected!.Id;
+                    await Api.ApiMode.Client.PutAsync($"api/categories/{id}", new { name, code });
+                }
+                else
+                {
+                    id = (await Api.ApiMode.Client.PostAsync<CategoryRow>("api/categories", new { name, code }))?.Id ?? 0;
+                }
             }
             else
             {
-                var category = new Category(name, code);
-
-                _db.Categories.Add(category);
-                _db.SaveChanges();
-
-                id = category.Id;
-
-                LoadCategories(id);
-                ClearFields();
-
-                Warn(_ar
-                    ? "تمت إضافة التصنيف بنجاح."
-                    : "Category added successfully.",
-                    MessageBoxImage.Information);
-
-                return;
+                var catalog = CatalogFactory.For(_db);
+                if (update)
+                {
+                    id = _selected!.Id;
+                    await catalog.UpdateCategoryAsync(id, name, code);
+                }
+                else
+                {
+                    id = (await catalog.AddCategoryAsync(name, code)).Id;
+                }
             }
-
-            _db.SaveChanges();
 
             LoadCategories(id);
 
-            Warn(_ar
-                ? "تم حفظ التعديلات بنجاح."
-                : "Changes saved successfully.",
+            if (!update)
+                ClearFields();
+
+            Warn(update
+                ? (_ar ? "تم حفظ التعديلات بنجاح." : "Changes saved successfully.")
+                : (_ar ? "تمت إضافة التصنيف بنجاح." : "Category added successfully."),
                 MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
+            _db.ChangeTracker.Clear();
             Warn(
                 (_ar ? "تعذر حفظ التصنيف: " : "Could not save category: ")
-                + ex.GetBaseException().Message);
+                + Msg(ex));
         }
     }
 
@@ -196,12 +205,14 @@ public sealed partial class CategoryManagementWindow : Window
         NameTextBox.Focus();
     }
 
-    private void ToggleRowButton_Click(
+    private async void ToggleRowButton_Click(
         object sender, RoutedEventArgs e)
     {
         if (sender is not Button button ||
             button.Tag is not CategoryRow row)
             return;
+
+        if (!Permitted(UniversalPOS.Application.Security.PermissionCodes.Categories.Deactivate)) return;
 
         SelectCategory(row.Id);
 
@@ -226,14 +237,12 @@ public sealed partial class CategoryManagementWindow : Window
 
         try
         {
-            if (_selected.IsActive)
-                _selected.Deactivate();
-            else
-                _selected.Activate();
-
             int id = _selected.Id;
 
-            _db.SaveChanges();
+            if (Api.ApiMode.IsEnabled)
+                await Api.ApiMode.Client.PostAsync($"api/categories/{id}/{(_selected.IsActive ? "deactivate" : "activate")}");
+            else
+                await CatalogFactory.For(_db).SetCategoryActiveAsync(id, !_selected.IsActive);
             LoadCategories(id);
         }
         catch (Exception ex)
@@ -242,12 +251,13 @@ public sealed partial class CategoryManagementWindow : Window
                 (_ar
                     ? "تعذر تغيير حالة التصنيف: "
                     : "Could not change category status: ")
-                + ex.GetBaseException().Message);
+                + Msg(ex));
         }
     }
 
     private void ClearButton_Click(object sender, RoutedEventArgs e)
     {
+        _form.Clear();
         ClearFields();
     }
 

@@ -25,18 +25,22 @@ public sealed class EmployeesPage : UserControl
     private readonly TextBlock _message = new() { Foreground = Brushes.Firebrick, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 10), Visibility = Visibility.Collapsed, TextWrapping = TextWrapping.Wrap };
     private bool _loading;
 
+    private sealed record ApiEmployee(string Code, string FullName, string Phone, string Email, string JobTitle, int? BranchId, int? DepartmentId, DateOnly HireDate, bool IsActive);
+
+    private static string Msg(Exception ex) => Api.ApiMode.IsEnabled ? Api.ApiErrors.ToUserMessage(ex) : ErrorMessageMapper.ToUserMessage(ex);
+
     public EmployeesPage(EmployeeService service, PermissionChecker permissions)
     {
         _service = service; _permissions = permissions;
         bool ar = UiKit.IsArabic;
 
-        var add = UiKit.PrimaryButton("PersonAdd", UiKit.T("إضافة موظف", "Add employee"));
+        var add = UiKit.PrimaryButton("PersonAdd", AppLanguage.R("Employees_AddEmployee"));
         add.IsEnabled = permissions.HasPermission(PermissionCodes.Employees.Create);
         add.Click += (_, _) => OpenEditor(null);
 
-        _statusFilter = UiKit.Combo(new[] { UiKit.T("جميع الموظفين", "All employees"), UiKit.T("نشط", "Active"), UiKit.T("غير نشط", "Inactive") });
-        _departmentFilter = UiKit.Combo(new[] { UiKit.T("جميع الأقسام", "All departments") });
-        var (searchRoot, searchBox) = UiKit.SearchBox(UiKit.T("البحث عن موظف...", "Search for an employee..."));
+        _statusFilter = UiKit.Combo(new[] { AppLanguage.R("Employees_AllEmployees"), AppLanguage.R("Employees_Active"), AppLanguage.R("Employees_Inactive") });
+        _departmentFilter = UiKit.Combo(new[] { AppLanguage.R("Employees_AllDepartments") });
+        var (searchRoot, searchBox) = UiKit.SearchBox(AppLanguage.R("Employees_SearchForAnEmployee"));
         _search = searchBox;
         _search.TextChanged += (_, _) => ApplyFilter();
         _statusFilter.SelectionChanged += (_, _) => ApplyFilter();
@@ -55,17 +59,17 @@ public sealed class EmployeesPage : UserControl
         var columns = new List<TableColumn<EmployeeListRow>>
         {
             new("#", 0.6, (_, index) => UiKit.Text(index.ToString(), 13)),
-            new(UiKit.T("اسم الموظف", "Employee"), 2.4, (e, _) => NameCell(e), HorizontalAlignment.Left),
-            new(UiKit.T("الرقم الوظيفي", "Employee ID"), 1.5, (e, _) => UiKit.Text(e.Code)),
-            new(UiKit.T("القسم", "Department"), 1.4, (e, _) => UiKit.Text(e.DepartmentName ?? "—")),
-            new(UiKit.T("المنصب", "Position"), 1.6, (e, _) => UiKit.Text(JobTitles.Display(e.JobTitle, ar))),
-            new(UiKit.T("تاريخ الانضمام", "Join date"), 1.5, (e, _) => UiKit.Text(e.HireDate.ToString("yyyy/MM/dd"))),
-            new(UiKit.T("الإجراءات", "Actions"), 1.7, (e, _) => ActionsCell(e)),
+            new(AppLanguage.R("Employees_Employee"), 2.4, (e, _) => NameCell(e), HorizontalAlignment.Left),
+            new(AppLanguage.R("Employees_EmployeeID"), 1.5, (e, _) => UiKit.Text(e.Code)),
+            new(AppLanguage.R("Employees_Department"), 1.4, (e, _) => UiKit.Text(e.DepartmentName ?? "—")),
+            new(AppLanguage.R("Employees_Position"), 1.6, (e, _) => UiKit.Text(JobTitles.Display(e.JobTitle, ar))),
+            new(AppLanguage.R("Employees_JoinDate"), 1.5, (e, _) => UiKit.Text(e.HireDate.ToString("yyyy/MM/dd"))),
+            new(AppLanguage.R("Employees_Actions"), 1.7, (e, _) => ActionsCell(e)),
         };
-        _table = new PagedTable<EmployeeListRow>(columns, UiKit.T("موظفين", "employees"), UiKit.T("لا يوجد موظفون مطابقون.", "No matching employees."));
+        _table = new PagedTable<EmployeeListRow>(columns, AppLanguage.R("Employees_Employees"), AppLanguage.R("Employees_NoMatchingEmployees"));
 
         var stack = new StackPanel();
-        stack.Children.Add(UiKit.PageTitle("People", UiKit.T("الموظفين", "Employees")));
+        stack.Children.Add(UiKit.PageTitle("People", AppLanguage.R("Employees_Employees_2")));
         stack.Children.Add(_message);
         var card = UiKit.Card(new StackPanel { Children = { toolbar, _table } }, 18);
         stack.Children.Add(card);
@@ -85,7 +89,7 @@ public sealed class EmployeesPage : UserControl
         panel.Children.Add(name);
         if (!e.IsActive)
         {
-            var chip = UiKit.Chip(UiKit.T("غير نشط", "Inactive"), "gray");
+            var chip = UiKit.Chip(AppLanguage.R("Employees_Inactive"), "gray");
             chip.Margin = new Thickness(10, 0, 0, 0);
             panel.Children.Add(chip);
         }
@@ -95,18 +99,20 @@ public sealed class EmployeesPage : UserControl
     private FrameworkElement ActionsCell(EmployeeListRow e)
     {
         var panel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        var view = UiKit.IconButton("Eye", UiKit.B("#D9E9FB"), UiKit.B("#1262C4"), UiKit.T("عرض", "View"));
+        var view = UiKit.IconButton("Eye", UiKit.B("#D9E9FB"), UiKit.B("#1262C4"), AppLanguage.R("Employees_View"));
         view.Click += async (_, _) => await ShowDetailsAsync(e);
-        var edit = UiKit.IconButton("Edit", UiKit.B("#FDE9C8"), UiKit.B("#C27A0C"), UiKit.T("تعديل", "Edit"));
+        var edit = UiKit.IconButton("Edit", UiKit.B("#FDE9C8"), UiKit.B("#C27A0C"), AppLanguage.R("Employees_Edit"));
         edit.IsEnabled = _permissions.HasPermission(PermissionCodes.Employees.Edit);
         edit.Click += (_, _) => OpenEditor(e.Code);
         // Employees are never deleted (invoices and audit entries reference them); the button deactivates / reactivates.
         var toggle = e.IsActive
-            ? UiKit.IconButton("Delete", UiKit.B("#FBDADA"), UiKit.B("#C23B3B"), UiKit.T("تعطيل الموظف", "Deactivate employee"))
-            : UiKit.IconButton("Check", UiKit.B("#D7F0DE"), UiKit.B("#2B7A43"), UiKit.T("تفعيل الموظف", "Reactivate employee"));
+            ? UiKit.IconButton("Delete", UiKit.B("#FBDADA"), UiKit.B("#C23B3B"), AppLanguage.R("Employees_DeactivateEmployee"))
+            : UiKit.IconButton("Check", UiKit.B("#D7F0DE"), UiKit.B("#2B7A43"), AppLanguage.R("Employees_ReactivateEmployee"));
         toggle.IsEnabled = _permissions.HasPermission(PermissionCodes.Employees.Deactivate);
         toggle.Click += async (_, _) => await ToggleAsync(e);
-        panel.Children.Add(view); panel.Children.Add(edit); panel.Children.Add(toggle);
+        panel.Children.Add(view);
+        panel.Children.Add(edit);
+        panel.Children.Add(toggle);
         return panel;
     }
 
@@ -117,19 +123,28 @@ public sealed class EmployeesPage : UserControl
         try
         {
             _message.Visibility = Visibility.Collapsed;
-            _all = await _service.ListAsync();
-            _departments = await _service.GetDepartmentsAsync();
+            if (Api.ApiMode.IsEnabled)
+            {
+                _all = await Api.ApiMode.Client.GetAsync<List<EmployeeListRow>>("api/employees") ?? new List<EmployeeListRow>();
+                _departments = await Api.ApiMode.Client.GetAsync<List<DepartmentOption>>("api/employees/departments") ?? new List<DepartmentOption>();
+                await Api.ApiEmployeeGateway.PrefetchAsync(_all.Select(x => x.PhotoKey));   // the photos come from the server once, then from the local folder
+            }
+            else
+            {
+                _all = await _service.ListAsync();
+                _departments = await _service.GetDepartmentsAsync();
+            }
 
             int selected = _departmentFilter.SelectedIndex;
             _departmentFilter.Items.Clear();
-            _departmentFilter.Items.Add(UiKit.T("جميع الأقسام", "All departments"));
+            _departmentFilter.Items.Add(AppLanguage.R("Employees_AllDepartments"));
             foreach (var d in _departments) _departmentFilter.Items.Add(d.Name);
             _departmentFilter.SelectedIndex = selected >= 0 && selected < _departmentFilter.Items.Count ? selected : 0;
             ApplyFilter();
         }
         catch (Exception ex)
         {
-            _message.Text = ErrorMessageMapper.ToUserMessage(ex);
+            _message.Text = Msg(ex);
             _message.Visibility = Visibility.Visible;
             _table.SetItems(Array.Empty<EmployeeListRow>());
         }
@@ -158,12 +173,12 @@ public sealed class EmployeesPage : UserControl
     {
         try
         {
-            var window = new AddEmployeeWindow(_service, _permissions, code) { Owner = Window.GetWindow(this) };
+            var window = new AddEmployeeWindow(Api.EmployeeGateways.Current, _permissions, code) { Owner = Window.GetWindow(this) };
             if (window.ShowDialog() == true) _ = LoadAsync();
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ErrorMessageMapper.ToUserMessage(ex), UiKit.T("تعذر فتح الشاشة", "Could not open screen"), MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ErrorMessageMapper.ToUserMessage(ex), AppLanguage.R("Main_CouldNotOpenScreen"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -171,25 +186,36 @@ public sealed class EmployeesPage : UserControl
     {
         try
         {
-            var employee = await _service.GetByCodeAsync(row.Code);
-            if (employee is null) { await LoadAsync(); return; }
+            string? code, name, phone, email, job; DateOnly hire; bool active;
+            if (Api.ApiMode.IsEnabled)
+            {
+                var found = await Api.ApiMode.Client.GetAsync<ApiEmployee>($"api/employees/{Uri.EscapeDataString(row.Code)}");
+                if (found is null) { await LoadAsync(); return; }
+                (code, name, phone, email, job, hire, active) = (found.Code, found.FullName, found.Phone, found.Email, found.JobTitle, found.HireDate, found.IsActive);
+            }
+            else
+            {
+                var employee = await _service.GetByCodeAsync(row.Code);
+                if (employee is null) { await LoadAsync(); return; }
+                (code, name, phone, email, job, hire, active) = (employee.Code, employee.FullName, employee.Phone, employee.Email, employee.JobTitle, employee.HireDate, employee.IsActive);
+            }
             string text = string.Join(Environment.NewLine, new[]
             {
-                $"{UiKit.T("الرقم الوظيفي", "Employee ID")}: {employee.Code}",
-                $"{UiKit.T("الاسم الكامل", "Full name")}: {employee.FullName}",
-                $"{UiKit.T("رقم الهاتف", "Phone")}: {employee.Phone}",
-                $"{UiKit.T("البريد الإلكتروني", "Email")}: {employee.Email}",
-                $"{UiKit.T("القسم", "Department")}: {row.DepartmentName ?? "—"}",
-                $"{UiKit.T("المنصب", "Position")}: {JobTitles.Display(employee.JobTitle, UiKit.IsArabic)}",
-                $"{UiKit.T("الفرع", "Branch")}: {row.BranchName}",
-                $"{UiKit.T("تاريخ التعيين", "Hire date")}: {employee.HireDate:yyyy/MM/dd}",
-                $"{UiKit.T("الحالة", "Status")}: {(employee.IsActive ? UiKit.T("نشط", "Active") : UiKit.T("غير نشط", "Inactive"))}"
+                $"{AppLanguage.R("Employees_EmployeeID")}: {code}",
+                $"{AppLanguage.R("Employees_FullName")}: {name}",
+                $"{AppLanguage.R("Employees_Phone")}: {phone}",
+                $"{AppLanguage.R("Employees_Email")}: {email}",
+                $"{AppLanguage.R("Employees_Department")}: {row.DepartmentName ?? "—"}",
+                $"{AppLanguage.R("Employees_Position")}: {JobTitles.Display(job, UiKit.IsArabic)}",
+                $"{AppLanguage.R("Employees_Branch")}: {row.BranchName}",
+                $"{AppLanguage.R("Employees_HireDate")}: {hire:yyyy/MM/dd}",
+                $"{AppLanguage.R("Employees_Status")}: {(active ? AppLanguage.R("Employees_Active") : AppLanguage.R("Employees_Inactive"))}"
             });
-            MessageBox.Show(text, UiKit.T("بيانات الموظف", "Employee details"), MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(text, AppLanguage.R("Employees_EmployeeDetails"), MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ErrorMessageMapper.ToUserMessage(ex), UiKit.T("تعذر عرض البيانات", "Could not show details"), MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Msg(ex), AppLanguage.R("Employees_CouldNotShowDetails"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -199,16 +225,19 @@ public sealed class EmployeesPage : UserControl
         var answer = MessageBox.Show(
             activate ? UiKit.T($"هل تريد تفعيل الموظف «{row.FullName}»؟", $"Reactivate employee '{row.FullName}'?")
                      : UiKit.T($"هل تريد تعطيل الموظف «{row.FullName}»؟ لن يتم حذف أي بيانات.", $"Deactivate employee '{row.FullName}'? No data will be deleted."),
-            UiKit.T("تأكيد", "Confirm"), MessageBoxButton.YesNo, MessageBoxImage.Question);
+            AppLanguage.R("Employees_Confirm"), MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (answer != MessageBoxResult.Yes) return;
         try
         {
-            await _service.SetActiveAsync(row.Code, activate);
+            if (Api.ApiMode.IsEnabled)
+                await Api.ApiMode.Client.PostAsync($"api/employees/{Uri.EscapeDataString(row.Code)}/{(activate ? "activate" : "deactivate")}");
+            else
+                await _service.SetActiveAsync(row.Code, activate);
             await LoadAsync();
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ErrorMessageMapper.ToUserMessage(ex), UiKit.T("تعذر تغيير الحالة", "Could not change status"), MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(Msg(ex), AppLanguage.R("Employees_CouldNotChangeStatus"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

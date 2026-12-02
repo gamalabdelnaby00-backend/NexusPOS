@@ -17,6 +17,7 @@
   <data name="ShiftRequired" xml:space="preserve"><value>Please sign in and open a cash shift before starting a sale.</value></data>
   <data name="ShiftNotOwned" xml:space="preserve"><value>This cash shift belongs to another user. Open your own shift to continue.</value></data>
   <data name="InsufficientStock" xml:space="preserve"><value>The available quantity is not enough to complete the sale.</value></data>
+  <data name="StockExpired" xml:space="preserve"><value>The available stock of this product has expired and cannot be sold.</value></data>
   <data name="PermissionDenied" xml:space="preserve"><value>You do not have permission to perform this action.</value></data>
   <data name="SaveFailed" xml:space="preserve"><value>Could not save the data. Please try again.</value></data>
   <data name="OpenShiftNow" xml:space="preserve"><value>You have no open cash shift. Do you want to open one now?</value></data>
@@ -34,4 +35,956 @@
   <data name="ShiftClosedOk" xml:space="preserve"><value>The shift was closed successfully.</value></data>
   <data name="ShiftClosedDiff" xml:space="preserve"><value>The shift was closed with a cash difference and is waiting for approval.</value></data>
   <data name="CashDifference" xml:space="preserve"><value>Difference</value></data>
+  <data name="Ui_SalesReturnsManagement" xml:space="preserve"><value>Sales returns management</value></data>
+  <data name="Ui_FindACompletedInvoiceThen" xml:space="preserve"><value>Find a completed invoice, then choose the items and quantities to return.</value></data>
+  <data name="Ui_InvoiceNumber" xml:space="preserve"><value>Invoice number</value></data>
+  <data name="Ui_FindInvoice" xml:space="preserve"><value>Find invoice</value></data>
+  <data name="Ui_EnterAnInvoiceNumberTo" xml:space="preserve"><value>Enter an invoice number to start</value></data>
+  <data name="Ui_Item" xml:space="preserve"><value>Item</value></data>
+  <data name="Ui_UnitPrice" xml:space="preserve"><value>Unit price</value></data>
+  <data name="Ui_QuantitySold" xml:space="preserve"><value>Quantity sold</value></data>
+  <data name="Ui_PreviouslyReturned" xml:space="preserve"><value>Previously returned</value></data>
+  <data name="Ui_AvailableToReturn" xml:space="preserve"><value>Available to return</value></data>
+  <data name="Ui_ReturnQuantity" xml:space="preserve"><value>Return quantity</value></data>
+  <data name="Ui_Restock" xml:space="preserve"><value>Restock</value></data>
+  <data name="Ui_RefundAmount" xml:space="preserve"><value>Refund amount</value></data>
+  <data name="Ui_ReturnReason" xml:space="preserve"><value>Return reason</value></data>
+  <data name="Ui_RefundMethod" xml:space="preserve"><value>Refund method</value></data>
+  <data name="Ui_TransactionReferenceOptional" xml:space="preserve"><value>Transaction reference (optional)</value></data>
+  <data name="Ui_TotalRefund000" xml:space="preserve"><value>Total refund: 0.00</value></data>
+  <data name="Ui_ConfirmReturn" xml:space="preserve"><value>Confirm return</value></data>
+  <data name="Ui_UserAccountManagement" xml:space="preserve"><value>User account management</value></data>
+  <data name="Ui_CreateAccountsLinkThemTo" xml:space="preserve"><value>Create accounts, link them to employees and manage access</value></data>
+  <data name="Ui_SecureAccountManagement" xml:space="preserve"><value>Secure account management</value></data>
+  <data name="Ui_CreateANewLoginAccount" xml:space="preserve"><value>Create a new login account</value></data>
+  <data name="Ui_Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Ui_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Ui_LinkedEmployee" xml:space="preserve"><value>Linked employee</value></data>
+  <data name="Ui_RoleAndPermissions" xml:space="preserve"><value>Role and permissions</value></data>
+  <data name="Ui_CreateAccount" xml:space="preserve"><value>＋ Create account</value></data>
+  <data name="Ui_SystemAccounts" xml:space="preserve"><value>System accounts</value></data>
+  <data name="Ui_ReviewAccountsTheirStatusAnd" xml:space="preserve"><value>Review accounts, their status and last sign-in</value></data>
+  <data name="Ui_Accounts" xml:space="preserve"><value>Accounts</value></data>
+  <data name="Ui_SearchByUsernameOrEmployee" xml:space="preserve"><value>Search by username or employee name</value></data>
+  <data name="Ui_No" xml:space="preserve"><value>No.</value></data>
+  <data name="Ui_LoginName" xml:space="preserve"><value>Login name</value></data>
+  <data name="Ui_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Ui_Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Ui_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Ui_LastSignIn" xml:space="preserve"><value>Last sign-in</value></data>
+  <data name="Ui_ActivateDeactivate" xml:space="preserve"><value>Activate / Deactivate</value></data>
+  <data name="Ui_ChangeRole" xml:space="preserve"><value>Change role</value></data>
+  <data name="Ui_ResetPassword" xml:space="preserve"><value>Reset password</value></data>
+  <data name="Ui_Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Ui_CategoryManagement" xml:space="preserve"><value>Category management</value></data>
+  <data name="Ui_AddCategoriesEditThemAnd" xml:space="preserve"><value>Add categories, edit them and manage their status</value></data>
+  <data name="Ui_CategoryName" xml:space="preserve"><value>Category name</value></data>
+  <data name="Ui_EnterTheCategoryName" xml:space="preserve"><value>Enter the category name</value></data>
+  <data name="Ui_CategoryCode" xml:space="preserve"><value>Category code</value></data>
+  <data name="Ui_OptionalCategoryCode" xml:space="preserve"><value>Optional category code</value></data>
+  <data name="Ui_AddCategory" xml:space="preserve"><value>Add category</value></data>
+  <data name="Ui_SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Ui_ClearFields" xml:space="preserve"><value>Clear fields</value></data>
+  <data name="Ui_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="Ui_CategoryName2" xml:space="preserve"><value>Category name</value></data>
+  <data name="Ui_Products" xml:space="preserve"><value>Products</value></data>
+  <data name="Ui_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Ui_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Ui_CategoriesLinkedToProductsAre" xml:space="preserve"><value>Categories linked to products are never deleted.</value></data>
+  <data name="Ui_CloseShift" xml:space="preserve"><value>Close shift</value></data>
+  <data name="Ui_ReviewTheCashAndEnter" xml:space="preserve"><value>Review the cash and enter the actual amount before closing.</value></data>
+  <data name="Ui_ExpectedCash" xml:space="preserve"><value>Expected cash</value></data>
+  <data name="Ui_ActualCash" xml:space="preserve"><value>Actual cash</value></data>
+  <data name="Ui_EnterTheTotalCashYou" xml:space="preserve"><value>Enter the total cash you counted</value></data>
+  <data name="Ui_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Ui_AddAnyNotesAboutClosing" xml:space="preserve"><value>Add any notes about closing the shift</value></data>
+  <data name="Ui_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Ui_AddEmployeeNexusPOS" xml:space="preserve"><value>Add employee | NexusPOS</value></data>
+  <data name="Ui_AddNewEmployee" xml:space="preserve"><value>Add new employee</value></data>
+  <data name="Ui_BasicInformation" xml:space="preserve"><value>Basic information</value></data>
+  <data name="Ui_FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Ui_PhoneNumber" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Ui_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Ui_AdditionalInformation" xml:space="preserve"><value>Additional information</value></data>
+  <data name="Ui_JobTitle" xml:space="preserve"><value>Job title</value></data>
+  <data name="Ui_Branch" xml:space="preserve"><value>Branch</value></data>
+  <data name="Ui_HireDate" xml:space="preserve"><value>Hire date</value></data>
+  <data name="Ui_Department" xml:space="preserve"><value>Department</value></data>
+  <data name="Ui_ProfilePhoto" xml:space="preserve"><value>Profile photo</value></data>
+  <data name="Ui_RecordCashMovement" xml:space="preserve"><value>Record cash movement</value></data>
+  <data name="Ui_AddADepositWithdrawalExpense" xml:space="preserve"><value>Add a deposit, withdrawal, expense or supply to the cash drawer</value></data>
+  <data name="Ui_MovementType" xml:space="preserve"><value>Movement type</value></data>
+  <data name="Ui_AmountEGP" xml:space="preserve"><value>Amount (EGP)</value></data>
+  <data name="Ui_ReasonNotesRequired" xml:space="preserve"><value>Reason / notes</value></data>
+  <data name="Ui_SaveMovement" xml:space="preserve"><value>Save movement</value></data>
+  <data name="Ui_StockBalanceWillNotChange" xml:space="preserve"><value>Stock balance will not change</value></data>
+  <data name="Ui_SaveProduct" xml:space="preserve"><value>Save product</value></data>
+  <data name="Ui_ProductName" xml:space="preserve"><value>Product name</value></data>
+  <data name="Ui_ProductName2" xml:space="preserve"><value>Product name</value></data>
+  <data name="Ui_ProductCode" xml:space="preserve"><value>Product code</value></data>
+  <data name="Ui_TheCodeMustBeUnique" xml:space="preserve"><value>The code must be unique</value></data>
+  <data name="Ui_Barcode" xml:space="preserve"><value>Barcode</value></data>
+  <data name="Ui_TheBarcodeMustBeUnique" xml:space="preserve"><value>The barcode must be unique</value></data>
+  <data name="Ui_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Ui_Category2" xml:space="preserve"><value>+ Category</value></data>
+  <data name="Ui_SellingPrice" xml:space="preserve"><value>Selling price</value></data>
+  <data name="Ui_CostPrice" xml:space="preserve"><value>Cost price</value></data>
+  <data name="Ui_ReorderThreshold" xml:space="preserve"><value>Reorder threshold</value></data>
+  <data name="Ui_UnitOfMeasure" xml:space="preserve"><value>Unit of measure</value></data>
+  <data name="Ui_ProductImageOptional" xml:space="preserve"><value>Product image (optional)</value></data>
+  <data name="Ui_ChooseImage" xml:space="preserve"><value>Choose image</value></data>
+  <data name="App_StartupError" xml:space="preserve"><value>Startup error</value></data>
+  <data name="App_UnexpectedError" xml:space="preserve"><value>Unexpected error</value></data>
+  <data name="Main_PleaseSignInFirst" xml:space="preserve"><value>Please sign in first.</value></data>
+  <data name="Main_SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Main_MoreSections" xml:space="preserve"><value>More sections</value></data>
+  <data name="Main_SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Main_LowStockItems" xml:space="preserve"><value>Low-stock items</value></data>
+  <data name="Main_LowStockProducts" xml:space="preserve"><value>Low-stock products</value></data>
+  <data name="Main_ChangeLanguage" xml:space="preserve"><value>Change language</value></data>
+  <data name="Main_CouldNotOpenSales" xml:space="preserve"><value>Could not open Sales</value></data>
+  <data name="Main_CouldNotOpenInventoryCount" xml:space="preserve"><value>Could not open Inventory count</value></data>
+  <data name="Main_CouldNotOpenReturns" xml:space="preserve"><value>Could not open Returns</value></data>
+  <data name="Main_CouldNotOpenRoles" xml:space="preserve"><value>Could not open Roles</value></data>
+  <data name="Main_CouldNotOpenLoginAccounts" xml:space="preserve"><value>Could not open login accounts</value></data>
+  <data name="Main_LowStockProducts_2" xml:space="preserve"><value>Low-stock products</value></data>
+  <data name="Main_Inventory" xml:space="preserve"><value>Inventory</value></data>
+  <data name="Main_StockMovements" xml:space="preserve"><value>Stock movements</value></data>
+  <data name="Main_CouldNotOpenScreen" xml:space="preserve"><value>Could not open screen</value></data>
+  <data name="Main_DoYouWantToSign" xml:space="preserve"><value>Do you want to sign out?</value></data>
+  <data name="Main_YouDoNotHavePermission" xml:space="preserve"><value>You do not have permission to perform this action.</value></data>
+  <data name="Main_InsufficientPermissions" xml:space="preserve"><value>Insufficient permissions</value></data>
+  <data name="Employees_AddEmployee" xml:space="preserve"><value>Add employee</value></data>
+  <data name="Employees_AllEmployees" xml:space="preserve"><value>All employees</value></data>
+  <data name="Employees_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Employees_Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Employees_AllDepartments" xml:space="preserve"><value>All departments</value></data>
+  <data name="Employees_SearchForAnEmployee" xml:space="preserve"><value>Search for an employee...</value></data>
+  <data name="Employees_Employee" xml:space="preserve"><value>Employee</value></data>
+  <data name="Employees_EmployeeID" xml:space="preserve"><value>Employee ID</value></data>
+  <data name="Employees_Department" xml:space="preserve"><value>Department</value></data>
+  <data name="Employees_Position" xml:space="preserve"><value>Position</value></data>
+  <data name="Employees_JoinDate" xml:space="preserve"><value>Join date</value></data>
+  <data name="Employees_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Employees_Employees" xml:space="preserve"><value>employees</value></data>
+  <data name="Employees_NoMatchingEmployees" xml:space="preserve"><value>No matching employees.</value></data>
+  <data name="Employees_Employees_2" xml:space="preserve"><value>Employees</value></data>
+  <data name="Employees_View" xml:space="preserve"><value>View</value></data>
+  <data name="Employees_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Employees_DeactivateEmployee" xml:space="preserve"><value>Deactivate employee</value></data>
+  <data name="Employees_ReactivateEmployee" xml:space="preserve"><value>Reactivate employee</value></data>
+  <data name="Employees_FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Employees_Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Employees_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Employees_Branch" xml:space="preserve"><value>Branch</value></data>
+  <data name="Employees_HireDate" xml:space="preserve"><value>Hire date</value></data>
+  <data name="Employees_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Employees_EmployeeDetails" xml:space="preserve"><value>Employee details</value></data>
+  <data name="Employees_CouldNotShowDetails" xml:space="preserve"><value>Could not show details</value></data>
+  <data name="Employees_Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Employees_CouldNotChangeStatus" xml:space="preserve"><value>Could not change status</value></data>
+  <data name="Home_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Home_ChooseTheSectionYouWant" xml:space="preserve"><value>Choose the section you want to work on.</value></data>
+  <data name="ProductAnalysis_Today" xml:space="preserve"><value>Today</value></data>
+  <data name="ProductAnalysis_Last7Days" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="ProductAnalysis_Last30Days" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="ProductAnalysis_Last90Days" xml:space="preserve"><value>Last 90 days</value></data>
+  <data name="ProductAnalysis_ThisMonth" xml:space="preserve"><value>This month</value></data>
+  <data name="ProductAnalysis_CustomPeriod" xml:space="preserve"><value>Custom period</value></data>
+  <data name="ProductAnalysis_AllBranches" xml:space="preserve"><value>All branches</value></data>
+  <data name="ProductAnalysis_AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="ProductAnalysis_HighestSalesValue" xml:space="preserve"><value>Highest sales value</value></data>
+  <data name="ProductAnalysis_LowestSalesValue" xml:space="preserve"><value>Lowest sales value</value></data>
+  <data name="ProductAnalysis_HighestQuantity" xml:space="preserve"><value>Highest quantity</value></data>
+  <data name="ProductAnalysis_LowestQuantity" xml:space="preserve"><value>Lowest quantity</value></data>
+  <data name="ProductAnalysis_HighestDailyRate" xml:space="preserve"><value>Highest daily rate</value></data>
+  <data name="ProductAnalysis_LowestStock" xml:space="preserve"><value>Lowest stock</value></data>
+  <data name="ProductAnalysis_NameAZ" xml:space="preserve"><value>Name (A - Z)</value></data>
+  <data name="ProductAnalysis_SearchByProductNameOr" xml:space="preserve"><value>Search by product name or code...</value></data>
+  <data name="ProductAnalysis_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="ProductAnalysis_Product" xml:space="preserve"><value>Product</value></data>
+  <data name="ProductAnalysis_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="ProductAnalysis_QtySold" xml:space="preserve"><value>Qty sold</value></data>
+  <data name="ProductAnalysis_SalesValue" xml:space="preserve"><value>Sales value</value></data>
+  <data name="ProductAnalysis_Share" xml:space="preserve"><value>Share</value></data>
+  <data name="ProductAnalysis_AvgDailyQty" xml:space="preserve"><value>Avg daily qty</value></data>
+  <data name="ProductAnalysis_AvgPrice" xml:space="preserve"><value>Avg price</value></data>
+  <data name="ProductAnalysis_StockNow" xml:space="preserve"><value>Stock now</value></data>
+  <data name="ProductAnalysis_CoverDays" xml:space="preserve"><value>Cover (days)</value></data>
+  <data name="ProductAnalysis_Class" xml:space="preserve"><value>Class</value></data>
+  <data name="ProductAnalysis_Products" xml:space="preserve"><value>products</value></data>
+  <data name="ProductAnalysis_NoMatchingProducts" xml:space="preserve"><value>No matching products.</value></data>
+  <data name="ProductAnalysis_Period" xml:space="preserve"><value>Period</value></data>
+  <data name="ProductAnalysis_From" xml:space="preserve"><value>From</value></data>
+  <data name="ProductAnalysis_To" xml:space="preserve"><value>To</value></data>
+  <data name="ProductAnalysis_SortBy" xml:space="preserve"><value>Sort by</value></data>
+  <data name="ProductAnalysis_Top10ProductsBySales" xml:space="preserve"><value>Top 10 products (by sales value)</value></data>
+  <data name="ProductAnalysis_Bottom10ProductsAmongThose" xml:space="preserve"><value>Bottom 10 products (among those sold)</value></data>
+  <data name="ProductAnalysis_ProductsByPerformance" xml:space="preserve"><value>Products by performance</value></data>
+  <data name="ProductAnalysis_SalesDuringThePeriod" xml:space="preserve"><value>Sales during the period</value></data>
+  <data name="ProductAnalysis_ProductDetails" xml:space="preserve"><value>Product details</value></data>
+  <data name="ProductAnalysis_NoSalesInThisPeriod" xml:space="preserve"><value>No sales in this period.</value></data>
+  <data name="ProductAnalysis_TopSeller" xml:space="preserve"><value>Top seller</value></data>
+  <data name="ProductAnalysis_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="ProductAnalysis_Weak" xml:space="preserve"><value>Weak</value></data>
+  <data name="ProductAnalysis_NoSales" xml:space="preserve"><value>No sales</value></data>
+  <data name="ProductAnalysis_LoadingData" xml:space="preserve"><value>Loading data...</value></data>
+  <data name="ProductAnalysis_TotalSalesValue" xml:space="preserve"><value>Total sales value</value></data>
+  <data name="ProductAnalysis_TotalQuantitySold" xml:space="preserve"><value>Total quantity sold</value></data>
+  <data name="ProductAnalysis_ProductsSold" xml:space="preserve"><value>Products sold</value></data>
+  <data name="ProductAnalysis_AverageSalesPerProduct" xml:space="preserve"><value>Average sales per product</value></data>
+  <data name="ProductAnalysis_SoldProductsOnly" xml:space="preserve"><value>sold products only</value></data>
+  <data name="ProductAnalysis_NoProducts" xml:space="preserve"><value>No products.</value></data>
+  <data name="Products_AddProduct" xml:space="preserve"><value>Add product</value></data>
+  <data name="Products_AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="Products_AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Products_Categories" xml:space="preserve"><value>Categories</value></data>
+  <data name="Products_SearchForAProduct" xml:space="preserve"><value>Search for a product...</value></data>
+  <data name="Products_Image" xml:space="preserve"><value>Image</value></data>
+  <data name="Products_Product" xml:space="preserve"><value>Product</value></data>
+  <data name="Products_Barcode" xml:space="preserve"><value>Barcode</value></data>
+  <data name="Products_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Products_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Products_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Products_Products" xml:space="preserve"><value>products</value></data>
+  <data name="Products_Products_2" xml:space="preserve"><value>Products</value></data>
+  <data name="Products_AtOrBelowTheReorder" xml:space="preserve"><value>At or below the reorder level</value></data>
+  <data name="Products_DeactivateProduct" xml:space="preserve"><value>Deactivate product</value></data>
+  <data name="Products_ActivateProduct" xml:space="preserve"><value>Activate product</value></data>
+  <data name="Products_UnitsAndPurchasingData" xml:space="preserve"><value>Units and purchasing data</value></data>
+  <data name="Products_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Products_ScreenLoadingError" xml:space="preserve"><value>Screen loading error</value></data>
+  <data name="Products_SalePrice" xml:space="preserve"><value>Sale price</value></data>
+  <data name="Products_CostPrice" xml:space="preserve"><value>Cost price</value></data>
+  <data name="Products_Quantity_2" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Products_ReorderLevel" xml:space="preserve"><value>Reorder level</value></data>
+  <data name="Products_ProductDetails" xml:space="preserve"><value>Product details</value></data>
+  <data name="Products_ProductChangesSavedWithoutChanging" xml:space="preserve"><value>Product changes saved without changing stock balance.</value></data>
+  <data name="Products_CouldNotEditProduct" xml:space="preserve"><value>Could not edit product: </value></data>
+  <data name="Products_Deactivate" xml:space="preserve"><value>deactivate</value></data>
+  <data name="Products_Activate" xml:space="preserve"><value>activate</value></data>
+  <data name="Products_ConfirmStatusChange" xml:space="preserve"><value>Confirm status change</value></data>
+  <data name="Products_CouldNotChangeProductStatus" xml:space="preserve"><value>Could not change product status: </value></data>
+  <data name="Products_CouldNotOpenCategoryManagement" xml:space="preserve"><value>Could not open category management: </value></data>
+  <data name="Products_UnsupportedImageFormat" xml:space="preserve"><value>Unsupported image format.</value></data>
+  <data name="Products_ImageExceeds5MB" xml:space="preserve"><value>Image exceeds 5 MB.</value></data>
+  <data name="Products_SignInBeforeRecordingOpening" xml:space="preserve"><value>Sign in before recording opening stock.</value></data>
+  <data name="Products_OpeningStockWhenProductWas" xml:space="preserve"><value>Opening stock when product was created</value></data>
+  <data name="Products_ProductAddedSuccessfully" xml:space="preserve"><value>Product added successfully.</value></data>
+  <data name="Purchases_NewPurchaseOrder" xml:space="preserve"><value>New purchase order</value></data>
+  <data name="Purchases_AllSuppliers" xml:space="preserve"><value>All suppliers</value></data>
+  <data name="Purchases_SearchByOrderNumberOr" xml:space="preserve"><value>Search by order number or supplier...</value></data>
+  <data name="Purchases_OrderNo" xml:space="preserve"><value>Order no.</value></data>
+  <data name="Purchases_Supplier" xml:space="preserve"><value>Supplier</value></data>
+  <data name="Purchases_CreatedBy" xml:space="preserve"><value>Created by</value></data>
+  <data name="Purchases_Created" xml:space="preserve"><value>Created</value></data>
+  <data name="Purchases_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Purchases_ApprovedOn" xml:space="preserve"><value>Approved on</value></data>
+  <data name="Purchases_ApprovedBy" xml:space="preserve"><value>Approved by</value></data>
+  <data name="Purchases_Orders" xml:space="preserve"><value>orders</value></data>
+  <data name="Purchases_NoMatchingPurchaseOrders" xml:space="preserve"><value>No matching purchase orders.</value></data>
+  <data name="Purchases_Purchases" xml:space="preserve"><value>Purchases</value></data>
+  <data name="Purchases_WaitingForApproval" xml:space="preserve"><value>Waiting for approval</value></data>
+  <data name="Purchases_Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="Purchases_Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Purchases_Received" xml:space="preserve"><value>Received</value></data>
+  <data name="Purchases_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Purchases_Processing" xml:space="preserve"><value>Processing</value></data>
+  <data name="Purchases_ViewOrder" xml:space="preserve"><value>View order</value></data>
+  <data name="Purchases_CancelOrder" xml:space="preserve"><value>Cancel order</value></data>
+  <data name="Purchases_OnlyOrdersWaitingForApproval" xml:space="preserve"><value>Only orders waiting for approval can be cancelled</value></data>
+  <data name="Purchases_CouldNotOpenTheOrder" xml:space="preserve"><value>Could not open the order</value></data>
+  <data name="Purchases_ConfirmCancellation" xml:space="preserve"><value>Confirm cancellation</value></data>
+  <data name="Purchases_CouldNotCancel" xml:space="preserve"><value>Could not cancel</value></data>
+  <data name="Reports_Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Reports_ProductSalesAnalysis" xml:space="preserve"><value>Product sales analysis</value></data>
+  <data name="Reports_TotalProducts" xml:space="preserve"><value>Total products</value></data>
+  <data name="Reports_NetProfit" xml:space="preserve"><value>Net profit</value></data>
+  <data name="Reports_TotalPurchases" xml:space="preserve"><value>Total purchases</value></data>
+  <data name="Reports_TotalSales" xml:space="preserve"><value>Total sales</value></data>
+  <data name="Reports_Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Reports_RecentTransactions" xml:space="preserve"><value>Recent transactions</value></data>
+  <data name="Reports_Uncategorised" xml:space="preserve"><value>Uncategorised</value></data>
+  <data name="Reports_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Reports_SalesByCategory" xml:space="preserve"><value>Sales by category</value></data>
+  <data name="Reports_SalesInTheLast7" xml:space="preserve"><value>Sales in the last 7 days</value></data>
+  <data name="Reports_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Reports_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Reports_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Reports_Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="Reports_NoTransactionsYet" xml:space="preserve"><value>No transactions yet.</value></data>
+  <data name="Reports_Sales" xml:space="preserve"><value>Sales</value></data>
+  <data name="Reports_Purchases" xml:space="preserve"><value>Purchases</value></data>
+  <data name="Settings_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_InterfaceLanguageAndLayoutDirection" xml:space="preserve"><value>Interface language and layout direction.</value></data>
+  <data name="Settings_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Settings_Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Settings_Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Settings_MyPermissions" xml:space="preserve"><value>My permissions</value></data>
+  <data name="Settings_MyAccount" xml:space="preserve"><value>My account</value></data>
+  <data name="Settings_TheSignedInAccount" xml:space="preserve"><value>The signed-in account.</value></data>
+  <data name="Shifts_CloseShift" xml:space="preserve"><value>Close shift</value></data>
+  <data name="Shifts_AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Shifts_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Shifts_WaitingForApproval" xml:space="preserve"><value>Waiting for approval</value></data>
+  <data name="Shifts_Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Shifts_SearchByEmployeeCode" xml:space="preserve"><value>Search by employee code</value></data>
+  <data name="Shifts_Employee" xml:space="preserve"><value>Employee</value></data>
+  <data name="Shifts_From" xml:space="preserve"><value>From</value></data>
+  <data name="Shifts_To" xml:space="preserve"><value>To</value></data>
+  <data name="Shifts_EmployeeCode" xml:space="preserve"><value>Employee code</value></data>
+  <data name="Shifts_ShiftNo" xml:space="preserve"><value>Shift no.</value></data>
+  <data name="Shifts_Started" xml:space="preserve"><value>Started</value></data>
+  <data name="Shifts_OpeningCash" xml:space="preserve"><value>Opening cash</value></data>
+  <data name="Shifts_CashSales" xml:space="preserve"><value>Cash sales</value></data>
+  <data name="Shifts_OtherMethods" xml:space="preserve"><value>Other methods</value></data>
+  <data name="Shifts_CountedAtClose" xml:space="preserve"><value>Counted at close</value></data>
+  <data name="Shifts_Expected" xml:space="preserve"><value>Expected</value></data>
+  <data name="Shifts_Difference" xml:space="preserve"><value>Difference</value></data>
+  <data name="Shifts_Ended" xml:space="preserve"><value>Ended</value></data>
+  <data name="Shifts_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Shifts_Shifts" xml:space="preserve"><value>shifts</value></data>
+  <data name="Shifts_NoMatchingShifts" xml:space="preserve"><value>No matching shifts.</value></data>
+  <data name="Shifts_ShiftsCashCustody" xml:space="preserve"><value>Shifts &amp; cash custody</value></data>
+  <data name="Shifts_WaitingForTheDifferenceTo" xml:space="preserve"><value>Waiting for the difference to be approved</value></data>
+  <data name="Shifts_ShiftDetails" xml:space="preserve"><value>Shift details</value></data>
+  <data name="Shifts_ApproveTheDifference" xml:space="preserve"><value>Approve the difference</value></data>
+  <data name="Shifts_ThisScreenShowsYourOwn" xml:space="preserve"><value>This screen shows your own shifts only because your account is not linked to a branch.</value></data>
+  <data name="Shifts_YouHaveNoOpenShift" xml:space="preserve"><value>You have no open shift.</value></data>
+  <data name="Shifts_CouldNotApprove" xml:space="preserve"><value>Could not approve</value></data>
+  <data name="Shifts_TheShiftIsStillOpen" xml:space="preserve"><value>The shift is still open. The detail of each payment method appears after closing.</value></data>
+  <data name="Shifts_NoPerMethodDetailFor" xml:space="preserve"><value>No per-method detail for this shift (an older shift: cash only).</value></data>
+  <data name="Shifts_CouldNotShowTheDetails" xml:space="preserve"><value>Could not show the details</value></data>
+  <data name="Suppliers_AddSupplier" xml:space="preserve"><value>Add supplier</value></data>
+  <data name="Suppliers_SearchBySupplierNameOr" xml:space="preserve"><value>Search by supplier name or code...</value></data>
+  <data name="Suppliers_TotalSuppliers" xml:space="preserve"><value>Total suppliers</value></data>
+  <data name="Suppliers_ActiveSuppliers" xml:space="preserve"><value>Active suppliers</value></data>
+  <data name="Suppliers_InactiveSuppliers" xml:space="preserve"><value>Inactive suppliers</value></data>
+  <data name="Suppliers_SupplierName" xml:space="preserve"><value>Supplier name</value></data>
+  <data name="Suppliers_TaxNumber" xml:space="preserve"><value>Tax number</value></data>
+  <data name="Suppliers_Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Suppliers_Suppliers" xml:space="preserve"><value>suppliers</value></data>
+  <data name="Suppliers_NoSuppliersMatchYourSearch" xml:space="preserve"><value>No suppliers match your search.</value></data>
+  <data name="Suppliers_Suppliers_2" xml:space="preserve"><value>Suppliers</value></data>
+  <data name="Suppliers_EditSupplier" xml:space="preserve"><value>Edit supplier</value></data>
+  <data name="Suppliers_DeactivateSupplier" xml:space="preserve"><value>Deactivate supplier</value></data>
+  <data name="Suppliers_ActivateSupplier" xml:space="preserve"><value>Activate supplier</value></data>
+  <data name="Suppliers_DeleteSupplier" xml:space="preserve"><value>Delete supplier</value></data>
+  <data name="Suppliers_CouldNotLoadSuppliers" xml:space="preserve"><value>Could not load suppliers</value></data>
+  <data name="Suppliers_CouldNotSaveSupplierCheck" xml:space="preserve"><value>Could not save supplier. Check duplicate tax number or code.</value></data>
+  <data name="Suppliers_CouldNotUpdateSupplier" xml:space="preserve"><value>Could not update supplier</value></data>
+  <data name="Suppliers_ConfirmAction" xml:space="preserve"><value>Confirm action</value></data>
+  <data name="Suppliers_CannotDelete" xml:space="preserve"><value>Cannot delete</value></data>
+  <data name="Suppliers_ConfirmDeletion" xml:space="preserve"><value>Confirm deletion</value></data>
+  <data name="Suppliers_TheSupplierCannotBeDeleted" xml:space="preserve"><value>The supplier cannot be deleted because other records refer to it. You can deactivate it instead.</value></data>
+  <data name="DatabaseErrorClassifier_CouldNotReachTheDatabase" xml:space="preserve"><value>Could not reach the database. Make sure SQL Server is running and the connection settings are correct, then try again.</value></data>
+  <data name="DatabaseErrorClassifier_TheDatabaseConnectionTimedOut" xml:space="preserve"><value>The database connection timed out. The server may still be starting; try again in a moment.</value></data>
+  <data name="DatabaseErrorClassifier_SQLServerRejectedTheCredentials" xml:space="preserve"><value>SQL Server rejected the credentials stored in the connection settings.</value></data>
+  <data name="DatabaseErrorClassifier_TheConfiguredDatabaseDoesNot" xml:space="preserve"><value>The configured database does not exist or cannot be opened.</value></data>
+  <data name="DatabaseErrorClassifier_TheDatabaseSchemaIsOlder" xml:space="preserve"><value>The database schema is older than this version of the program. Run Update-Database and restart.</value></data>
+  <data name="DatabaseErrorClassifier_TheApplicationSettingsAreIncomplete" xml:space="preserve"><value>The application settings are incomplete (connection string or initial administrator).</value></data>
+  <data name="DatabaseErrorClassifier_AnUnexpectedErrorOccurredCheck" xml:space="preserve"><value>An unexpected error occurred. Check the log file for details.</value></data>
+  <data name="AccountText_TheUsernameIs3To" xml:space="preserve"><value>The username is 3 to 50 English letters or digits (. - _ are allowed).</value></data>
+  <data name="AccountText_TheUsernameIsAlreadyTaken" xml:space="preserve"><value>The username is already taken.</value></data>
+  <data name="AccountText_ThePasswordMustBeAt" xml:space="preserve"><value>The password must be at least 8 characters.</value></data>
+  <data name="AccountText_ThePasswordAndItsConfirmation" xml:space="preserve"><value>The password and its confirmation are different.</value></data>
+  <data name="AccountText_NoActiveEmployeeHasThis" xml:space="preserve"><value>No active employee has this code.</value></data>
+  <data name="AccountText_ThisEmployeeIsNotActive" xml:space="preserve"><value>This employee is not active.</value></data>
+  <data name="AccountText_ThisEmployeeAlreadyHasAn" xml:space="preserve"><value>This employee already has an account.</value></data>
+  <data name="AccountText_ChooseARole" xml:space="preserve"><value>Choose a role.</value></data>
+  <data name="AccountText_YouCannotGrantThisRole" xml:space="preserve"><value>You cannot grant this role.</value></data>
+  <data name="AccountText_TheRoleDoesNotExist" xml:space="preserve"><value>The role does not exist or is not active.</value></data>
+  <data name="AccountText_TheAccountDoesNotExist" xml:space="preserve"><value>The account does not exist.</value></data>
+  <data name="AccountText_YouCannotChangeTheRole" xml:space="preserve"><value>You cannot change the role or the status of your own account.</value></data>
+  <data name="AccountText_YouCannotDeleteYourOwn" xml:space="preserve"><value>You cannot delete your own account.</value></data>
+  <data name="AccountText_ThePermissionDoesNotExist" xml:space="preserve"><value>The permission does not exist.</value></data>
+  <data name="AccountText_EnterAReasonUpTo" xml:space="preserve"><value>Enter a reason (up to 300 characters) for every permission granted or denied.</value></data>
+  <data name="AccountText_YouCannotChangeAnAccount" xml:space="preserve"><value>You cannot change an account at or above your own level.</value></data>
+  <data name="ReturnText_ThereIsNoOpenShift" xml:space="preserve"><value>There is no open shift. Start a shift before taking a return.</value></data>
+  <data name="ReturnText_YourCurrentShiftIsNot" xml:space="preserve"><value>Your current shift is not open.</value></data>
+  <data name="ReturnText_TheInvoiceNumberDoesNot" xml:space="preserve"><value>The invoice number does not exist.</value></data>
+  <data name="ReturnText_ThisInvoiceIsNotCompleted" xml:space="preserve"><value>This invoice is not completed and cannot be returned.</value></data>
+  <data name="ReturnText_ThisInvoiceBelongsToAnother" xml:space="preserve"><value>This invoice belongs to another branch. The return needs a supervisor.</value></data>
+  <data name="ReturnText_InvalidQuantityAboveZeroWith" xml:space="preserve"><value>Invalid quantity: above zero with at most 3 decimals.</value></data>
+  <data name="ReturnText_SelectAtLeastOneProduct" xml:space="preserve"><value>Select at least one product with a valid quantity.</value></data>
+  <data name="ReturnText_TheReturnReasonIsRequired" xml:space="preserve"><value>The return reason is required.</value></data>
+  <data name="ReturnText_RefundsCannotExceedWhatWas" xml:space="preserve"><value>Refunds cannot exceed what was paid for the invoice.</value></data>
+  <data name="ReturnText_TheSupervisorSLoginIs" xml:space="preserve"><value>The supervisor's login is not valid, or he cannot approve returns.</value></data>
+  <data name="ReturnText_RefundingWithAMethodOther" xml:space="preserve"><value>Refunding with a method other than the original payment needs a supervisor.</value></data>
+  <data name="ReturnText_AnotherOperationChangedThisData" xml:space="preserve"><value>Another operation changed this data. Reopen the invoice and try again.</value></data>
+  <data name="ShiftText_Cash" xml:space="preserve"><value>Cash</value></data>
+  <data name="ShiftText_Card" xml:space="preserve"><value>Card</value></data>
+  <data name="ShiftText_EWallet" xml:space="preserve"><value>E-Wallet</value></data>
+  <data name="ShiftText_BankTransfer" xml:space="preserve"><value>Bank transfer</value></data>
+  <data name="ShiftText_Balanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="ShiftText_Shortage" xml:space="preserve"><value>Shortage</value></data>
+  <data name="ShiftText_Surplus" xml:space="preserve"><value>Surplus</value></data>
+  <data name="ShiftText_Differences" xml:space="preserve"><value>Differences</value></data>
+  <data name="ShiftText_NoEmployeeHasThisCode" xml:space="preserve"><value>No employee has this code.</value></data>
+  <data name="ShiftText_ThisCodeDoesNotBelong" xml:space="preserve"><value>This code does not belong to your account. A shift cannot be started in another employee's name.</value></data>
+  <data name="ShiftText_YourAccountIsNotLinked" xml:space="preserve"><value>Your account is not linked to an employee. Ask a manager to link it.</value></data>
+  <data name="ShiftText_YouAlreadyHaveAnOpen" xml:space="preserve"><value>You already have an open shift. Close it before starting a new one.</value></data>
+  <data name="ShiftText_NoPOSTerminalIsFree" xml:space="preserve"><value>No POS terminal is free: every terminal has an open shift.</value></data>
+  <data name="ShiftText_InvalidAmountCashCannotBe" xml:space="preserve"><value>Invalid amount: cash cannot be negative and amounts have at most two decimals.</value></data>
+  <data name="ShiftText_ThisShiftIsNoLonger" xml:space="preserve"><value>This shift is no longer open.</value></data>
+  <data name="ShiftText_ExpectedCashIsNegativeReview" xml:space="preserve"><value>Expected cash is negative; review the shift movements before closing.</value></data>
+  <data name="ShiftText_TheShiftWasNotFound" xml:space="preserve"><value>The shift was not found.</value></data>
+  <data name="ShiftText_TheShiftWasChangedBy" xml:space="preserve"><value>The shift was changed by another operation. Reopen the screen and try again.</value></data>
+  <data name="AccountEditor_Username" xml:space="preserve"><value>Username</value></data>
+  <data name="AccountEditor_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="AccountEditor_ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="AccountEditor_RoleDecidesThePermissions" xml:space="preserve"><value>Role (decides the permissions)</value></data>
+  <data name="AccountEditor_EditAccountNexusPOS" xml:space="preserve"><value>Edit account | NexusPOS</value></data>
+  <data name="AccountEditor_CreateAccountNexusPOS" xml:space="preserve"><value>Create account | NexusPOS</value></data>
+  <data name="AccountEditor_LoadEmployee" xml:space="preserve"><value>Load employee</value></data>
+  <data name="AccountEditor_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="AccountEditor_Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="AccountEditor_SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="AccountEditor_SaveAccount" xml:space="preserve"><value>Save account</value></data>
+  <data name="AccountEditor_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="AccountEditor_EditTheLoginRoleAnd" xml:space="preserve"><value>Edit the login, role and status. The password changes only if you type a new one.</value></data>
+  <data name="AccountEditor_TypeTheEmployeeCodeTo" xml:space="preserve"><value>Type the employee code to load the employee, then create the login and choose the role.</value></data>
+  <data name="AccountEditor_EnterTheEmployeeCode" xml:space="preserve"><value>Enter the employee code.</value></data>
+  <data name="AccountEditor_EmployeeName" xml:space="preserve"><value>Employee name</value></data>
+  <data name="AccountEditor_JobTitle" xml:space="preserve"><value>Job title</value></data>
+  <data name="AccountEditor_EmployeeStatus" xml:space="preserve"><value>Employee status</value></data>
+  <data name="AccountEditor_EmployeeTypeRole" xml:space="preserve"><value>Employee type (role)</value></data>
+  <data name="AccountEditor_TheUsernameIsRequired" xml:space="preserve"><value>The username is required.</value></data>
+  <data name="AccountEditor_ThePasswordIsRequired" xml:space="preserve"><value>The password is required.</value></data>
+  <data name="AccountEditor_ConfirmThePassword" xml:space="preserve"><value>Confirm the password.</value></data>
+  <data name="AccountEditor_NewPasswordOptional" xml:space="preserve"><value>New password (optional)</value></data>
+  <data name="AccountEditor_ConfirmTheNewPassword" xml:space="preserve"><value>Confirm the new password</value></data>
+  <data name="AccountEditor_AccountStatus" xml:space="preserve"><value>Account status</value></data>
+  <data name="AccountEditor_AccountCreated" xml:space="preserve"><value>Account created</value></data>
+  <data name="AccountEditor_CreatedBy" xml:space="preserve"><value>Created by</value></data>
+  <data name="AccountEditor_LastModified" xml:space="preserve"><value>Last modified</value></data>
+  <data name="AccountEditor_ModifiedBy" xml:space="preserve"><value>Modified by</value></data>
+  <data name="AccountEditor_LastSignIn" xml:space="preserve"><value>Last sign-in</value></data>
+  <data name="AccountEditor_Account" xml:space="preserve"><value>Account</value></data>
+  <data name="AccountEditor_ThisEmployeeIsNotActive" xml:space="preserve"><value>This employee is not active; an account cannot be created.</value></data>
+  <data name="AccountEditor_NotSetChooseARole" xml:space="preserve"><value>Not set: choose a role</value></data>
+  <data name="AccountsManagement_LoginAccountsNexusPOS" xml:space="preserve"><value>Login accounts | NexusPOS</value></data>
+  <data name="AccountsManagement_CreateAccount" xml:space="preserve"><value>Create account</value></data>
+  <data name="AccountsManagement_YouDoNotHavePermission" xml:space="preserve"><value>You do not have permission to create accounts.</value></data>
+  <data name="AccountsManagement_SearchByCodeNameUsername" xml:space="preserve"><value>Search by code, name, username or email...</value></data>
+  <data name="AccountsManagement_Accounts" xml:space="preserve"><value>accounts</value></data>
+  <data name="AccountsManagement_NoMatchingAccounts" xml:space="preserve"><value>No matching accounts.</value></data>
+  <data name="AccountsManagement_LoginAccounts" xml:space="preserve"><value>Login accounts</value></data>
+  <data name="AccountsManagement_EditAccount" xml:space="preserve"><value>Edit account</value></data>
+  <data name="AccountsManagement_PersonalPermissions" xml:space="preserve"><value>Personal permissions</value></data>
+  <data name="AccountsManagement_DeactivateAccount" xml:space="preserve"><value>Deactivate account</value></data>
+  <data name="AccountsManagement_ActivateAccount" xml:space="preserve"><value>Activate account</value></data>
+  <data name="AccountsManagement_DeleteAccount" xml:space="preserve"><value>Delete account</value></data>
+  <data name="AccountsManagement_TheAccountWasCreated" xml:space="preserve"><value>The account was created.</value></data>
+  <data name="AccountsManagement_TheAccountWasDeactivatedThe" xml:space="preserve"><value>The account was deactivated. The user cannot sign in; his past operations are kept.</value></data>
+  <data name="AccountsManagement_TheAccountWasActivated" xml:space="preserve"><value>The account was activated.</value></data>
+  <data name="AccountsManagement_TheAccountWasDeletedIts" xml:space="preserve"><value>The account was deleted; its history was kept.</value></data>
+  <data name="Choice_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="CloseShift_CloseShiftNexusPOS" xml:space="preserve"><value>Close shift | NexusPOS</value></data>
+  <data name="CloseShift_ConfirmClosing" xml:space="preserve"><value>Confirm closing</value></data>
+  <data name="CloseShift_NotesOptional" xml:space="preserve"><value>Notes (optional)</value></data>
+  <data name="CloseShift_ReviewTheShiftThenEnter" xml:space="preserve"><value>Review the shift, then enter the amount you really hold for each payment method.</value></data>
+  <data name="CloseShift_ShiftDetails" xml:space="preserve"><value>Shift details</value></data>
+  <data name="CloseShift_AmountsHeldAtClosing" xml:space="preserve"><value>Amounts held at closing</value></data>
+  <data name="CloseShift_ShiftNumber" xml:space="preserve"><value>Shift number</value></data>
+  <data name="CloseShift_ShiftStarted" xml:space="preserve"><value>Shift started</value></data>
+  <data name="CloseShift_OpeningCash" xml:space="preserve"><value>Opening cash</value></data>
+  <data name="CloseShift_TotalSalesInTheShift" xml:space="preserve"><value>Total sales in the shift</value></data>
+  <data name="CloseShift_PaymentMethod" xml:space="preserve"><value>Payment method</value></data>
+  <data name="CloseShift_Expected" xml:space="preserve"><value>Expected</value></data>
+  <data name="CloseShift_ActualAmount" xml:space="preserve"><value>Actual amount</value></data>
+  <data name="CloseShift_TotalEntered" xml:space="preserve"><value>Total entered: </value></data>
+  <data name="CloseShift_InvalidAmountNumbersOnlyAt" xml:space="preserve"><value>Invalid amount: numbers only, at most two decimals.</value></data>
+  <data name="CloseShift_CashCannotBeNegative" xml:space="preserve"><value>Cash cannot be negative.</value></data>
+  <data name="CloseShift_TheShiftWillBeClosed" xml:space="preserve"><value>The shift will be closed with the amounts entered and cannot be edited afterwards. Continue?</value></data>
+  <data name="CloseShift_ConfirmClosingTheShift" xml:space="preserve"><value>Confirm closing the shift</value></data>
+  <data name="CloseShift_ShiftClosed" xml:space="preserve"><value>Shift closed</value></data>
+  <data name="CloseShift_StatusBalancedNoDifference" xml:space="preserve"><value>Status: balanced. No difference.</value></data>
+  <data name="Login_NexusPOSSignIn" xml:space="preserve"><value>NexusPOS - Sign in</value></data>
+  <data name="Login_WelcomeBackToNexusPOS" xml:space="preserve"><value>Welcome back to NexusPOS!</value></data>
+  <data name="Login_UsernameOrEmail" xml:space="preserve"><value>Username or email</value></data>
+  <data name="Login_RememberMe" xml:space="preserve"><value>Remember me</value></data>
+  <data name="Login_ForgotYourPassword" xml:space="preserve"><value>Forgot your password?</value></data>
+  <data name="Login_SmartManagementForMoreSales" xml:space="preserve"><value>Smart management.. for more sales</value></data>
+  <data name="Login_ShowHidePassword" xml:space="preserve"><value>Show / hide password</value></data>
+  <data name="Login_ToResetYourPasswordPlease" xml:space="preserve"><value>To reset your password, please contact the system administrator.</value></data>
+  <data name="Login_SigningIn" xml:space="preserve"><value>Signing in...</value></data>
+  <data name="MyPermissions_MyPermissionsNexusPOS" xml:space="preserve"><value>My permissions | NexusPOS</value></data>
+  <data name="MyPermissions_User" xml:space="preserve"><value>User</value></data>
+  <data name="MyPermissions_Role" xml:space="preserve"><value>Role</value></data>
+  <data name="MyPermissions_TheAdminAccountHasEvery" xml:space="preserve"><value>The Admin account has every permission in the system.</value></data>
+  <data name="MyPermissions_ViewOnlyPermissionsAreChanged" xml:space="preserve"><value>View only. Permissions are changed by an administrator from the Roles screen.</value></data>
+  <data name="MyPermissions_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="MyPermissions_Granted" xml:space="preserve"><value>Granted</value></data>
+  <data name="MyPermissions_NotGranted" xml:space="preserve"><value>Not granted</value></data>
+  <data name="PermissionOverrides_SearchByPermissionNameOr" xml:space="preserve"><value>Search by permission name or code...</value></data>
+  <data name="PermissionOverrides_AllModules" xml:space="preserve"><value>All modules</value></data>
+  <data name="PermissionOverrides_AllPermissions" xml:space="preserve"><value>All permissions</value></data>
+  <data name="PermissionOverrides_PersonalSettingsOnly" xml:space="preserve"><value>Personal settings only</value></data>
+  <data name="PermissionOverrides_Module" xml:space="preserve"><value>Module</value></data>
+  <data name="PermissionOverrides_Permission" xml:space="preserve"><value>Permission</value></data>
+  <data name="PermissionOverrides_FromTheRole" xml:space="preserve"><value>From the role</value></data>
+  <data name="PermissionOverrides_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="PermissionOverrides_PersonalSetting" xml:space="preserve"><value>Personal setting</value></data>
+  <data name="PermissionOverrides_ReasonRequired" xml:space="preserve"><value>Reason (required)</value></data>
+  <data name="PermissionOverrides_Effective" xml:space="preserve"><value>Effective</value></data>
+  <data name="PermissionOverrides_Permissions" xml:space="preserve"><value>permissions</value></data>
+  <data name="PermissionOverrides_NoMatchingPermissions" xml:space="preserve"><value>No matching permissions.</value></data>
+  <data name="PermissionOverrides_PersonalPermissionsOfTheAccount" xml:space="preserve"><value>Personal permissions of the account</value></data>
+  <data name="PermissionOverrides_ThereAreUnsavedChangesClose" xml:space="preserve"><value>There are unsaved changes. Close without saving them?</value></data>
+  <data name="PermissionOverrides_FollowTheRole" xml:space="preserve"><value>Follow the role</value></data>
+  <data name="PermissionOverrides_Grant" xml:space="preserve"><value>Grant</value></data>
+  <data name="PermissionOverrides_Deny" xml:space="preserve"><value>Deny</value></data>
+  <data name="PermissionOverrides_Allowed" xml:space="preserve"><value>Allowed</value></data>
+  <data name="PermissionOverrides_NotAllowed" xml:space="preserve"><value>Not allowed</value></data>
+  <data name="ProductUnits_ProductUnitsAndPurchasingData" xml:space="preserve"><value>Product units and purchasing data | NexusPOS</value></data>
+  <data name="ProductUnits_None" xml:space="preserve"><value>— None —</value></data>
+  <data name="ProductUnits_SavePurchasingData" xml:space="preserve"><value>Save purchasing data</value></data>
+  <data name="ProductUnits_ManufacturerBrand" xml:space="preserve"><value>Manufacturer / brand</value></data>
+  <data name="ProductUnits_UsualSupplier" xml:space="preserve"><value>Usual supplier</value></data>
+  <data name="ProductUnits_PurchasingData" xml:space="preserve"><value>Purchasing data</value></data>
+  <data name="ProductUnits_ProductUnits" xml:space="preserve"><value>Product units</value></data>
+  <data name="ProductUnits_QuickPick" xml:space="preserve"><value>— Quick pick —</value></data>
+  <data name="ProductUnits_BaseUnitFactor1" xml:space="preserve"><value>Base unit (factor 1)</value></data>
+  <data name="ProductUnits_AllowedForPurchase" xml:space="preserve"><value>Allowed for purchase</value></data>
+  <data name="ProductUnits_AllowedForSale" xml:space="preserve"><value>Allowed for sale</value></data>
+  <data name="ProductUnits_AddUnit" xml:space="preserve"><value>Add unit</value></data>
+  <data name="ProductUnits_QuickPick_2" xml:space="preserve"><value>Quick pick</value></data>
+  <data name="ProductUnits_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="ProductUnits_ArabicName" xml:space="preserve"><value>Arabic name</value></data>
+  <data name="ProductUnits_EnglishName" xml:space="preserve"><value>English name</value></data>
+  <data name="ProductUnits_FactorToBaseUnit" xml:space="preserve"><value>Factor to base unit</value></data>
+  <data name="ProductUnits_AddAUnit" xml:space="preserve"><value>Add a unit</value></data>
+  <data name="ProductUnits_Arabic" xml:space="preserve"><value>Arabic</value></data>
+  <data name="ProductUnits_English" xml:space="preserve"><value>English</value></data>
+  <data name="ProductUnits_Factor" xml:space="preserve"><value>Factor</value></data>
+  <data name="ProductUnits_Base" xml:space="preserve"><value>Base</value></data>
+  <data name="ProductUnits_Purchase" xml:space="preserve"><value>Purchase</value></data>
+  <data name="ProductUnits_Sale" xml:space="preserve"><value>Sale</value></data>
+  <data name="ProductUnits_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="ProductUnits_Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="ProductUnits_Units" xml:space="preserve"><value>units</value></data>
+  <data name="ProductUnits_NoUnitsDefinedTheProduct" xml:space="preserve"><value>No units defined; the product is bought in its base unit.</value></data>
+  <data name="ProductUnits_DeactivateUnit" xml:space="preserve"><value>Deactivate unit</value></data>
+  <data name="ProductUnits_ActivateUnit" xml:space="preserve"><value>Activate unit</value></data>
+  <data name="ProductUnits_EnterTheCodeAndThe" xml:space="preserve"><value>Enter the code and the Arabic and English names.</value></data>
+  <data name="ProductUnits_TheFactorMustBeGreater" xml:space="preserve"><value>The factor must be greater than zero.</value></data>
+  <data name="ProductUnits_ThisCodeIsAlreadyUsed" xml:space="preserve"><value>This code is already used for the product.</value></data>
+  <data name="ProductUnits_TheProductAlreadyHasA" xml:space="preserve"><value>The product already has a base unit.</value></data>
+  <data name="ProductUnits_TheUnitWasAdded" xml:space="preserve"><value>The unit was added.</value></data>
+  <data name="ProductUnits_PurchasingDataSaved" xml:space="preserve"><value>Purchasing data saved.</value></data>
+  <data name="PurchaseOrderDetails_PurchaseOrderDetailsNexusPOS" xml:space="preserve"><value>Purchase order details | NexusPOS</value></data>
+  <data name="PurchaseOrderDetails_PurchaseOrder" xml:space="preserve"><value>Purchase order </value></data>
+  <data name="PurchaseOrderDetails_SupplierPhone" xml:space="preserve"><value>Supplier phone</value></data>
+  <data name="PurchaseOrderDetails_CreatedOn" xml:space="preserve"><value>Created on</value></data>
+  <data name="PurchaseOrderDetails_RejectedBy" xml:space="preserve"><value>Rejected by</value></data>
+  <data name="PurchaseOrderDetails_RejectedOn" xml:space="preserve"><value>Rejected on</value></data>
+  <data name="PurchaseOrderDetails_RejectionReason" xml:space="preserve"><value>Rejection reason</value></data>
+  <data name="PurchaseOrderDetails_ReceivedBy" xml:space="preserve"><value>Received by</value></data>
+  <data name="PurchaseOrderDetails_ReceivedOn" xml:space="preserve"><value>Received on</value></data>
+  <data name="PurchaseOrderDetails_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="PurchaseOrderDetails_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="PurchaseOrderDetails_Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="PurchaseOrderDetails_UnitPrice" xml:space="preserve"><value>Unit price</value></data>
+  <data name="PurchaseOrderDetails_LineTotal" xml:space="preserve"><value>Line total</value></data>
+  <data name="PurchaseOrderDetails_Items" xml:space="preserve"><value>items</value></data>
+  <data name="PurchaseOrderDetails_TheOrderHasNoItems" xml:space="preserve"><value>The order has no items.</value></data>
+  <data name="PurchaseOrderDetails_RequestedItems" xml:space="preserve"><value>Requested items</value></data>
+  <data name="PurchaseOrderDetails_OrderTotal" xml:space="preserve"><value>Order total: </value></data>
+  <data name="PurchaseOrderDetails_EditQuantity" xml:space="preserve"><value>Edit quantity</value></data>
+  <data name="PurchaseOrderDetails_RemoveItem" xml:space="preserve"><value>Remove item</value></data>
+  <data name="PurchaseOrderDetails_CurrentStock" xml:space="preserve"><value>Current stock</value></data>
+  <data name="PurchaseOrderDetails_Minimum" xml:space="preserve"><value>Minimum</value></data>
+  <data name="PurchaseOrderDetails_DailyRate" xml:space="preserve"><value>Daily rate</value></data>
+  <data name="PurchaseOrderDetails_CoversDays" xml:space="preserve"><value>Covers (days)</value></data>
+  <data name="PurchaseOrderDetails_RequestedBaseUnits" xml:space="preserve"><value>Requested (base units)</value></data>
+  <data name="PurchaseOrderDetails_SuggestedQty" xml:space="preserve"><value>Suggested qty</value></data>
+  <data name="PurchaseOrderDetails_NoSalesData" xml:space="preserve"><value>No sales data</value></data>
+  <data name="PurchaseOrderDetails_Alert" xml:space="preserve"><value>Alert</value></data>
+  <data name="PurchaseOrderDetails_SalesRank" xml:space="preserve"><value>Sales rank</value></data>
+  <data name="PurchaseOrderDetails_NoData" xml:space="preserve"><value>No data.</value></data>
+  <data name="PurchaseOrderDetails_ItemAnalysisFromRealSales" xml:space="preserve"><value>Item analysis (from real sales and stock)</value></data>
+  <data name="PurchaseOrderDetails_ASuggestionIsOnlyShown" xml:space="preserve"><value>A suggestion is only shown when there are real sales; it covers 30 days of sales plus the minimum level. Sales are company-wide.</value></data>
+  <data name="PurchaseOrderDetails_BestSellers" xml:space="preserve"><value>Best sellers: </value></data>
+  <data name="PurchaseOrderDetails_SlowestSellers" xml:space="preserve"><value>Slowest sellers: </value></data>
+  <data name="PurchaseOrderDetails_AtMinimum" xml:space="preserve"><value>At minimum</value></data>
+  <data name="PurchaseOrderDetails_NearStockOut" xml:space="preserve"><value>Near stock-out</value></data>
+  <data name="PurchaseOrderDetails_Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="PurchaseOrderDetails_Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="PurchaseOrderDetails_ReceiveGoods" xml:space="preserve"><value>Receive goods</value></data>
+  <data name="PurchaseOrderDetails_PrintOrder" xml:space="preserve"><value>Print order</value></data>
+  <data name="PurchaseOrderDetails_ThisOrderWasChangedBy" xml:space="preserve"><value>This order was changed by another user. The screen will refresh.</value></data>
+  <data name="PurchaseOrderDetails_ConfirmRemoval" xml:space="preserve"><value>Confirm removal</value></data>
+  <data name="PurchaseOrderDetails_ConfirmApproval" xml:space="preserve"><value>Confirm approval</value></data>
+  <data name="PurchaseOrderDetails_TheOrderWasApprovedStock" xml:space="preserve"><value>The order was approved. Stock did not change.</value></data>
+  <data name="PurchaseOrderDetails_RejectPurchaseOrder" xml:space="preserve"><value>Reject purchase order</value></data>
+  <data name="PurchaseOrderDetails_ReasonForRejectionOptional" xml:space="preserve"><value>Reason for rejection (optional):</value></data>
+  <data name="PurchaseOrderDetails_TheOrderWasRejected" xml:space="preserve"><value>The order was rejected.</value></data>
+  <data name="PurchaseOrderDetails_ConfirmReceiving" xml:space="preserve"><value>Confirm receiving</value></data>
+  <data name="PurchaseOrderDetails_TheGoodsWereReceivedAnd" xml:space="preserve"><value>The goods were received and stock was updated.</value></data>
+  <data name="PurchaseOrderEditor_NewPurchaseOrderNexusPOS" xml:space="preserve"><value>New purchase order | NexusPOS</value></data>
+  <data name="PurchaseOrderEditor_SavePurchaseOrder" xml:space="preserve"><value>Save purchase order</value></data>
+  <data name="PurchaseOrderEditor_GeneratedAutomaticallyOnSave" xml:space="preserve"><value>Generated automatically on save</value></data>
+  <data name="PurchaseOrderEditor_OrderNumber" xml:space="preserve"><value>Order number</value></data>
+  <data name="PurchaseOrderEditor_CreatedOn" xml:space="preserve"><value>Created on</value></data>
+  <data name="PurchaseOrderEditor_EnterProductCodeOrBarcode" xml:space="preserve"><value>Enter product code or barcode, then press Enter</value></data>
+  <data name="PurchaseOrderEditor_Find" xml:space="preserve"><value>Find</value></data>
+  <data name="PurchaseOrderEditor_AddToOrder" xml:space="preserve"><value>Add to order</value></data>
+  <data name="PurchaseOrderEditor_PurchaseUnit" xml:space="preserve"><value>Purchase unit</value></data>
+  <data name="PurchaseOrderEditor_AddItems" xml:space="preserve"><value>Add items</value></data>
+  <data name="PurchaseOrderEditor_Brand" xml:space="preserve"><value>Brand</value></data>
+  <data name="PurchaseOrderEditor_Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="PurchaseOrderEditor_NoItemsAddedYet" xml:space="preserve"><value>No items added yet.</value></data>
+  <data name="PurchaseOrderEditor_EditQuantityOrUnit" xml:space="preserve"><value>Edit quantity or unit</value></data>
+  <data name="PurchaseOrderEditor_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="PurchaseOrderEditor_Brand_2" xml:space="preserve"><value>Brand</value></data>
+  <data name="PurchaseOrderEditor_LinkedSupplier" xml:space="preserve"><value>Linked supplier</value></data>
+  <data name="PurchaseOrderEditor_UnitPrice" xml:space="preserve"><value>Unit price: </value></data>
+  <data name="PurchaseOrderEditor_EnterAProductCodeOr" xml:space="preserve"><value>Enter a product code or barcode.</value></data>
+  <data name="PurchaseOrderEditor_ThisProductDoesNotExist" xml:space="preserve"><value>This product does not exist. Add it first from the Products screen, then try again.</value></data>
+  <data name="PurchaseOrderEditor_ThisProductIsInactiveAnd" xml:space="preserve"><value>This product is inactive and cannot be purchased.</value></data>
+  <data name="PurchaseOrderEditor_NoPurchaseUnitIsAllowed" xml:space="preserve"><value>No purchase unit is allowed for this product. Define it from the product units screen.</value></data>
+  <data name="PurchaseOrderEditor_ThisProductHasNoPurchase" xml:space="preserve"><value>This product has no purchase price. Set it in the product data first.</value></data>
+  <data name="PurchaseOrderEditor_CouldNotLoadTheProduct" xml:space="preserve"><value>Could not load the product.</value></data>
+  <data name="PurchaseOrderEditor_EnterAQuantityGreaterThan" xml:space="preserve"><value>Enter a quantity greater than zero.</value></data>
+  <data name="PurchaseOrderEditor_ChooseASupplierFromThe" xml:space="preserve"><value>Choose a supplier from the list. (The supplier is required)</value></data>
+  <data name="PurchaseOrderEditor_AddAtLeastOneItem" xml:space="preserve"><value>Add at least one item.</value></data>
+  <data name="PurchaseOrderEditor_ChooseTheSupplier" xml:space="preserve"><value>Choose the supplier.</value></data>
+  <data name="PurchaseOrderEditor_TheSupplierDoesNotExist" xml:space="preserve"><value>The supplier does not exist or is inactive.</value></data>
+  <data name="PurchaseOrderEditor_YourAccountHasNoBranch" xml:space="preserve"><value>Your account has no branch. Link it to an employee with a branch.</value></data>
+  <data name="PurchaseOrderEditor_TheQuantityMustBeGreater" xml:space="preserve"><value>The quantity must be greater than zero.</value></data>
+  <data name="PurchaseOrderEditor_TheProductDoesNotExist" xml:space="preserve"><value>The product does not exist.</value></data>
+  <data name="PurchaseOrderEditor_TheProductIsInactive" xml:space="preserve"><value>The product is inactive.</value></data>
+  <data name="PurchaseOrderEditor_ThisPurchaseUnitIsNot" xml:space="preserve"><value>This purchase unit is not allowed for the product.</value></data>
+  <data name="PurchaseOrderEditor_ThisProductHasNoPurchase_2" xml:space="preserve"><value>This product has no purchase price.</value></data>
+  <data name="PurchaseOrderEditor_InvalidValue" xml:space="preserve"><value>Invalid value.</value></data>
+  <data name="PurchaseOrderPrinter_Print" xml:space="preserve"><value>Print</value></data>
+  <data name="PurchasePrompts_EditItem" xml:space="preserve"><value>Edit item</value></data>
+  <data name="PurchasePrompts_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Returns_ReturnsNexusPOS" xml:space="preserve"><value>Returns | NexusPOS</value></data>
+  <data name="Returns_EnterAnInvoiceNumberTo" xml:space="preserve"><value>Enter an invoice number to start</value></data>
+  <data name="Returns_EnterAValidInvoiceNumber" xml:space="preserve"><value>Enter a valid invoice number.</value></data>
+  <data name="Returns_InvalidData" xml:space="preserve"><value>Invalid data</value></data>
+  <data name="Returns_InvoiceNotFound" xml:space="preserve"><value>Invoice not found.</value></data>
+  <data name="Returns_AnIncompleteInvoiceCannotBe" xml:space="preserve"><value>An incomplete invoice cannot be returned.</value></data>
+  <data name="Returns_OnlyCompletedAndPaidInvoices" xml:space="preserve"><value>Only completed and paid invoices can be returned.</value></data>
+  <data name="Returns_CouldNotLoadTheInvoice" xml:space="preserve"><value>Could not load the invoice</value></data>
+  <data name="Returns_CouldNotLoadTheInvoice_2" xml:space="preserve"><value>Could not load the invoice.</value></data>
+  <data name="Returns_CouldNotSearchForThe" xml:space="preserve"><value>Could not search for the invoice</value></data>
+  <data name="Returns_FindTheInvoiceFirst" xml:space="preserve"><value>Find the invoice first.</value></data>
+  <data name="Returns_Notice" xml:space="preserve"><value>Notice</value></data>
+  <data name="Returns_EnterTheReturnReason" xml:space="preserve"><value>Enter the return reason.</value></data>
+  <data name="Returns_MissingData" xml:space="preserve"><value>Missing data</value></data>
+  <data name="Returns_EnterAReturnQuantityAbove" xml:space="preserve"><value>Enter a return quantity above zero that does not exceed the available quantity of each item.</value></data>
+  <data name="Returns_InvalidQuantities" xml:space="preserve"><value>Invalid quantities</value></data>
+  <data name="Returns_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Returns_CouldNotRecordTheReturn" xml:space="preserve"><value>Could not record the return</value></data>
+  <data name="SaleReturn_FindInvoice" xml:space="preserve"><value>Find invoice</value></data>
+  <data name="SaleReturn_ConfirmReturn" xml:space="preserve"><value>Confirm return</value></data>
+  <data name="SaleReturn_SameAsTheOriginalPayment" xml:space="preserve"><value>Same as the original payment (default)</value></data>
+  <data name="SaleReturn_Select" xml:space="preserve"><value>Select</value></data>
+  <data name="SaleReturn_Sold" xml:space="preserve"><value>Sold</value></data>
+  <data name="SaleReturn_ReturnedBefore" xml:space="preserve"><value>Returned before</value></data>
+  <data name="SaleReturn_CanReturn" xml:space="preserve"><value>Can return</value></data>
+  <data name="SaleReturn_ReturnQty" xml:space="preserve"><value>Return qty</value></data>
+  <data name="SaleReturn_OriginalPrice" xml:space="preserve"><value>Original price</value></data>
+  <data name="SaleReturn_RefundValue" xml:space="preserve"><value>Refund value</value></data>
+  <data name="SaleReturn_Condition" xml:space="preserve"><value>Condition</value></data>
+  <data name="SaleReturn_Items" xml:space="preserve"><value>items</value></data>
+  <data name="SaleReturn_NoItems" xml:space="preserve"><value>No items.</value></data>
+  <data name="SaleReturn_SalesReturns" xml:space="preserve"><value>Sales returns</value></data>
+  <data name="SaleReturn_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="SaleReturn_Time" xml:space="preserve"><value>Time</value></data>
+  <data name="SaleReturn_OpenShift" xml:space="preserve"><value>Open shift</value></data>
+  <data name="SaleReturn_Employee" xml:space="preserve"><value>Employee</value></data>
+  <data name="SaleReturn_ReturnDetails" xml:space="preserve"><value>Return details</value></data>
+  <data name="SaleReturn_InvoiceNumber" xml:space="preserve"><value>Invoice number</value></data>
+  <data name="SaleReturn_EnterTheInvoiceNumber" xml:space="preserve"><value>Enter the invoice number.</value></data>
+  <data name="SaleReturn_FindTheInvoice" xml:space="preserve"><value>Find the invoice</value></data>
+  <data name="SaleReturn_InvoiceNo" xml:space="preserve"><value>Invoice no.</value></data>
+  <data name="SaleReturn_IssuedAt" xml:space="preserve"><value>Issued at</value></data>
+  <data name="SaleReturn_SoldBy" xml:space="preserve"><value>Sold by</value></data>
+  <data name="SaleReturn_Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="SaleReturn_InvoiceTotal" xml:space="preserve"><value>Invoice total</value></data>
+  <data name="SaleReturn_Payment" xml:space="preserve"><value>Payment</value></data>
+  <data name="SaleReturn_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="SaleReturn_Invoice" xml:space="preserve"><value>Invoice</value></data>
+  <data name="SaleReturn_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="SaleReturn_ClearSelection" xml:space="preserve"><value>Clear selection</value></data>
+  <data name="SaleReturn_ProductsToReturn" xml:space="preserve"><value>Products to return</value></data>
+  <data name="SaleReturn_ReturnReason" xml:space="preserve"><value>Return reason</value></data>
+  <data name="SaleReturn_RefundMethod" xml:space="preserve"><value>Refund method</value></data>
+  <data name="SaleReturn_TransactionReferenceOptional" xml:space="preserve"><value>Transaction reference (optional)</value></data>
+  <data name="SaleReturn_TotalRefund" xml:space="preserve"><value>Total refund</value></data>
+  <data name="SaleReturn_ConfirmTheReturn" xml:space="preserve"><value>Confirm the return</value></data>
+  <data name="SaleReturn_Resellable" xml:space="preserve"><value>Resellable</value></data>
+  <data name="SaleReturn_Damaged" xml:space="preserve"><value>Damaged</value></data>
+  <data name="SaleReturn_Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="SaleReturn_EnterAValidInvoiceNumber" xml:space="preserve"><value>Enter a valid invoice number (digits only).</value></data>
+  <data name="SaleReturn_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="SaleReturn_NotCompleted" xml:space="preserve"><value>Not completed</value></data>
+  <data name="SaleReturn_EverythingOnThisInvoiceHas" xml:space="preserve"><value>Everything on this invoice has already been returned.</value></data>
+  <data name="SaleReturn_TheOriginalPaymentMethod" xml:space="preserve"><value>the original payment method</value></data>
+  <data name="SaleReturn_ThisInvoiceBelongsToAnother" xml:space="preserve"><value>This invoice belongs to another branch; completing the return needs a supervisor's approval.</value></data>
+  <data name="SaleReturn_RefundingWithAMethodOther" xml:space="preserve"><value>Refunding with a method other than the original payment needs a supervisor's approval.</value></data>
+  <data name="SaleReturn_RefundedWithADifferentMethod" xml:space="preserve"><value>(refunded with a different method than the original)</value></data>
+  <data name="SaleReturn_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Sales_AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="Sales_AllCategories_2" xml:space="preserve"><value>All categories</value></data>
+  <data name="Sales_HideProducts" xml:space="preserve"><value>Hide products</value></data>
+  <data name="Sales_ShowProducts" xml:space="preserve"><value>Show products</value></data>
+  <data name="Sales_OutOfStock" xml:space="preserve"><value>Out of stock</value></data>
+  <data name="Sales_NoProductMatchesThisCode" xml:space="preserve"><value>No product matches this code or barcode.</value></data>
+  <data name="Sales_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Sales_AddProductManually" xml:space="preserve"><value>Add product manually</value></data>
+  <data name="Sales_ProductCodeOrBarcode" xml:space="preserve"><value>Product code or barcode</value></data>
+  <data name="Sales_EnterTheProductCodeOr" xml:space="preserve"><value>Enter the product code or barcode.</value></data>
+  <data name="Sales_Stock" xml:space="preserve"><value>Stock</value></data>
+  <data name="Sales_CouldNotApplyTheTax" xml:space="preserve"><value>Could not apply the tax setting to the invoice; tax will show as zero.</value></data>
+  <data name="Sales_Tax" xml:space="preserve"><value>Tax</value></data>
+  <data name="Sales_Inclusive" xml:space="preserve"><value> - inclusive</value></data>
+  <data name="Sales_Tax0" xml:space="preserve"><value>Tax (0%):</value></data>
+  <data name="Sales_UseTheDeleteButtonTo" xml:space="preserve"><value>Use the delete button to remove the product from the invoice.</value></data>
+  <data name="Sales_TheInvoiceWasNotFound" xml:space="preserve"><value>The invoice was not found.</value></data>
+  <data name="Sales_TheProductIsNotOn" xml:space="preserve"><value>The product is not on the invoice.</value></data>
+  <data name="Sales_RemoveAllProductsFromThe" xml:space="preserve"><value>Remove all products from the invoice?</value></data>
+  <data name="Sales_ClearCart" xml:space="preserve"><value>Clear cart</value></data>
+  <data name="Sales_CancelThisInvoiceAndStart" xml:space="preserve"><value>Cancel this invoice and start a new one?</value></data>
+  <data name="Sales_CancelInvoice" xml:space="preserve"><value>Cancel invoice</value></data>
+  <data name="Sales_UnknownPaymentMethod" xml:space="preserve"><value>Unknown payment method.</value></data>
+  <data name="Sales_Payment" xml:space="preserve"><value>Payment</value></data>
+  <data name="Sales_AddProductsToTheInvoice" xml:space="preserve"><value>Add products to the invoice first.</value></data>
+  <data name="Sales_SplitPayment" xml:space="preserve"><value>Split payment</value></data>
+  <data name="Sales_EnterTheAmount" xml:space="preserve"><value>Enter the amount.</value></data>
+  <data name="Sales_TheFirstAmountMustBe" xml:space="preserve"><value>The first amount must be greater than zero and less than the remaining balance.</value></data>
+  <data name="Sales_ChooseTheFirstPaymentMethod" xml:space="preserve"><value>Choose the first payment method</value></data>
+  <data name="Sales_ChooseTheSecondPaymentMethod" xml:space="preserve"><value>Choose the second payment method</value></data>
+  <data name="Sales_ChooseTwoDifferentPaymentMethods" xml:space="preserve"><value>Choose two different payment methods.</value></data>
+  <data name="Sales_EWallet" xml:space="preserve"><value>E-wallet</value></data>
+  <data name="Sales_EWalletProviderName" xml:space="preserve"><value>E-wallet provider name</value></data>
+  <data name="Sales_EnterTheWalletProviderName" xml:space="preserve"><value>Enter the wallet provider name.</value></data>
+  <data name="Sales_AddAtLeastOneProduct" xml:space="preserve"><value>Add at least one product before completing the sale.</value></data>
+  <data name="Sales_CompleteSale" xml:space="preserve"><value>Complete sale</value></data>
+  <data name="Sales_ThereIsNoInvoiceTo" xml:space="preserve"><value>There is no invoice to print. Add products or complete a sale first.</value></data>
+  <data name="Sales_PrintInvoice" xml:space="preserve"><value>Print invoice</value></data>
+  <data name="Sales_SalesNexusPOS" xml:space="preserve"><value>Sales | NexusPOS</value></data>
+  <data name="Sales_IncreaseQuantity" xml:space="preserve"><value>Increase quantity</value></data>
+  <data name="Sales_DecreaseQuantity" xml:space="preserve"><value>Decrease quantity</value></data>
+  <data name="Sales_RemoveFromInvoice" xml:space="preserve"><value>Remove from invoice</value></data>
+  <data name="Sales_ScanBarcode" xml:space="preserve"><value>Scan barcode</value></data>
+  <data name="Sales_Available" xml:space="preserve"><value>Available</value></data>
+  <data name="Sales_SearchByCodeBarcodeOr" xml:space="preserve"><value>Search by code, barcode or product name...</value></data>
+  <data name="Sales_InvoiceItems" xml:space="preserve"><value>Invoice items</value></data>
+  <data name="Sales_Qty" xml:space="preserve"><value>Qty</value></data>
+  <data name="Sales_NoProductsAddedYet" xml:space="preserve"><value>No products added yet.</value></data>
+  <data name="Sales_Subtotal" xml:space="preserve"><value>Subtotal:</value></data>
+  <data name="Sales_Discount" xml:space="preserve"><value>Discount:</value></data>
+  <data name="Sales_Tax_2" xml:space="preserve"><value>Tax:</value></data>
+  <data name="Sales_GrandTotal" xml:space="preserve"><value>Grand total:</value></data>
+  <data name="Sales_ProductsAreHiddenPressShow" xml:space="preserve"><value>Products are hidden. Press “Show products”, search by code or name, or choose a category.</value></data>
+  <data name="Sales_Categories" xml:space="preserve"><value>Categories</value></data>
+  <data name="Sales_Cash" xml:space="preserve"><value>Cash</value></data>
+  <data name="Sales_BankCard" xml:space="preserve"><value>Bank card</value></data>
+  <data name="Sales_InstapayWallet" xml:space="preserve"><value>Instapay wallet</value></data>
+  <data name="Sales_EWallet_2" xml:space="preserve"><value>E-wallet</value></data>
+  <data name="Sales_SplitPayment_2" xml:space="preserve"><value>Split payment</value></data>
+  <data name="StartShift_StartANewShiftNexusPOS" xml:space="preserve"><value>Start a new shift | NexusPOS</value></data>
+  <data name="StartShift_LoadDetails" xml:space="preserve"><value>Load details</value></data>
+  <data name="StartShift_StartShift" xml:space="preserve"><value>Start shift</value></data>
+  <data name="StartShift_EnterTheOpeningCashIt" xml:space="preserve"><value>Enter the opening cash (it can be zero).</value></data>
+  <data name="StartShift_StartANewShift" xml:space="preserve"><value>Start a new shift</value></data>
+  <data name="StartShift_TypeYourEmployeeCodeTo" xml:space="preserve"><value>Type your employee code to load your details, then enter the cash you hold to start selling.</value></data>
+  <data name="StartShift_InvalidAmountNumbersOnlyNot" xml:space="preserve"><value>Invalid amount: numbers only, not below zero, at most two decimals.</value></data>
+  <data name="StockCountSheet_StockCountNexusPOS" xml:space="preserve"><value>Stock count | NexusPOS</value></data>
+  <data name="StockCountSheet_SearchByProductNameCode" xml:space="preserve"><value>Search by product name, code or barcode</value></data>
+  <data name="StockCountSheet_AllProducts" xml:space="preserve"><value>All products</value></data>
+  <data name="StockCountSheet_NotCountedYet" xml:space="preserve"><value>Not counted yet</value></data>
+  <data name="StockCountSheet_Counted" xml:space="preserve"><value>Counted</value></data>
+  <data name="StockCountSheet_WithShortage" xml:space="preserve"><value>With shortage</value></data>
+  <data name="StockCountSheet_WithSurplus" xml:space="preserve"><value>With surplus</value></data>
+  <data name="StockCountSheet_Matching" xml:space="preserve"><value>Matching</value></data>
+  <data name="StockCountSheet_SystemBalanceAtCountStart" xml:space="preserve"><value>System balance at count start</value></data>
+  <data name="StockCountSheet_CountUnit" xml:space="preserve"><value>Count unit</value></data>
+  <data name="StockCountSheet_CountedQty" xml:space="preserve"><value>Counted qty</value></data>
+  <data name="StockCountSheet_Action" xml:space="preserve"><value>Action</value></data>
+  <data name="StockCountSheet_SaveDraft" xml:space="preserve"><value>Save draft</value></data>
+  <data name="StockCountSheet_ApproveTheCount" xml:space="preserve"><value>Approve the count</value></data>
+  <data name="StockCountSheet_CancelTheCount" xml:space="preserve"><value>Cancel the count</value></data>
+  <data name="StockCountSheet_StockCount" xml:space="preserve"><value>Stock count</value></data>
+  <data name="StockCountSheet_CountNumber" xml:space="preserve"><value>Count number</value></data>
+  <data name="StockCountSheet_CountedBy" xml:space="preserve"><value>Counted by</value></data>
+  <data name="StockCountSheet_StartedOn" xml:space="preserve"><value>Started on</value></data>
+  <data name="StockCountSheet_LeaveEmptyIfThisProduct" xml:space="preserve"><value>Leave empty if this product was not counted</value></data>
+  <data name="StockCountSheet_ClearTheCountOfThis" xml:space="preserve"><value>Clear the count of this product</value></data>
+  <data name="StockCountSheet_InvalidQuantity" xml:space="preserve"><value>Invalid quantity</value></data>
+  <data name="StockCountSheet_Matching_2" xml:space="preserve"><value>Matching</value></data>
+  <data name="StockCountSheet_TheCountWasSavedAs" xml:space="preserve"><value>The count was saved as a draft. You can continue it later from the stock counts list.</value></data>
+  <data name="StockCountSheet_EnterTheCountedQuantityOf" xml:space="preserve"><value>Enter the counted quantity of at least one product before approving.</value></data>
+  <data name="StockCountSheet_TheCountWillBeApproved" xml:space="preserve"><value>The count will be approved with the quantities saved in it.</value></data>
+  <data name="StockCountSheet_ThisCannotBeUndoneContinue" xml:space="preserve"><value>
+
+This cannot be undone. Continue?</value></data>
+  <data name="StockCountSheet_ThisCountWillBeCancelled" xml:space="preserve"><value>This count will be cancelled and no balance will change. Continue?</value></data>
+  <data name="StockCountSheet_ThereAreUnsavedQuantitiesSave" xml:space="preserve"><value>There are unsaved quantities. Save the count as a draft before closing?</value></data>
+  <data name="StockCounts_StockCountsNexusPOS" xml:space="preserve"><value>Stock counts | NexusPOS</value></data>
+  <data name="StockCounts_StartANewCount" xml:space="preserve"><value>Start a new count</value></data>
+  <data name="StockCounts_SearchByCountNumberOr" xml:space="preserve"><value>Search by count number or employee...</value></data>
+  <data name="StockCounts_CountNo" xml:space="preserve"><value>Count no.</value></data>
+  <data name="StockCounts_CountedBy" xml:space="preserve"><value>Counted by</value></data>
+  <data name="StockCounts_Started" xml:space="preserve"><value>Started</value></data>
+  <data name="StockCounts_ApprovedOn" xml:space="preserve"><value>Approved on</value></data>
+  <data name="StockCounts_Items" xml:space="preserve"><value>Items</value></data>
+  <data name="StockCounts_TotalShortage" xml:space="preserve"><value>Total shortage</value></data>
+  <data name="StockCounts_TotalSurplus" xml:space="preserve"><value>Total surplus</value></data>
+  <data name="StockCounts_Counts" xml:space="preserve"><value>counts</value></data>
+  <data name="StockCounts_NoMatchingStockCounts" xml:space="preserve"><value>No matching stock counts.</value></data>
+  <data name="StockCounts_StockCounts" xml:space="preserve"><value>Stock counts</value></data>
+  <data name="StockCounts_ContinueTheCount" xml:space="preserve"><value>Continue the count</value></data>
+  <data name="StockCounts_ViewTheCount" xml:space="preserve"><value>View the count</value></data>
+  <data name="StockCounts_OnlyAnOpenCountCan" xml:space="preserve"><value>Only an open count can be cancelled</value></data>
+  <data name="StockCounts_AllBranches" xml:space="preserve"><value>All branches</value></data>
+  <data name="StockCounts_TheCurrentSystemBalancesOf" xml:space="preserve"><value>The current system balances of all products will be frozen now, and the quantities you count will be compared with them. Start a new count?</value></data>
+  <data name="StockCounts_ACountIsAlreadyOpen" xml:space="preserve"><value>A count is already open</value></data>
+  <data name="StockCounts_CouldNotStartTheCount" xml:space="preserve"><value>Could not start the count</value></data>
+  <data name="StockCounts_CouldNotOpenTheCount" xml:space="preserve"><value>Could not open the count</value></data>
+  <data name="StockCounts_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="StockCounts_Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="StockCounts_ThisCountIsNoLonger" xml:space="preserve"><value>This count is no longer open (it was approved or cancelled).</value></data>
+  <data name="StockCounts_TheProductIsNotPart" xml:space="preserve"><value>The product is not part of this count.</value></data>
+  <data name="StockCounts_YourAccountHasNoBranch" xml:space="preserve"><value>Your account has no branch. Link the user to an employee with a branch first.</value></data>
+  <data name="StockCounts_ThereAreNoProductsTo" xml:space="preserve"><value>There are no products to count.</value></data>
+  <data name="StockCounts_TheCountOrABalance" xml:space="preserve"><value>The count or a balance was changed by another operation. Reopen the count and try again.</value></data>
+  <data name="SupervisorApproval_SupervisorApprovalNexusPOS" xml:space="preserve"><value>Supervisor approval | NexusPOS</value></data>
+  <data name="SupervisorApproval_SupervisorUsername" xml:space="preserve"><value>Supervisor username</value></data>
+  <data name="SupervisorApproval_SupervisorPassword" xml:space="preserve"><value>Supervisor password</value></data>
+  <data name="SupervisorApproval_EnterTheSupervisorSUsername" xml:space="preserve"><value>Enter the supervisor's username.</value></data>
+  <data name="SupervisorApproval_EnterTheSupervisorSPassword" xml:space="preserve"><value>Enter the supervisor's password.</value></data>
+  <data name="SupervisorApproval_Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="SupervisorApproval_SupervisorApproval" xml:space="preserve"><value>Supervisor approval</value></data>
+  <data name="SupplierEditor_AddNewSupplier" xml:space="preserve"><value>Add new supplier</value></data>
+  <data name="SupplierEditor_EditSupplier" xml:space="preserve"><value>Edit supplier</value></data>
+  <data name="SupplierEditor_EnterTheSupplierSDetails" xml:space="preserve"><value>Enter the supplier's details. A required field is flagged when you save it empty.</value></data>
+  <data name="SupplierEditor_SaveSupplier" xml:space="preserve"><value>Save supplier</value></data>
+  <data name="SupplierEditor_GeneratedAutomaticallyWhenSaved" xml:space="preserve"><value>Generated automatically when saved</value></data>
+  <data name="SupplierEditor_SupplierCode" xml:space="preserve"><value>Supplier code</value></data>
+  <data name="SupplierEditor_PhoneNumber" xml:space="preserve"><value>Phone number</value></data>
+  <data name="SupplierEditor_SupplierNameIsRequired" xml:space="preserve"><value>Supplier name is required.</value></data>
+  <data name="SupplierEditor_TheNameIsTooShort" xml:space="preserve"><value>The name is too short (at least 2 characters).</value></data>
+  <data name="SupplierEditor_TheNameIsLongerThan" xml:space="preserve"><value>The name is longer than 200 characters.</value></data>
+  <data name="SupplierEditor_ThePhoneNumberIsNot" xml:space="preserve"><value>The phone number is not valid. Use digits only (+, - and spaces are allowed).</value></data>
+  <data name="SupplierEditor_TheTaxNumberIsNot" xml:space="preserve"><value>The tax number is not valid. Use 4 to 30 letters or digits, no spaces.</value></data>
+  <data name="SupplierEditor_TheAddressIsLongerThan" xml:space="preserve"><value>The address is longer than 300 characters.</value></data>
+  <data name="SupplierEditor_AnotherSupplierHasTheSame" xml:space="preserve"><value>Another supplier has the same name.</value></data>
+  <data name="SupplierEditor_ThisTaxNumberBelongsTo" xml:space="preserve"><value>This tax number belongs to another supplier.</value></data>
+  <data name="SupplierEditor_CouldNotCheckTheData" xml:space="preserve"><value>Could not check the data</value></data>
+  <data name="SupplierEditor_CheckInput" xml:space="preserve"><value>Check input</value></data>
+  <data name="UserAccounts_CouldNotLoadAccounts" xml:space="preserve"><value>Could not load accounts: </value></data>
+  <data name="UserAccounts_Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="UserAccounts_EnterTheUsernameFirst" xml:space="preserve"><value>Enter the username first.</value></data>
+  <data name="UserAccounts_EnterThePasswordFirst" xml:space="preserve"><value>Enter the password first.</value></data>
+  <data name="UserAccounts_ChooseTheEmployeeLinkedTo" xml:space="preserve"><value>Choose the employee linked to the account.</value></data>
+  <data name="UserAccounts_ChooseTheUserSRole" xml:space="preserve"><value>Choose the user's role.</value></data>
+  <data name="UserAccounts_CouldNotCreateTheAccount" xml:space="preserve"><value>Could not create the account: </value></data>
+  <data name="UserAccounts_SelectAnAccountFirst" xml:space="preserve"><value>Select an account first.</value></data>
+  <data name="UserAccounts_TheAccountWasDeactivated" xml:space="preserve"><value>The account was deactivated.</value></data>
+  <data name="UserAccounts_CouldNotChangeTheAccount" xml:space="preserve"><value>Could not change the account status: </value></data>
+  <data name="UserAccounts_ChooseTheNewRole" xml:space="preserve"><value>Choose the new role.</value></data>
+  <data name="UserAccounts_ConfirmRoleChange" xml:space="preserve"><value>Confirm role change</value></data>
+  <data name="UserAccounts_TheRoleWasChanged" xml:space="preserve"><value>The role was changed.</value></data>
+  <data name="UserAccounts_CouldNotChangeTheRole" xml:space="preserve"><value>Could not change the role: </value></data>
+  <data name="UserAccounts_TypeTheNewPasswordAt" xml:space="preserve"><value>Type the new password (at least 8 characters) in the password field, then press 'Reset password'.</value></data>
+  <data name="UserAccounts_ConfirmReset" xml:space="preserve"><value>Confirm reset</value></data>
+  <data name="UserAccounts_CouldNotResetThePassword" xml:space="preserve"><value>Could not reset the password: </value></data>
+  <data name="Main_ThemeToDark" xml:space="preserve"><value>Dark mode</value></data>
+  <data name="Main_ThemeToLight" xml:space="preserve"><value>Light mode</value></data>
+  <data name="Main_ChangeTheme" xml:space="preserve"><value>Change theme (Light / Dark)</value></data>
+  <data name="Col_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Col_Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Col_ShiftNo" xml:space="preserve"><value>Shift No.</value></data>
+  <data name="Col_ShiftStart" xml:space="preserve"><value>Shift Start</value></data>
+  <data name="Col_ShiftEnd" xml:space="preserve"><value>Shift End</value></data>
+  <data name="Col_OpeningBalance" xml:space="preserve"><value>Opening Balance</value></data>
+  <data name="Col_ClosingBalance" xml:space="preserve"><value>Closing Balance</value></data>
+  <data name="Col_CreationDate" xml:space="preserve"><value>Creation Date</value></data>
+  <data name="Col_Permission" xml:space="preserve"><value>Permission</value></data>
+  <data name="Inv_Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Inv_CostPrice" xml:space="preserve"><value>Cost price</value></data>
+  <data name="Inv_StockValue" xml:space="preserve"><value>Stock value</value></data>
+  <data name="Inv_StatusAvailable" xml:space="preserve"><value>Available</value></data>
+  <data name="Inv_StatusLow" xml:space="preserve"><value>Low</value></data>
+  <data name="Inv_StatusOut" xml:space="preserve"><value>Out of stock</value></data>
+  <data name="Inv_AllStock" xml:space="preserve"><value>All stock</value></data>
+  <data name="Inv_LowOnly" xml:space="preserve"><value>Low stock only</value></data>
+  <data name="Inv_OutOnly" xml:space="preserve"><value>Out of stock only</value></data>
+  <data name="Inv_Stocktaking" xml:space="preserve"><value>Stocktaking</value></data>
+  <data name="Inv_NoItems" xml:space="preserve"><value>No matching items</value></data>
+  <data name="Inv_Items" xml:space="preserve"><value>Items</value></data>
+  <data name="Inv_SearchItem" xml:space="preserve"><value>Search by name, code or barcode</value></data>
+  <data name="Mov_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Mov_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Mov_Change" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Mov_Reference" xml:space="preserve"><value>Reference</value></data>
+  <data name="Mov_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Mov_By" xml:space="preserve"><value>By</value></data>
+  <data name="Mov_AllTypes" xml:space="preserve"><value>All types</value></data>
+  <data name="Mov_NoMovements" xml:space="preserve"><value>No matching movements</value></data>
+  <data name="Mov_Movements" xml:space="preserve"><value>Movements</value></data>
+  <data name="Mov_Search" xml:space="preserve"><value>Search by product, reference or notes</value></data>
+  <data name="MovType_PurchaseReceipt" xml:space="preserve"><value>Purchase receipt</value></data>
+  <data name="MovType_Sale" xml:space="preserve"><value>Sale</value></data>
+  <data name="MovType_CustomerReturn" xml:space="preserve"><value>Customer return</value></data>
+  <data name="MovType_SupplierReturn" xml:space="preserve"><value>Supplier return</value></data>
+  <data name="MovType_AdjustmentIncrease" xml:space="preserve"><value>Adjustment (increase)</value></data>
+  <data name="MovType_AdjustmentDecrease" xml:space="preserve"><value>Adjustment (decrease)</value></data>
+  <data name="MovType_Reversal" xml:space="preserve"><value>Reversal</value></data>
+  <data name="Pay_WindowTitle" xml:space="preserve"><value>Process Payment | NexusPOS</value></data>
+  <data name="Pay_Title" xml:space="preserve"><value>Process Payment</value></data>
+  <data name="Pay_Subtitle" xml:space="preserve"><value>Select payment method and enter the amount</value></data>
+  <data name="Pay_InvoiceTotal" xml:space="preserve"><value>INVOICE TOTAL</value></data>
+  <data name="Pay_PrimaryMethod" xml:space="preserve"><value>Primary Payment Method</value></data>
+  <data name="Pay_Instructions" xml:space="preserve"><value>Payment Instructions</value></data>
+  <data name="Pay_SelectMethodHint" xml:space="preserve"><value>Select a payment method to see the instructions.</value></data>
+  <data name="Pay_SelectWalletProvider" xml:space="preserve"><value>Select Wallet Provider</value></data>
+  <data name="Pay_PrimaryAmount" xml:space="preserve"><value>Primary Payment Amount</value></data>
+  <data name="Pay_Split" xml:space="preserve"><value>Split payment between two methods</value></data>
+  <data name="Pay_SecondaryTitle" xml:space="preserve"><value>SECONDARY PAYMENT</value></data>
+  <data name="Pay_SecondaryMethod" xml:space="preserve"><value>Secondary Payment Method</value></data>
+  <data name="Pay_SecondaryAmount" xml:space="preserve"><value>Secondary Payment Amount</value></data>
+  <data name="Pay_Outstanding" xml:space="preserve"><value>Outstanding Balance</value></data>
+  <data name="Pay_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Pay_Confirm" xml:space="preserve"><value>Confirm Payment</value></data>
+  <data name="Pay_InvoiceNo" xml:space="preserve"><value>Invoice #{0}</value></data>
+  <data name="Pay_Money" xml:space="preserve"><value>{0} EGP</value></data>
+  <data name="Pay_ErrorTitle" xml:space="preserve"><value>Payment Error</value></data>
+  <data name="Pay_ExceedsBalance" xml:space="preserve"><value>Amount exceeds balance.</value></data>
+  <data name="Pay_NoOutstanding" xml:space="preserve"><value>This invoice has no outstanding balance.</value></data>
+  <data name="Pay_SelectPrimary" xml:space="preserve"><value>Select the primary payment method.</value></data>
+  <data name="Pay_SelectWallet" xml:space="preserve"><value>Please select a wallet provider.</value></data>
+  <data name="Pay_PrimaryPositive" xml:space="preserve"><value>Primary payment amount must be greater than zero.</value></data>
+  <data name="Pay_PaymentExceeds" xml:space="preserve"><value>Payment exceeds the outstanding balance.</value></data>
+  <data name="Pay_SelectSecondary" xml:space="preserve"><value>Select the secondary payment method.</value></data>
+  <data name="Pay_DifferentMethods" xml:space="preserve"><value>Select two different payment methods.</value></data>
+  <data name="Pay_SecondaryPositive" xml:space="preserve"><value>Secondary payment amount must be greater than zero.</value></data>
+  <data name="Pay_TotalExceeds" xml:space="preserve"><value>Total payment exceeds the outstanding balance.</value></data>
+  <data name="Pay_Cash_Title" xml:space="preserve"><value>Cash Payment</value></data>
+  <data name="Pay_Cash_Text" xml:space="preserve"><value>Collect the cash from the customer, then confirm the payment.</value></data>
+  <data name="Pay_Card_Title" xml:space="preserve"><value>Card Payment</value></data>
+  <data name="Pay_Card_Text" xml:space="preserve"><value>1. Enter the invoice amount on the POS terminal.
+2. Let the customer use their card.
+3. Verify that the transaction succeeded before confirming here.</value></data>
+  <data name="Pay_Insta_Title" xml:space="preserve"><value>InstaPay Transfer</value></data>
+  <data name="Pay_Insta_Text" xml:space="preserve"><value>1. Show the store's verified payment details or QR code.
+2. The customer completes the transfer.
+3. Verify receipt before confirming payment.</value></data>
+  <data name="Pay_Wallet_Title" xml:space="preserve"><value>Electronic Wallet</value></data>
+  <data name="Pay_Wallet_Text" xml:space="preserve"><value>1. Select the customer's wallet provider below.
+2. Follow the provider's payment instructions.
+3. Verify receipt before confirming payment.</value></data>
+  <data name="Pay_Method_Cash" xml:space="preserve"><value>Cash</value></data>
+  <data name="Pay_Method_Card" xml:space="preserve"><value>Card</value></data>
+  <data name="Pay_Method_EWallet" xml:space="preserve"><value>E-Wallet</value></data>
+  <data name="Pay_Method_InstaPay" xml:space="preserve"><value>InstaPay</value></data>
+  <data name="Pay_Method_BankTransfer" xml:space="preserve"><value>Bank transfer</value></data>
 </root>

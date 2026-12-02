@@ -20,4 +20,10 @@ public interface IUserRepository
     Task<IReadOnlyList<AccountRoleOption>> GetAssignedRolesAsync(int userId);
     Task RemoveUserRolesAsync(int userId);
     Task SaveChangesAsync();
+
+    // ---- account management screens
+    Task<AccountEmployeeDetails?> GetEmployeeByCodeAsync(string employeeCode);
+    Task<IReadOnlyList<AccountListRow>> ListAccountsAsync(string? query);
+    Task<AccountEditDetails?> GetAccountDetailsAsync(int userId);
+    Task<bool> UserNameExistsAsync(string userName, int exceptUserId);
 }

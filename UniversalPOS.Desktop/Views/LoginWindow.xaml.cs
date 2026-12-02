@@ -11,6 +11,7 @@ using System.Windows.Media;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using UniversalPOS.Application.Authentication;
+using UniversalPOS.Desktop.Startup;
 using UniversalPOS.Infrastructure.Data;
 
 namespace UniversalPOS.Desktop.Views;
@@ -56,22 +57,21 @@ public partial class LoginWindow : Window
     }
 
     // The saved preference is the source of truth for the language (the thread culture follows it).
-    private static bool IsArabic =>
-        AppearanceManager.Current.Language.Equals("ar", StringComparison.OrdinalIgnoreCase);
+    private static bool IsArabic => AppLanguage.IsArabic;
 
     private static string T(string arabic, string english) => IsArabic ? arabic : english;
 
     private void ApplyTexts()
     {
-        Title = T("NexusPOS - تسجيل الدخول", "NexusPOS - Sign in");
-        WelcomeText.Text = T("مرحبًا بك مجددًا في NexusPOS!", "Welcome back to NexusPOS!");
-        UserNameHint.Text = T("اسم المستخدم أو البريد الإلكتروني", "Username or email");
-        PasswordHint.Text = T("كلمة المرور", "Password");
-        RememberCheckBox.Content = T("تذكرني", "Remember me");
-        ForgotPasswordText.Text = T("نسيت كلمة المرور؟", "Forgot your password?");
-        TaglineText.Text = T("إدارة ذكية.. لمبيعات أكثر", "Smart management.. for more sales");
-        TogglePasswordButton.ToolTip = T("إظهار / إخفاء كلمة المرور", "Show / hide password");
-        if (!_isLoggingIn) LoginButton.Content = T("تسجيل الدخول", "Sign in");
+        Title = AppLanguage.R("Login_NexusPOSSignIn");
+        WelcomeText.Text = AppLanguage.R("Login_WelcomeBackToNexusPOS");
+        UserNameHint.Text = AppLanguage.R("Login_UsernameOrEmail");
+        PasswordHint.Text = AppLanguage.R("AccountEditor_Password");
+        RememberCheckBox.Content = AppLanguage.R("Login_RememberMe");
+        ForgotPasswordText.Text = AppLanguage.R("Login_ForgotYourPassword");
+        TaglineText.Text = AppLanguage.R("Login_SmartManagementForMoreSales");
+        TogglePasswordButton.ToolTip = AppLanguage.R("Login_ShowHidePassword");
+        if (!_isLoggingIn) LoginButton.Content = AppLanguage.R("Main_SignIn");
 
         // Only the card and the language menu follow the reading direction; the frame around them stays fixed.
         var direction = IsArabic ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -158,8 +158,8 @@ public partial class LoginWindow : Window
     {
         // There is no self-service reset: passwords are changed by an administrator.
         MessageBox.Show(
-            T("لإعادة تعيين كلمة المرور، تواصل مع مدير النظام.", "To reset your password, please contact the system administrator."),
-            T("نسيت كلمة المرور؟", "Forgot your password?"),
+            AppLanguage.R("Login_ToResetYourPasswordPlease"),
+            AppLanguage.R("Login_ForgotYourPassword"),
             MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
@@ -235,30 +235,53 @@ public partial class LoginWindow : Window
 
         _isLoggingIn = true;
         LoginButton.IsEnabled = false;
-        LoginButton.Content = T("جارٍ تسجيل الدخول...", "Signing in...");
+        LoginButton.Content = AppLanguage.R("Login_SigningIn");
         Mouse.OverrideCursor = Cursors.Wait;
 
         try
         {
-            // Wait for the application and database initialisation when needed.
-            if (!App.StartupInitializationTask.IsCompletedSuccessfully)
+            // The database is initialised once per run (connect, migrate, seed). Wait for the real outcome instead of
+            // guessing: a failure is reported with its true cause and retried once before the user is asked to act.
+            var startup = StartupInitializer.Current;
+            if (!Api.ApiMode.IsEnabled && startup.State is StartupState.NotStarted or StartupState.Running)
             {
-                ShowError("جارٍ تجهيز النظام لأول تشغيل...", "Preparing the system for first use...");
-
-                await App.StartupInitializationTask;
-                ClearError();
+                ShowStatus("جارٍ تجهيز قاعدة البيانات...", "Preparing the database...");
+                await startup.Completion;
             }
+
+            if (!Api.ApiMode.IsEnabled && startup.State == StartupState.Failed)
+            {
+                ShowStatus("جارٍ إعادة محاولة الاتصال بقاعدة البيانات...", "Retrying the database connection...");
+                await startup.RetryAsync();
+            }
+
+            if (!Api.ApiMode.IsEnabled && startup.State == StartupState.Failed)
+            {
+                SetMessage(DatabaseErrorClassifier.ToUserMessage(startup.Failure!), isError: true);
+                return;
+            }
+
+            ClearError();
 
             // An e-mail address is resolved to the user name of the account linked to that employee.
             string userName = typedUserName;
-            if (typedUserName.Contains('@'))
+            if (typedUserName.Contains('@') && !Api.ApiMode.IsEnabled)   // signing in with an e-mail needs the database; in API mode use the user name
                 userName = await ResolveUserNameByEmailAsync(typedUserName) ?? typedUserName;
 
-            bool success = await _loginService.ExecuteAsync(userName, password);
+            var (success, failure, lockedUntilUtc) = await SignInAsync(userName, password);
 
             if (!success)
             {
-                ShowError(LocalizationManager.Current["InvalidCredentials"], "Invalid username or password.");
+                if (failure == LoginFailure.LockedOut)
+                {
+                    int minutes = Math.Max(1, (int)Math.Ceiling(((lockedUntilUtc ?? DateTime.UtcNow) - DateTime.UtcNow).TotalMinutes));
+                    ShowError($"تم قفل الحساب مؤقتًا بعد محاولات فاشلة متعددة. حاول بعد {minutes} دقيقة.",
+                              $"The account is temporarily locked after repeated failed attempts. Try again in {minutes} minute(s).");
+                }
+                else
+                {
+                    ShowError(LocalizationManager.Current["InvalidCredentials"], "Invalid username or password.");
+                }
 
                 ClearPassword();
                 if (PasswordVisibleBox.Visibility == Visibility.Visible) PasswordVisibleBox.Focus();
@@ -274,7 +297,8 @@ public partial class LoginWindow : Window
             switch (StartScreenResolver.Resolve(_session))
             {
                 case StartScreen.OpenShift:
-                    nextWindow = App.Services.GetRequiredService<OpenShiftWindow>();
+                    // a cashier goes straight to the main window, which opens Sales first; the shift is started (or resumed) there
+                    nextWindow = App.Services.GetRequiredService<MainWindow>();
                     break;
 
                 case StartScreen.Main:
@@ -299,11 +323,10 @@ public partial class LoginWindow : Window
         }
         catch (Exception ex)
         {
-            Trace.TraceError("Login failed: {0}", ex);
-
-            ShowError(
-                "تعذر تسجيل الدخول. تحقق من اتصال قاعدة البيانات وحاول مرة أخرى.",
-                "Login failed. Check the database connection and try again.");
+            // Only genuine connectivity problems are described as such; anything else is reported as unexpected,
+            // with a reference to the full details in the log file.
+            string reference = AppLog.Error("Sign-in failed", ex);
+            SetMessage(DatabaseErrorClassifier.ToUserMessage(ex, reference), isError: true);
         }
         finally
         {
@@ -312,10 +335,38 @@ public partial class LoginWindow : Window
 
             if (IsVisible)
             {
-                LoginButton.Content = T("تسجيل الدخول", "Sign in");
+                LoginButton.Content = AppLanguage.R("Main_SignIn");
                 LoginButton.IsEnabled = true;
             }
         }
+    }
+
+    /// <summary>A fresh service graph per attempt (no stale tracked data); one retry when the failure is transient.</summary>
+    private static async Task<(bool Success, LoginFailure Failure, DateTime? LockedUntilUtc)> SignInAsync(string userName, string password)
+    {
+        if (Api.ApiMode.IsEnabled)
+        {
+            // The server checks the password, the lockout and the permissions; the session is filled from its answers.
+            return await Api.ApiAuth.SignInAsync(userName, password, App.Services.GetRequiredService<CurrentUserSession>());
+        }
+
+        try
+        {
+            return await TrySignInAsync(userName, password);
+        }
+        catch (Exception ex) when (DatabaseErrorClassifier.IsTransient(ex))
+        {
+            AppLog.Error("Sign-in hit a transient database error; retrying once", ex);
+            await Task.Delay(TimeSpan.FromSeconds(1.5));
+            return await TrySignInAsync(userName, password);
+        }
+    }
+
+    private static async Task<(bool Success, LoginFailure Failure, DateTime? LockedUntilUtc)> TrySignInAsync(string userName, string password)
+    {
+        var service = App.Services.GetRequiredService<LoginService>();
+        bool ok = await service.ExecuteAsync(userName, password);
+        return (ok, service.LastFailure, service.LockedUntilUtc);
     }
 
     private static async Task<string?> ResolveUserNameByEmailAsync(string email)
@@ -329,9 +380,18 @@ public partial class LoginWindow : Window
                       select user.UserName).FirstOrDefaultAsync();
     }
 
-    private void ShowError(string arabicMessage, string englishMessage)
+    private void ShowError(string arabicMessage, string englishMessage) =>
+        SetMessage(IsArabic ? arabicMessage : englishMessage, isError: true);
+
+    private void ShowStatus(string arabicMessage, string englishMessage) =>
+        SetMessage(IsArabic ? arabicMessage : englishMessage, isError: false);
+
+    private void SetMessage(string text, bool isError)
     {
-        ErrorText.Text = IsArabic ? arabicMessage : englishMessage;
+        ErrorText.Text = text;
+        ErrorText.Foreground = isError ? Brushes.Firebrick : (Brush)new BrushConverter().ConvertFromString("#0B4FB3")!;
+        ErrorBorder.Background = (Brush)new BrushConverter().ConvertFromString(isError ? "#FFF0F0" : "#EAF3FF")!;
+        ErrorBorder.BorderBrush = (Brush)new BrushConverter().ConvertFromString(isError ? "#FFD0D0" : "#BBD3F2")!;
         ErrorBorder.Visibility = Visibility.Visible;
     }
 

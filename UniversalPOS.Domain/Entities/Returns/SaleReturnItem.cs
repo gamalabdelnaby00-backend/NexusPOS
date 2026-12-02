@@ -1,5 +1,6 @@
 
 using System;
+using UniversalPOS.Domain.Enums;
 
 namespace UniversalPOS.Domain.Entities;
 
@@ -12,6 +13,8 @@ public class SaleReturnItem
     public decimal Quantity { get; private set; }
     public decimal UnitRefund { get; private set; }
     public bool IsRestockable { get; private set; }
+    /// <summary>Resellable, damaged or expired. Older rows are Resellable (see IsRestockable for their real answer).</summary>
+    public ReturnItemCondition Condition { get; private set; } = ReturnItemCondition.Resellable;
 
     public decimal LineTotal => Quantity * UnitRefund;
 
@@ -53,5 +56,13 @@ public class SaleReturnItem
         Quantity = quantity;
         UnitRefund = unitRefund;
         IsRestockable = isRestockable;
+    }
+
+    /// <summary>A returned product with its condition: only a resellable one is put back in the stock.</summary>
+    public SaleReturnItem(int saleItemId, int productId, decimal quantity, decimal unitRefund, ReturnItemCondition condition)
+        : this(saleItemId, productId, quantity, unitRefund, condition == ReturnItemCondition.Resellable)
+    {
+        if (!Enum.IsDefined(condition)) throw new ArgumentException("Invalid condition.", nameof(condition));
+        Condition = condition;
     }
 }

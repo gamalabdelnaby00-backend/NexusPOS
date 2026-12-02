@@ -1,9 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
+    <!-- The same id as the desktop project: both read the same User Secrets (the connection string), so it is set once. -->
+    <UserSecretsId>5657daf5-a757-491c-a7cb-7eb086f7109a</UserSecretsId>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.13" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\UniversalPOS.Application\UniversalPOS.Application.csproj" />
     <ProjectReference Include="..\UniversalPOS.Infrastructure\UniversalPOS.Infrastructure.csproj" />

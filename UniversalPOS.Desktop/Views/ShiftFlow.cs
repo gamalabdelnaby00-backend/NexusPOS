@@ -32,7 +32,7 @@ public static class ShiftFlow
             return false;
         }
 
-        var restored = await services.GetRequiredService<ActiveShiftService>().RestoreAsync();
+        var restored = await Api.ShiftGateways.Current.RestoreActiveShiftAsync();
         if (restored is not null)
             return true;
 
@@ -48,40 +48,8 @@ public static class ShiftFlow
             return false;
         }
 
-        var answer = MessageBox.Show(text["OpenShiftNow"], text["OpenShiftTitle"],
-            MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (answer != MessageBoxResult.Yes)
-            return false;
-
-        string input = Interaction.InputBox(text["OpeningFloatPrompt"], text["OpenShiftTitle"], "0");
-        if (string.IsNullOrWhiteSpace(input))
-            return false;
-
-        if (!decimal.TryParse(input, NumberStyles.Number, CultureInfo.CurrentCulture, out decimal openingFloat)
-            || openingFloat < 0m || decimal.Round(openingFloat, 2) != openingFloat)
-        {
-            MessageBox.Show(text["OpeningFloatInvalid"], text["OpenShiftTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
-            return false;
-        }
-
-        try
-        {
-            var terminal = await services.GetRequiredService<IPosTerminalRepository>().GetByCodeAsync(DefaultTerminalCode);
-            if (terminal is null || !terminal.IsActive)
-            {
-                MessageBox.Show(text["TerminalMissing"], text["OpenShiftTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
-                return false;
-            }
-
-            int shiftId = await services.GetRequiredService<OpenCashShiftService>()
-                .ExecuteAsync(session.UserId.Value, terminal.Id, openingFloat);
-            session.SetActiveShift(shiftId, terminal.Id);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ErrorMessageMapper.ToUserMessage(ex), text["OpenShiftTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
-            return false;
-        }
+        // the cashier starts the shift in the start-shift window: employee code, details loaded from the database, opening cash
+        var dialog = new StartShiftWindow { Owner = System.Windows.Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) };
+        return dialog.ShowDialog() == true && session.CashShiftId is not null;
     }
 }

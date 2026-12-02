@@ -27,14 +27,17 @@ public sealed class CloseCashShiftService
     private readonly IUnitOfWork _unitOfWork;
     private readonly CurrentUserSession _session;
     private readonly PermissionChecker _permissions;
+    private readonly IShiftManagementRepository? _management;
 
     public CloseCashShiftService(
         ICashShiftRepository shifts,
         IAuditLogRepository audit,
         IUnitOfWork unitOfWork,
         CurrentUserSession session,
-        PermissionChecker permissions)
+        PermissionChecker permissions,
+        IShiftManagementRepository? management = null)
     {
+        _management = management;
         _shifts = shifts;
         _audit = audit;
         _unitOfWork = unitOfWork;
@@ -47,7 +50,7 @@ public sealed class CloseCashShiftService
     {
         var shift = await _shifts.GetByIdAsync(shiftId)
             ?? throw new InvalidOperationException("Shift was not found.");
-        DemandAccess(shift);
+        await DemandAccessAsync(shift);
         return shift.OpeningFloat + await _shifts.GetNetCashMovementsAsync(shiftId);
     }
 
@@ -69,10 +72,22 @@ public sealed class CloseCashShiftService
             var shift = await _shifts.GetByIdAsync(shiftId)
                 ?? throw new InvalidOperationException("Shift was not found.");
 
-            DemandAccess(shift);
+            await DemandAccessAsync(shift);
 
             if (shift.Status != CashShiftStatus.Open)
                 throw ServiceErrors.Create(ServiceErrors.ShiftNotOpen, "Only open shifts can be closed.");
+
+            // This screen counts cash only. A shift that also sold or refunded with another method has to be settled method by method
+            // on the shift close screen, otherwise those amounts would leave the shift without ever being compared.
+            if (_management is not null)
+            {
+                var sales = await _management.GetSalesByMethodAsync(shiftId);
+                var refunds = await _management.GetRefundsByMethodAsync(shiftId);
+                bool unsettled = Enum.GetValues<PaymentMethod>().Where(m => m != PaymentMethod.Cash)
+                    .Any(m => sales.GetValueOrDefault(m) - refunds.GetValueOrDefault(m) != 0m);
+                if (unsettled)
+                    throw new InvalidOperationException("الوردية فيها مبيعات بغير النقدي. اقفلها من شاشة الورديات عشان كل طريقة دفع تتسوّى لوحدها.");
+            }
 
             decimal expected = shift.OpeningFloat + await _shifts.GetNetCashMovementsAsync(shiftId);
             if (expected < 0m)
@@ -99,7 +114,7 @@ public sealed class CloseCashShiftService
         return result!;
     }
 
-    private void DemandAccess(CashShift shift)
+    private async Task DemandAccessAsync(CashShift shift)
     {
         int actorId = _session.UserId ?? throw new InvalidOperationException("A signed-in user is required.");
 
@@ -109,7 +124,8 @@ public sealed class CloseCashShiftService
             return;
         }
 
-        // Closing or viewing another user's shift needs an explicit permission.
+        // Closing or viewing another user's shift needs an explicit permission, and only within the user's branches.
         _permissions.DemandPermission(PermissionCodes.Shifts.Reconcile);
+        await ShiftBranchGuard.EnsureAsync(_management, _permissions, actorId, shift.Id);
     }
 }

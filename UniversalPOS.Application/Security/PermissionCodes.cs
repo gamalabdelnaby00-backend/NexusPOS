@@ -79,6 +79,8 @@ public static class PermissionCodes
         public const string Reconcile = "Shifts.Reconcile";
         public const string ApproveDifference = "Shifts.ApproveDifference";
         public const string Reopen = "Shifts.Reopen";
+        /// <summary>Without it, whoever may view all shifts sees only the shifts of his own branch.</summary>
+        public const string ViewAllBranches = "Shifts.ViewAllBranches";
     }
 
     public static class CashMovements
@@ -146,6 +148,9 @@ public static class PermissionCodes
         public const string Receive = "Purchases.Receive";
         public const string Cancel = "Purchases.Cancel";
         public const string Return = "Purchases.Return";
+        public const string Approve = "Purchases.Approve";
+        public const string EditPending = "Purchases.EditPending";
+        public const string Print = "Purchases.Print";
     }
 
     public static class SupplierPayments
@@ -277,6 +282,7 @@ public static class PermissionCodes
             (Shifts.Reconcile, "تسوية الوردية", "Shifts"),
             (Shifts.ApproveDifference, "اعتماد فرق العهدة", "Shifts"),
             (Shifts.Reopen, "إعادة فتح وردية", "Shifts"),
+            (Shifts.ViewAllBranches, "عرض ورديات كل الفروع", "Shifts"),
 
             (CashMovements.ViewOwn, "عرض حركات العهدة الخاصة", "CashMovements"),
             (CashMovements.ViewAll, "عرض جميع حركات العهدة", "CashMovements"),
@@ -322,6 +328,9 @@ public static class PermissionCodes
             (Purchases.Receive, "استلام فاتورة شراء", "Purchases"),
             (Purchases.Cancel, "إلغاء فاتورة شراء", "Purchases"),
             (Purchases.Return, "إرجاع بضاعة للمورد", "Purchases"),
+            (Purchases.Approve, "الموافقة على طلب شراء أو رفضه", "Purchases"),
+            (Purchases.EditPending, "تعديل كميات طلب شراء قبل الموافقة", "Purchases"),
+            (Purchases.Print, "طباعة طلب شراء", "Purchases"),
 
             (SupplierPayments.View, "عرض مدفوعات الموردين", "SupplierPayments"),
             (SupplierPayments.Register, "تسجيل دفعة لمورد", "SupplierPayments"),

@@ -17,6 +17,7 @@
   <data name="ShiftRequired" xml:space="preserve"><value>يرجى تسجيل الدخول وفتح وردية نقدية قبل بدء عملية البيع.</value></data>
   <data name="ShiftNotOwned" xml:space="preserve"><value>هذه الوردية تخص مستخدمًا آخر. افتح ورديتك الخاصة للمتابعة.</value></data>
   <data name="InsufficientStock" xml:space="preserve"><value>الكمية المتاحة لا تكفي لإتمام البيع.</value></data>
+  <data name="StockExpired" xml:space="preserve"><value>الكمية المتاحة من هذا المنتج منتهية الصلاحية ولا يمكن بيعها.</value></data>
   <data name="PermissionDenied" xml:space="preserve"><value>ليست لديك صلاحية لتنفيذ هذا الإجراء.</value></data>
   <data name="SaveFailed" xml:space="preserve"><value>تعذر حفظ البيانات، يرجى المحاولة مرة أخرى.</value></data>
   <data name="OpenShiftNow" xml:space="preserve"><value>لا توجد وردية نقدية مفتوحة. هل تريد فتح وردية الآن؟</value></data>
@@ -34,4 +35,956 @@
   <data name="ShiftClosedOk" xml:space="preserve"><value>تم إغلاق الوردية بنجاح.</value></data>
   <data name="ShiftClosedDiff" xml:space="preserve"><value>تم إغلاق الوردية مع وجود فرق نقدي، وهي بانتظار الاعتماد.</value></data>
   <data name="CashDifference" xml:space="preserve"><value>الفرق</value></data>
+  <data name="Ui_SalesReturnsManagement" xml:space="preserve"><value>إدارة مرتجعات المبيعات</value></data>
+  <data name="Ui_FindACompletedInvoiceThen" xml:space="preserve"><value>ابحث عن فاتورة مكتملة، وحدد الأصناف والكميات المراد إرجاعها.</value></data>
+  <data name="Ui_InvoiceNumber" xml:space="preserve"><value>رقم الفاتورة</value></data>
+  <data name="Ui_FindInvoice" xml:space="preserve"><value>بحث عن الفاتورة</value></data>
+  <data name="Ui_EnterAnInvoiceNumberTo" xml:space="preserve"><value>أدخل رقم الفاتورة للبدء</value></data>
+  <data name="Ui_Item" xml:space="preserve"><value>الصنف</value></data>
+  <data name="Ui_UnitPrice" xml:space="preserve"><value>سعر الوحدة</value></data>
+  <data name="Ui_QuantitySold" xml:space="preserve"><value>الكمية المباعة</value></data>
+  <data name="Ui_PreviouslyReturned" xml:space="preserve"><value>مرتجع سابقًا</value></data>
+  <data name="Ui_AvailableToReturn" xml:space="preserve"><value>المتاح للإرجاع</value></data>
+  <data name="Ui_ReturnQuantity" xml:space="preserve"><value>كمية الإرجاع</value></data>
+  <data name="Ui_Restock" xml:space="preserve"><value>إعادة للمخزون</value></data>
+  <data name="Ui_RefundAmount" xml:space="preserve"><value>قيمة المرتجع</value></data>
+  <data name="Ui_ReturnReason" xml:space="preserve"><value>سبب الإرجاع</value></data>
+  <data name="Ui_RefundMethod" xml:space="preserve"><value>طريقة رد المبلغ</value></data>
+  <data name="Ui_TransactionReferenceOptional" xml:space="preserve"><value>مرجع العملية (اختياري)</value></data>
+  <data name="Ui_TotalRefund000" xml:space="preserve"><value>إجمالي المرتجع: 0.00</value></data>
+  <data name="Ui_ConfirmReturn" xml:space="preserve"><value>تأكيد المرتجع</value></data>
+  <data name="Ui_UserAccountManagement" xml:space="preserve"><value>إدارة حسابات المستخدمين</value></data>
+  <data name="Ui_CreateAccountsLinkThemTo" xml:space="preserve"><value>إنشاء الحسابات وربطها بالموظفين وإدارة الصلاحيات</value></data>
+  <data name="Ui_SecureAccountManagement" xml:space="preserve"><value>إدارة آمنة للحسابات</value></data>
+  <data name="Ui_CreateANewLoginAccount" xml:space="preserve"><value>إنشاء حساب دخول جديد</value></data>
+  <data name="Ui_Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="Ui_Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Ui_LinkedEmployee" xml:space="preserve"><value>الموظف المرتبط</value></data>
+  <data name="Ui_RoleAndPermissions" xml:space="preserve"><value>الدور والصلاحية</value></data>
+  <data name="Ui_CreateAccount" xml:space="preserve"><value>＋ إنشاء الحساب</value></data>
+  <data name="Ui_SystemAccounts" xml:space="preserve"><value>حسابات النظام</value></data>
+  <data name="Ui_ReviewAccountsTheirStatusAnd" xml:space="preserve"><value>راجع الحسابات وحالتها وآخر تسجيل دخول</value></data>
+  <data name="Ui_Accounts" xml:space="preserve"><value>الحسابات</value></data>
+  <data name="Ui_SearchByUsernameOrEmployee" xml:space="preserve"><value>ابحث باسم المستخدم أو اسم الموظف</value></data>
+  <data name="Ui_No" xml:space="preserve"><value>رقم</value></data>
+  <data name="Ui_LoginName" xml:space="preserve"><value>اسم الدخول</value></data>
+  <data name="Ui_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Ui_Roles" xml:space="preserve"><value>الأدوار</value></data>
+  <data name="Ui_Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Ui_LastSignIn" xml:space="preserve"><value>آخر دخول</value></data>
+  <data name="Ui_ActivateDeactivate" xml:space="preserve"><value>تفعيل / تعطيل</value></data>
+  <data name="Ui_ChangeRole" xml:space="preserve"><value>تغيير الدور</value></data>
+  <data name="Ui_ResetPassword" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="Ui_Ready" xml:space="preserve"><value>جاهز</value></data>
+  <data name="Ui_CategoryManagement" xml:space="preserve"><value>إدارة التصنيفات</value></data>
+  <data name="Ui_AddCategoriesEditThemAnd" xml:space="preserve"><value>إضافة التصنيفات وتعديل بياناتها وإدارة حالتها</value></data>
+  <data name="Ui_CategoryName" xml:space="preserve"><value>اسم التصنيف</value></data>
+  <data name="Ui_EnterTheCategoryName" xml:space="preserve"><value>اكتب اسم التصنيف</value></data>
+  <data name="Ui_CategoryCode" xml:space="preserve"><value>كود التصنيف</value></data>
+  <data name="Ui_OptionalCategoryCode" xml:space="preserve"><value>كود اختياري للتصنيف</value></data>
+  <data name="Ui_AddCategory" xml:space="preserve"><value>إضافة تصنيف</value></data>
+  <data name="Ui_SaveChanges" xml:space="preserve"><value>حفظ التعديل</value></data>
+  <data name="Ui_ClearFields" xml:space="preserve"><value>مسح الحقول</value></data>
+  <data name="Ui_Code" xml:space="preserve"><value>الكود</value></data>
+  <data name="Ui_CategoryName2" xml:space="preserve"><value>اسم التصنيف</value></data>
+  <data name="Ui_Products" xml:space="preserve"><value>عدد المنتجات</value></data>
+  <data name="Ui_Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Ui_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Ui_CategoriesLinkedToProductsAre" xml:space="preserve"><value>التصنيفات المرتبطة بمنتجات لا يتم حذفها.</value></data>
+  <data name="Ui_CloseShift" xml:space="preserve"><value>إغلاق الوردية</value></data>
+  <data name="Ui_ReviewTheCashAndEnter" xml:space="preserve"><value>راجع النقدية وسجّل المبلغ الفعلي قبل الإغلاق.</value></data>
+  <data name="Ui_ExpectedCash" xml:space="preserve"><value>النقدية المتوقعة</value></data>
+  <data name="Ui_ActualCash" xml:space="preserve"><value>النقدية الفعلية</value></data>
+  <data name="Ui_EnterTheTotalCashYou" xml:space="preserve"><value>أدخل إجمالي النقدية التي تم عدّها</value></data>
+  <data name="Ui_Notes" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="Ui_AddAnyNotesAboutClosing" xml:space="preserve"><value>أضف أي ملاحظات تخص إغلاق الوردية</value></data>
+  <data name="Ui_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Ui_AddEmployeeNexusPOS" xml:space="preserve"><value>إضافة موظف | NexusPOS</value></data>
+  <data name="Ui_AddNewEmployee" xml:space="preserve"><value>إضافة موظف جديد</value></data>
+  <data name="Ui_BasicInformation" xml:space="preserve"><value>البيانات الأساسية</value></data>
+  <data name="Ui_FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Ui_PhoneNumber" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="Ui_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Ui_AdditionalInformation" xml:space="preserve"><value>بيانات إضافية</value></data>
+  <data name="Ui_JobTitle" xml:space="preserve"><value>الوظيفة</value></data>
+  <data name="Ui_Branch" xml:space="preserve"><value>الفرع</value></data>
+  <data name="Ui_HireDate" xml:space="preserve"><value>تاريخ التعيين</value></data>
+  <data name="Ui_Department" xml:space="preserve"><value>القسم</value></data>
+  <data name="Ui_ProfilePhoto" xml:space="preserve"><value>الصورة الشخصية</value></data>
+  <data name="Ui_RecordCashMovement" xml:space="preserve"><value>تسجيل حركة نقدية</value></data>
+  <data name="Ui_AddADepositWithdrawalExpense" xml:space="preserve"><value>إضافة إيداع أو سحب أو مصروف أو توريد للخزنة</value></data>
+  <data name="Ui_MovementType" xml:space="preserve"><value>نوع الحركة</value></data>
+  <data name="Ui_AmountEGP" xml:space="preserve"><value>المبلغ (جنيه مصري)</value></data>
+  <data name="Ui_ReasonNotesRequired" xml:space="preserve"><value>السبب / الملاحظات</value></data>
+  <data name="Ui_SaveMovement" xml:space="preserve"><value>حفظ الحركة</value></data>
+  <data name="Ui_StockBalanceWillNotChange" xml:space="preserve"><value>رصيد المخزون لن يتغير</value></data>
+  <data name="Ui_SaveProduct" xml:space="preserve"><value>حفظ المنتج</value></data>
+  <data name="Ui_ProductName" xml:space="preserve"><value>اسم المنتج</value></data>
+  <data name="Ui_ProductName2" xml:space="preserve"><value>اسم المنتج</value></data>
+  <data name="Ui_ProductCode" xml:space="preserve"><value>كود المنتج</value></data>
+  <data name="Ui_TheCodeMustBeUnique" xml:space="preserve"><value>يجب أن يكون الكود فريدًا</value></data>
+  <data name="Ui_Barcode" xml:space="preserve"><value>الباركود</value></data>
+  <data name="Ui_TheBarcodeMustBeUnique" xml:space="preserve"><value>يجب أن يكون الباركود فريدًا</value></data>
+  <data name="Ui_Category" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="Ui_Category2" xml:space="preserve"><value>+ تصنيف</value></data>
+  <data name="Ui_SellingPrice" xml:space="preserve"><value>سعر البيع</value></data>
+  <data name="Ui_CostPrice" xml:space="preserve"><value>سعر التكلفة</value></data>
+  <data name="Ui_ReorderThreshold" xml:space="preserve"><value>حد إعادة الطلب</value></data>
+  <data name="Ui_UnitOfMeasure" xml:space="preserve"><value>وحدة القياس</value></data>
+  <data name="Ui_ProductImageOptional" xml:space="preserve"><value>صورة المنتج (اختياري)</value></data>
+  <data name="Ui_ChooseImage" xml:space="preserve"><value>اختيار صورة</value></data>
+  <data name="App_StartupError" xml:space="preserve"><value>خطأ في بدء التشغيل</value></data>
+  <data name="App_UnexpectedError" xml:space="preserve"><value>خطأ غير متوقع</value></data>
+  <data name="Main_PleaseSignInFirst" xml:space="preserve"><value>يجب تسجيل الدخول أولاً.</value></data>
+  <data name="Main_SignIn" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Main_MoreSections" xml:space="preserve"><value>أقسام إضافية</value></data>
+  <data name="Main_SignOut" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Main_LowStockItems" xml:space="preserve"><value>الأصناف منخفضة المخزون</value></data>
+  <data name="Main_LowStockProducts" xml:space="preserve"><value>الأصناف منخفضة المخزون</value></data>
+  <data name="Main_ChangeLanguage" xml:space="preserve"><value>تغيير اللغة</value></data>
+  <data name="Main_CouldNotOpenSales" xml:space="preserve"><value>تعذر فتح شاشة المبيعات</value></data>
+  <data name="Main_CouldNotOpenInventoryCount" xml:space="preserve"><value>تعذر فتح شاشة الجرد</value></data>
+  <data name="Main_CouldNotOpenReturns" xml:space="preserve"><value>تعذر فتح شاشة المرتجعات</value></data>
+  <data name="Main_CouldNotOpenRoles" xml:space="preserve"><value>تعذر فتح شاشة الأدوار</value></data>
+  <data name="Main_CouldNotOpenLoginAccounts" xml:space="preserve"><value>تعذر فتح حسابات الدخول</value></data>
+  <data name="Main_LowStockProducts_2" xml:space="preserve"><value>المنتجات القريبة من النفاد</value></data>
+  <data name="Main_Inventory" xml:space="preserve"><value>المخزون</value></data>
+  <data name="Main_StockMovements" xml:space="preserve"><value>حركات المخزون</value></data>
+  <data name="Main_CouldNotOpenScreen" xml:space="preserve"><value>تعذر فتح الشاشة</value></data>
+  <data name="Main_DoYouWantToSign" xml:space="preserve"><value>هل تريد تسجيل الخروج؟</value></data>
+  <data name="Main_YouDoNotHavePermission" xml:space="preserve"><value>ليس لديك صلاحية لتنفيذ هذا الإجراء.</value></data>
+  <data name="Main_InsufficientPermissions" xml:space="preserve"><value>صلاحيات غير كافية</value></data>
+  <data name="Employees_AddEmployee" xml:space="preserve"><value>إضافة موظف</value></data>
+  <data name="Employees_AllEmployees" xml:space="preserve"><value>جميع الموظفين</value></data>
+  <data name="Employees_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Employees_Inactive" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="Employees_AllDepartments" xml:space="preserve"><value>جميع الأقسام</value></data>
+  <data name="Employees_SearchForAnEmployee" xml:space="preserve"><value>البحث عن موظف...</value></data>
+  <data name="Employees_Employee" xml:space="preserve"><value>اسم الموظف</value></data>
+  <data name="Employees_EmployeeID" xml:space="preserve"><value>الرقم الوظيفي</value></data>
+  <data name="Employees_Department" xml:space="preserve"><value>القسم</value></data>
+  <data name="Employees_Position" xml:space="preserve"><value>المنصب</value></data>
+  <data name="Employees_JoinDate" xml:space="preserve"><value>تاريخ الانضمام</value></data>
+  <data name="Employees_Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Employees_Employees" xml:space="preserve"><value>موظفين</value></data>
+  <data name="Employees_NoMatchingEmployees" xml:space="preserve"><value>لا يوجد موظفون مطابقون.</value></data>
+  <data name="Employees_Employees_2" xml:space="preserve"><value>الموظفين</value></data>
+  <data name="Employees_View" xml:space="preserve"><value>عرض</value></data>
+  <data name="Employees_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Employees_DeactivateEmployee" xml:space="preserve"><value>تعطيل الموظف</value></data>
+  <data name="Employees_ReactivateEmployee" xml:space="preserve"><value>تفعيل الموظف</value></data>
+  <data name="Employees_FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Employees_Phone" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="Employees_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Employees_Branch" xml:space="preserve"><value>الفرع</value></data>
+  <data name="Employees_HireDate" xml:space="preserve"><value>تاريخ التعيين</value></data>
+  <data name="Employees_Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Employees_EmployeeDetails" xml:space="preserve"><value>بيانات الموظف</value></data>
+  <data name="Employees_CouldNotShowDetails" xml:space="preserve"><value>تعذر عرض البيانات</value></data>
+  <data name="Employees_Confirm" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="Employees_CouldNotChangeStatus" xml:space="preserve"><value>تعذر تغيير الحالة</value></data>
+  <data name="Home_Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Home_ChooseTheSectionYouWant" xml:space="preserve"><value>اختر القسم الذي تريد العمل عليه.</value></data>
+  <data name="ProductAnalysis_Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="ProductAnalysis_Last7Days" xml:space="preserve"><value>آخر 7 أيام</value></data>
+  <data name="ProductAnalysis_Last30Days" xml:space="preserve"><value>آخر 30 يومًا</value></data>
+  <data name="ProductAnalysis_Last90Days" xml:space="preserve"><value>آخر 90 يومًا</value></data>
+  <data name="ProductAnalysis_ThisMonth" xml:space="preserve"><value>هذا الشهر</value></data>
+  <data name="ProductAnalysis_CustomPeriod" xml:space="preserve"><value>فترة مخصصة</value></data>
+  <data name="ProductAnalysis_AllBranches" xml:space="preserve"><value>كل الفروع</value></data>
+  <data name="ProductAnalysis_AllCategories" xml:space="preserve"><value>كل الفئات</value></data>
+  <data name="ProductAnalysis_HighestSalesValue" xml:space="preserve"><value>الأعلى قيمة مبيعات</value></data>
+  <data name="ProductAnalysis_LowestSalesValue" xml:space="preserve"><value>الأقل قيمة مبيعات</value></data>
+  <data name="ProductAnalysis_HighestQuantity" xml:space="preserve"><value>الأكثر كمية</value></data>
+  <data name="ProductAnalysis_LowestQuantity" xml:space="preserve"><value>الأقل كمية</value></data>
+  <data name="ProductAnalysis_HighestDailyRate" xml:space="preserve"><value>الأعلى معدل بيع يومي</value></data>
+  <data name="ProductAnalysis_LowestStock" xml:space="preserve"><value>الأقل رصيدًا</value></data>
+  <data name="ProductAnalysis_NameAZ" xml:space="preserve"><value>الاسم (أ - ي)</value></data>
+  <data name="ProductAnalysis_SearchByProductNameOr" xml:space="preserve"><value>ابحث باسم المنتج أو الكود...</value></data>
+  <data name="ProductAnalysis_Code" xml:space="preserve"><value>الكود</value></data>
+  <data name="ProductAnalysis_Product" xml:space="preserve"><value>المنتج</value></data>
+  <data name="ProductAnalysis_Category" xml:space="preserve"><value>الفئة</value></data>
+  <data name="ProductAnalysis_QtySold" xml:space="preserve"><value>الكمية المباعة</value></data>
+  <data name="ProductAnalysis_SalesValue" xml:space="preserve"><value>قيمة المبيعات</value></data>
+  <data name="ProductAnalysis_Share" xml:space="preserve"><value>النسبة</value></data>
+  <data name="ProductAnalysis_AvgDailyQty" xml:space="preserve"><value>متوسط البيع اليومي</value></data>
+  <data name="ProductAnalysis_AvgPrice" xml:space="preserve"><value>متوسط السعر</value></data>
+  <data name="ProductAnalysis_StockNow" xml:space="preserve"><value>الرصيد الحالي</value></data>
+  <data name="ProductAnalysis_CoverDays" xml:space="preserve"><value>يكفي (أيام)</value></data>
+  <data name="ProductAnalysis_Class" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="ProductAnalysis_Products" xml:space="preserve"><value>منتج</value></data>
+  <data name="ProductAnalysis_NoMatchingProducts" xml:space="preserve"><value>لا توجد منتجات مطابقة.</value></data>
+  <data name="ProductAnalysis_Period" xml:space="preserve"><value>الفترة</value></data>
+  <data name="ProductAnalysis_From" xml:space="preserve"><value>من</value></data>
+  <data name="ProductAnalysis_To" xml:space="preserve"><value>إلى</value></data>
+  <data name="ProductAnalysis_SortBy" xml:space="preserve"><value>ترتيب حسب</value></data>
+  <data name="ProductAnalysis_Top10ProductsBySales" xml:space="preserve"><value>أكثر 10 منتجات مبيعًا (بالقيمة)</value></data>
+  <data name="ProductAnalysis_Bottom10ProductsAmongThose" xml:space="preserve"><value>أقل 10 منتجات مبيعًا (من التي بيعت)</value></data>
+  <data name="ProductAnalysis_ProductsByPerformance" xml:space="preserve"><value>تصنيف المنتجات حسب الأداء</value></data>
+  <data name="ProductAnalysis_SalesDuringThePeriod" xml:space="preserve"><value>حركة المبيعات خلال الفترة</value></data>
+  <data name="ProductAnalysis_ProductDetails" xml:space="preserve"><value>تفاصيل المنتجات</value></data>
+  <data name="ProductAnalysis_NoSalesInThisPeriod" xml:space="preserve"><value>لا توجد مبيعات في هذه الفترة.</value></data>
+  <data name="ProductAnalysis_TopSeller" xml:space="preserve"><value>ممتاز (الأعلى مبيعًا)</value></data>
+  <data name="ProductAnalysis_Medium" xml:space="preserve"><value>متوسط</value></data>
+  <data name="ProductAnalysis_Weak" xml:space="preserve"><value>ضعيف</value></data>
+  <data name="ProductAnalysis_NoSales" xml:space="preserve"><value>راكد (بدون مبيعات)</value></data>
+  <data name="ProductAnalysis_LoadingData" xml:space="preserve"><value>جاري تحميل البيانات...</value></data>
+  <data name="ProductAnalysis_TotalSalesValue" xml:space="preserve"><value>إجمالي قيمة المبيعات</value></data>
+  <data name="ProductAnalysis_TotalQuantitySold" xml:space="preserve"><value>إجمالي الكميات المباعة</value></data>
+  <data name="ProductAnalysis_ProductsSold" xml:space="preserve"><value>منتجات تم بيعها</value></data>
+  <data name="ProductAnalysis_AverageSalesPerProduct" xml:space="preserve"><value>متوسط المبيعات لكل منتج</value></data>
+  <data name="ProductAnalysis_SoldProductsOnly" xml:space="preserve"><value>للمنتجات التي بيعت فقط</value></data>
+  <data name="ProductAnalysis_NoProducts" xml:space="preserve"><value>لا توجد منتجات.</value></data>
+  <data name="Products_AddProduct" xml:space="preserve"><value>إضافة منتج</value></data>
+  <data name="Products_AllCategories" xml:space="preserve"><value>جميع التصنيفات</value></data>
+  <data name="Products_AllStatuses" xml:space="preserve"><value>جميع الحالات</value></data>
+  <data name="Products_Categories" xml:space="preserve"><value>التصنيفات</value></data>
+  <data name="Products_SearchForAProduct" xml:space="preserve"><value>البحث عن منتج...</value></data>
+  <data name="Products_Image" xml:space="preserve"><value>الصورة</value></data>
+  <data name="Products_Product" xml:space="preserve"><value>اسم المنتج</value></data>
+  <data name="Products_Barcode" xml:space="preserve"><value>الباركود</value></data>
+  <data name="Products_Price" xml:space="preserve"><value>السعر</value></data>
+  <data name="Products_Quantity" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Products_Category" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="Products_Products" xml:space="preserve"><value>منتجات</value></data>
+  <data name="Products_Products_2" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="Products_AtOrBelowTheReorder" xml:space="preserve"><value>وصل إلى حد إعادة الطلب</value></data>
+  <data name="Products_DeactivateProduct" xml:space="preserve"><value>تعطيل المنتج</value></data>
+  <data name="Products_ActivateProduct" xml:space="preserve"><value>تفعيل المنتج</value></data>
+  <data name="Products_UnitsAndPurchasingData" xml:space="preserve"><value>وحدات وبيانات الشراء</value></data>
+  <data name="Products_Error" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Products_ScreenLoadingError" xml:space="preserve"><value>خطأ في تحميل الشاشة</value></data>
+  <data name="Products_SalePrice" xml:space="preserve"><value>سعر البيع</value></data>
+  <data name="Products_CostPrice" xml:space="preserve"><value>سعر التكلفة</value></data>
+  <data name="Products_Quantity_2" xml:space="preserve"><value>الكمية المتاحة</value></data>
+  <data name="Products_ReorderLevel" xml:space="preserve"><value>حد إعادة الطلب</value></data>
+  <data name="Products_ProductDetails" xml:space="preserve"><value>بيانات المنتج</value></data>
+  <data name="Products_ProductChangesSavedWithoutChanging" xml:space="preserve"><value>تم حفظ تعديلات المنتج دون تغيير رصيد المخزون.</value></data>
+  <data name="Products_CouldNotEditProduct" xml:space="preserve"><value>تعذر تعديل المنتج: </value></data>
+  <data name="Products_Deactivate" xml:space="preserve"><value>تعطيل</value></data>
+  <data name="Products_Activate" xml:space="preserve"><value>تفعيل</value></data>
+  <data name="Products_ConfirmStatusChange" xml:space="preserve"><value>تأكيد تغيير الحالة</value></data>
+  <data name="Products_CouldNotChangeProductStatus" xml:space="preserve"><value>تعذر تغيير حالة المنتج: </value></data>
+  <data name="Products_CouldNotOpenCategoryManagement" xml:space="preserve"><value>تعذر فتح إدارة التصنيفات: </value></data>
+  <data name="Products_UnsupportedImageFormat" xml:space="preserve"><value>صيغة الصورة غير مدعومة.</value></data>
+  <data name="Products_ImageExceeds5MB" xml:space="preserve"><value>حجم الصورة يتجاوز 5 ميجابايت.</value></data>
+  <data name="Products_SignInBeforeRecordingOpening" xml:space="preserve"><value>يجب تسجيل الدخول قبل تسجيل رصيد افتتاحي.</value></data>
+  <data name="Products_OpeningStockWhenProductWas" xml:space="preserve"><value>رصيد افتتاحي عند إنشاء المنتج</value></data>
+  <data name="Products_ProductAddedSuccessfully" xml:space="preserve"><value>تمت إضافة المنتج بنجاح.</value></data>
+  <data name="Purchases_NewPurchaseOrder" xml:space="preserve"><value>طلب شراء جديد</value></data>
+  <data name="Purchases_AllSuppliers" xml:space="preserve"><value>جميع الموردين</value></data>
+  <data name="Purchases_SearchByOrderNumberOr" xml:space="preserve"><value>البحث برقم الطلب أو المورد...</value></data>
+  <data name="Purchases_OrderNo" xml:space="preserve"><value>رقم الطلب</value></data>
+  <data name="Purchases_Supplier" xml:space="preserve"><value>المورد</value></data>
+  <data name="Purchases_CreatedBy" xml:space="preserve"><value>الموظف</value></data>
+  <data name="Purchases_Created" xml:space="preserve"><value>تاريخ الإنشاء</value></data>
+  <data name="Purchases_Total" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="Purchases_ApprovedOn" xml:space="preserve"><value>تاريخ الموافقة</value></data>
+  <data name="Purchases_ApprovedBy" xml:space="preserve"><value>وافق عليه</value></data>
+  <data name="Purchases_Orders" xml:space="preserve"><value>طلبات</value></data>
+  <data name="Purchases_NoMatchingPurchaseOrders" xml:space="preserve"><value>لا توجد طلبات شراء مطابقة.</value></data>
+  <data name="Purchases_Purchases" xml:space="preserve"><value>المشتريات</value></data>
+  <data name="Purchases_WaitingForApproval" xml:space="preserve"><value>بانتظار الموافقة</value></data>
+  <data name="Purchases_Approved" xml:space="preserve"><value>تمت الموافقة</value></data>
+  <data name="Purchases_Rejected" xml:space="preserve"><value>مرفوض</value></data>
+  <data name="Purchases_Received" xml:space="preserve"><value>تم الاستلام</value></data>
+  <data name="Purchases_Cancelled" xml:space="preserve"><value>ملغي</value></data>
+  <data name="Purchases_Processing" xml:space="preserve"><value>قيد المعالجة</value></data>
+  <data name="Purchases_ViewOrder" xml:space="preserve"><value>عرض الطلب</value></data>
+  <data name="Purchases_CancelOrder" xml:space="preserve"><value>إلغاء الطلب</value></data>
+  <data name="Purchases_OnlyOrdersWaitingForApproval" xml:space="preserve"><value>يمكن إلغاء الطلبات التي بانتظار الموافقة فقط</value></data>
+  <data name="Purchases_CouldNotOpenTheOrder" xml:space="preserve"><value>تعذر فتح الطلب</value></data>
+  <data name="Purchases_ConfirmCancellation" xml:space="preserve"><value>تأكيد الإلغاء</value></data>
+  <data name="Purchases_CouldNotCancel" xml:space="preserve"><value>تعذر الإلغاء</value></data>
+  <data name="Reports_Overview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="Reports_ProductSalesAnalysis" xml:space="preserve"><value>تحليل حركة المنتجات والمبيعات</value></data>
+  <data name="Reports_TotalProducts" xml:space="preserve"><value>إجمالي المنتجات</value></data>
+  <data name="Reports_NetProfit" xml:space="preserve"><value>صافي الربح</value></data>
+  <data name="Reports_TotalPurchases" xml:space="preserve"><value>إجمالي المشتريات</value></data>
+  <data name="Reports_TotalSales" xml:space="preserve"><value>إجمالي المبيعات</value></data>
+  <data name="Reports_Reports" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Reports_RecentTransactions" xml:space="preserve"><value>أحدث المعاملات</value></data>
+  <data name="Reports_Uncategorised" xml:space="preserve"><value>غير مصنف</value></data>
+  <data name="Reports_Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="Reports_SalesByCategory" xml:space="preserve"><value>توزيع المبيعات حسب الفئات</value></data>
+  <data name="Reports_SalesInTheLast7" xml:space="preserve"><value>المبيعات خلال آخر 7 أيام</value></data>
+  <data name="Reports_Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Reports_Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Reports_Details" xml:space="preserve"><value>البيان</value></data>
+  <data name="Reports_Amount" xml:space="preserve"><value>المبلغ</value></data>
+  <data name="Reports_NoTransactionsYet" xml:space="preserve"><value>لا توجد معاملات بعد.</value></data>
+  <data name="Reports_Sales" xml:space="preserve"><value>مبيعات</value></data>
+  <data name="Reports_Purchases" xml:space="preserve"><value>مشتريات</value></data>
+  <data name="Settings_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Settings_InterfaceLanguageAndLayoutDirection" xml:space="preserve"><value>لغة الواجهة واتجاه العرض.</value></data>
+  <data name="Settings_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Settings_Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="Settings_Roles" xml:space="preserve"><value>الأدوار</value></data>
+  <data name="Settings_MyPermissions" xml:space="preserve"><value>صلاحياتي</value></data>
+  <data name="Settings_MyAccount" xml:space="preserve"><value>حسابي</value></data>
+  <data name="Settings_TheSignedInAccount" xml:space="preserve"><value>بيانات الحساب المسجل دخوله.</value></data>
+  <data name="Shifts_CloseShift" xml:space="preserve"><value>إنهاء الوردية</value></data>
+  <data name="Shifts_AllStatuses" xml:space="preserve"><value>كل الحالات</value></data>
+  <data name="Shifts_Open" xml:space="preserve"><value>مفتوحة</value></data>
+  <data name="Shifts_WaitingForApproval" xml:space="preserve"><value>بانتظار اعتماد الفرق</value></data>
+  <data name="Shifts_Closed" xml:space="preserve"><value>مغلقة</value></data>
+  <data name="Shifts_SearchByEmployeeCode" xml:space="preserve"><value>ابحث بالكود الوظيفي (Employee Code)</value></data>
+  <data name="Shifts_Employee" xml:space="preserve"><value>الموظف</value></data>
+  <data name="Shifts_From" xml:space="preserve"><value>من تاريخ</value></data>
+  <data name="Shifts_To" xml:space="preserve"><value>إلى تاريخ</value></data>
+  <data name="Shifts_EmployeeCode" xml:space="preserve"><value>كود الموظف</value></data>
+  <data name="Shifts_ShiftNo" xml:space="preserve"><value>رقم الوردية</value></data>
+  <data name="Shifts_Started" xml:space="preserve"><value>بداية الوردية</value></data>
+  <data name="Shifts_OpeningCash" xml:space="preserve"><value>عهدة البداية</value></data>
+  <data name="Shifts_CashSales" xml:space="preserve"><value>مبيعات نقدية</value></data>
+  <data name="Shifts_OtherMethods" xml:space="preserve"><value>مبيعات بطرق أخرى</value></data>
+  <data name="Shifts_CountedAtClose" xml:space="preserve"><value>المسجل عند الإنهاء</value></data>
+  <data name="Shifts_Expected" xml:space="preserve"><value>إجمالي المتوقع</value></data>
+  <data name="Shifts_Difference" xml:space="preserve"><value>الفرق</value></data>
+  <data name="Shifts_Ended" xml:space="preserve"><value>نهاية الوردية</value></data>
+  <data name="Shifts_Actions" xml:space="preserve"><value>إجراءات</value></data>
+  <data name="Shifts_Shifts" xml:space="preserve"><value>وردية</value></data>
+  <data name="Shifts_NoMatchingShifts" xml:space="preserve"><value>لا توجد ورديات مطابقة.</value></data>
+  <data name="Shifts_ShiftsCashCustody" xml:space="preserve"><value>الورديات والعهدة</value></data>
+  <data name="Shifts_WaitingForTheDifferenceTo" xml:space="preserve"><value>بانتظار اعتماد الفرق</value></data>
+  <data name="Shifts_ShiftDetails" xml:space="preserve"><value>تفاصيل الوردية</value></data>
+  <data name="Shifts_ApproveTheDifference" xml:space="preserve"><value>اعتماد الفرق</value></data>
+  <data name="Shifts_ThisScreenShowsYourOwn" xml:space="preserve"><value>تعرض هذه الشاشة ورديتك فقط لأن حسابك غير مرتبط بفرع.</value></data>
+  <data name="Shifts_YouHaveNoOpenShift" xml:space="preserve"><value>لا توجد وردية مفتوحة لك.</value></data>
+  <data name="Shifts_CouldNotApprove" xml:space="preserve"><value>تعذر الاعتماد</value></data>
+  <data name="Shifts_TheShiftIsStillOpen" xml:space="preserve"><value>الوردية ما زالت مفتوحة. تظهر تفاصيل كل طريقة دفع بعد الإنهاء.</value></data>
+  <data name="Shifts_NoPerMethodDetailFor" xml:space="preserve"><value>لا توجد تفاصيل بطرق الدفع لهذه الوردية (وردية قديمة، النقدية فقط).</value></data>
+  <data name="Shifts_CouldNotShowTheDetails" xml:space="preserve"><value>تعذر عرض التفاصيل</value></data>
+  <data name="Suppliers_AddSupplier" xml:space="preserve"><value>إضافة مورد</value></data>
+  <data name="Suppliers_SearchBySupplierNameOr" xml:space="preserve"><value>ابحث باسم المورد أو كود المورد...</value></data>
+  <data name="Suppliers_TotalSuppliers" xml:space="preserve"><value>إجمالي الموردين</value></data>
+  <data name="Suppliers_ActiveSuppliers" xml:space="preserve"><value>الموردون النشطون</value></data>
+  <data name="Suppliers_InactiveSuppliers" xml:space="preserve"><value>الموردون غير النشطين</value></data>
+  <data name="Suppliers_SupplierName" xml:space="preserve"><value>اسم المورد</value></data>
+  <data name="Suppliers_TaxNumber" xml:space="preserve"><value>الرقم الضريبي</value></data>
+  <data name="Suppliers_Address" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Suppliers_Suppliers" xml:space="preserve"><value>مورد</value></data>
+  <data name="Suppliers_NoSuppliersMatchYourSearch" xml:space="preserve"><value>لا يوجد موردون مطابقون لبحثك.</value></data>
+  <data name="Suppliers_Suppliers_2" xml:space="preserve"><value>الموردين</value></data>
+  <data name="Suppliers_EditSupplier" xml:space="preserve"><value>تعديل المورد</value></data>
+  <data name="Suppliers_DeactivateSupplier" xml:space="preserve"><value>تعطيل المورد</value></data>
+  <data name="Suppliers_ActivateSupplier" xml:space="preserve"><value>تفعيل المورد</value></data>
+  <data name="Suppliers_DeleteSupplier" xml:space="preserve"><value>حذف المورد</value></data>
+  <data name="Suppliers_CouldNotLoadSuppliers" xml:space="preserve"><value>خطأ في تحميل الموردين</value></data>
+  <data name="Suppliers_CouldNotSaveSupplierCheck" xml:space="preserve"><value>تعذر حفظ المورد. تحقق من عدم تكرار الرقم الضريبي أو الكود.</value></data>
+  <data name="Suppliers_CouldNotUpdateSupplier" xml:space="preserve"><value>تعذر تعديل المورد</value></data>
+  <data name="Suppliers_ConfirmAction" xml:space="preserve"><value>تأكيد العملية</value></data>
+  <data name="Suppliers_CannotDelete" xml:space="preserve"><value>تعذر الحذف</value></data>
+  <data name="Suppliers_ConfirmDeletion" xml:space="preserve"><value>تأكيد الحذف</value></data>
+  <data name="Suppliers_TheSupplierCannotBeDeleted" xml:space="preserve"><value>لا يمكن حذف المورد لأنه مرتبط بسجلات أخرى. يمكنك تعطيله بدلًا من ذلك.</value></data>
+  <data name="DatabaseErrorClassifier_CouldNotReachTheDatabase" xml:space="preserve"><value>تعذر الاتصال بقاعدة البيانات. تأكد من تشغيل SQL Server ومن صحة إعدادات الاتصال ثم حاول مرة أخرى.</value></data>
+  <data name="DatabaseErrorClassifier_TheDatabaseConnectionTimedOut" xml:space="preserve"><value>انتهت مهلة الاتصال بقاعدة البيانات. قد يكون الخادم في طور التشغيل، حاول مرة أخرى بعد لحظات.</value></data>
+  <data name="DatabaseErrorClassifier_SQLServerRejectedTheCredentials" xml:space="preserve"><value>رفض SQL Server بيانات الدخول المحفوظة في إعدادات الاتصال.</value></data>
+  <data name="DatabaseErrorClassifier_TheConfiguredDatabaseDoesNot" xml:space="preserve"><value>قاعدة البيانات المحددة غير موجودة أو لا يمكن فتحها.</value></data>
+  <data name="DatabaseErrorClassifier_TheDatabaseSchemaIsOlder" xml:space="preserve"><value>هيكل قاعدة البيانات أقدم من إصدار البرنامج. شغّل Update-Database ثم أعد تشغيل البرنامج.</value></data>
+  <data name="DatabaseErrorClassifier_TheApplicationSettingsAreIncomplete" xml:space="preserve"><value>إعدادات البرنامج غير مكتملة (سلسلة الاتصال أو بيانات المدير الأولى).</value></data>
+  <data name="DatabaseErrorClassifier_AnUnexpectedErrorOccurredCheck" xml:space="preserve"><value>حدث خطأ غير متوقع. راجع ملف السجل لمعرفة التفاصيل.</value></data>
+  <data name="AccountText_TheUsernameIs3To" xml:space="preserve"><value>اسم المستخدم من 3 إلى 50 حرفًا إنجليزيًا أو رقمًا (يمكن استخدام . و - و _).</value></data>
+  <data name="AccountText_TheUsernameIsAlreadyTaken" xml:space="preserve"><value>اسم المستخدم مستخدم بالفعل.</value></data>
+  <data name="AccountText_ThePasswordMustBeAt" xml:space="preserve"><value>كلمة المرور لا تقل عن 8 أحرف.</value></data>
+  <data name="AccountText_ThePasswordAndItsConfirmation" xml:space="preserve"><value>كلمة المرور وتأكيدها غير متطابقين.</value></data>
+  <data name="AccountText_NoActiveEmployeeHasThis" xml:space="preserve"><value>لا يوجد موظف نشط بهذا الكود.</value></data>
+  <data name="AccountText_ThisEmployeeIsNotActive" xml:space="preserve"><value>هذا الموظف غير نشط.</value></data>
+  <data name="AccountText_ThisEmployeeAlreadyHasAn" xml:space="preserve"><value>هذا الموظف لديه حساب بالفعل.</value></data>
+  <data name="AccountText_ChooseARole" xml:space="preserve"><value>اختر الدور.</value></data>
+  <data name="AccountText_YouCannotGrantThisRole" xml:space="preserve"><value>لا يمكنك منح هذا الدور.</value></data>
+  <data name="AccountText_TheRoleDoesNotExist" xml:space="preserve"><value>الدور غير موجود أو غير نشط.</value></data>
+  <data name="AccountText_TheAccountDoesNotExist" xml:space="preserve"><value>الحساب غير موجود.</value></data>
+  <data name="AccountText_YouCannotChangeTheRole" xml:space="preserve"><value>لا يمكنك تغيير دور أو حالة حسابك الحالي.</value></data>
+  <data name="AccountText_YouCannotDeleteYourOwn" xml:space="preserve"><value>لا يمكنك حذف حسابك الحالي.</value></data>
+  <data name="AccountText_ThePermissionDoesNotExist" xml:space="preserve"><value>الصلاحية غير موجودة.</value></data>
+  <data name="AccountText_EnterAReasonUpTo" xml:space="preserve"><value>اكتب سبب التعديل (حتى 300 حرف) لكل صلاحية تُمنح أو تُمنع.</value></data>
+  <data name="AccountText_YouCannotChangeAnAccount" xml:space="preserve"><value>لا يمكنك تعديل حساب في مستواك أو أعلى.</value></data>
+  <data name="ReturnText_ThereIsNoOpenShift" xml:space="preserve"><value>لا توجد وردية مفتوحة. ابدأ وردية قبل تنفيذ مرتجع.</value></data>
+  <data name="ReturnText_YourCurrentShiftIsNot" xml:space="preserve"><value>ورديتك الحالية ليست مفتوحة.</value></data>
+  <data name="ReturnText_TheInvoiceNumberDoesNot" xml:space="preserve"><value>رقم الفاتورة غير موجود.</value></data>
+  <data name="ReturnText_ThisInvoiceIsNotCompleted" xml:space="preserve"><value>هذه الفاتورة غير مكتملة ولا يمكن إرجاعها.</value></data>
+  <data name="ReturnText_ThisInvoiceBelongsToAnother" xml:space="preserve"><value>هذه الفاتورة من فرع آخر. المرتجع يحتاج صلاحية مشرف.</value></data>
+  <data name="ReturnText_InvalidQuantityAboveZeroWith" xml:space="preserve"><value>الكمية غير صحيحة: أكبر من صفر وبحد أقصى 3 منازل عشرية.</value></data>
+  <data name="ReturnText_SelectAtLeastOneProduct" xml:space="preserve"><value>اختر منتجًا واحدًا على الأقل بكمية صحيحة.</value></data>
+  <data name="ReturnText_TheReturnReasonIsRequired" xml:space="preserve"><value>سبب المرتجع مطلوب.</value></data>
+  <data name="ReturnText_RefundsCannotExceedWhatWas" xml:space="preserve"><value>إجمالي المرتجعات لا يتجاوز المدفوع في الفاتورة.</value></data>
+  <data name="ReturnText_TheSupervisorSLoginIs" xml:space="preserve"><value>بيانات المشرف غير صحيحة، أو أنه لا يملك صلاحية اعتماد المرتجعات.</value></data>
+  <data name="ReturnText_RefundingWithAMethodOther" xml:space="preserve"><value>رد المبلغ بطريقة غير طريقة الدفع الأصلية يحتاج صلاحية مشرف.</value></data>
+  <data name="ReturnText_AnotherOperationChangedThisData" xml:space="preserve"><value>تم تعديل بيانات هذه العملية بواسطة عملية أخرى. أعد فتح الفاتورة وحاول مرة أخرى.</value></data>
+  <data name="ShiftText_Cash" xml:space="preserve"><value>نقدي</value></data>
+  <data name="ShiftText_Card" xml:space="preserve"><value>بطاقة</value></data>
+  <data name="ShiftText_EWallet" xml:space="preserve"><value>محفظة إلكترونية</value></data>
+  <data name="ShiftText_BankTransfer" xml:space="preserve"><value>تحويل بنكي</value></data>
+  <data name="ShiftText_Balanced" xml:space="preserve"><value>تمام</value></data>
+  <data name="ShiftText_Shortage" xml:space="preserve"><value>عجز</value></data>
+  <data name="ShiftText_Surplus" xml:space="preserve"><value>زيادة</value></data>
+  <data name="ShiftText_Differences" xml:space="preserve"><value>فروق</value></data>
+  <data name="ShiftText_NoEmployeeHasThisCode" xml:space="preserve"><value>لا يوجد موظف بهذا الكود.</value></data>
+  <data name="ShiftText_ThisCodeDoesNotBelong" xml:space="preserve"><value>هذا الكود لا يخص حسابك. لا يمكن بدء وردية باسم موظف آخر.</value></data>
+  <data name="ShiftText_YourAccountIsNotLinked" xml:space="preserve"><value>حسابك غير مرتبط بموظف. اطلب من المدير ربط الحساب بموظف.</value></data>
+  <data name="ShiftText_YouAlreadyHaveAnOpen" xml:space="preserve"><value>لديك وردية مفتوحة بالفعل. أنهِها قبل بدء وردية جديدة.</value></data>
+  <data name="ShiftText_NoPOSTerminalIsFree" xml:space="preserve"><value>لا توجد نقطة بيع متاحة: كل النقاط عليها ورديات مفتوحة.</value></data>
+  <data name="ShiftText_InvalidAmountCashCannotBe" xml:space="preserve"><value>المبلغ غير صحيح: لا يقل عن صفر (النقدية) وبخانتين عشريتين كحد أقصى.</value></data>
+  <data name="ShiftText_ThisShiftIsNoLonger" xml:space="preserve"><value>هذه الوردية لم تعد مفتوحة.</value></data>
+  <data name="ShiftText_ExpectedCashIsNegativeReview" xml:space="preserve"><value>النقدية المتوقعة سالبة؛ راجع حركات الوردية قبل الإنهاء.</value></data>
+  <data name="ShiftText_TheShiftWasNotFound" xml:space="preserve"><value>الوردية غير موجودة.</value></data>
+  <data name="ShiftText_TheShiftWasChangedBy" xml:space="preserve"><value>تم تعديل الوردية بواسطة عملية أخرى. أعد فتح الشاشة وحاول مرة أخرى.</value></data>
+  <data name="AccountEditor_Username" xml:space="preserve"><value>اسم المستخدم (Username)</value></data>
+  <data name="AccountEditor_Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="AccountEditor_ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="AccountEditor_RoleDecidesThePermissions" xml:space="preserve"><value>الدور (يحدد الصلاحيات)</value></data>
+  <data name="AccountEditor_EditAccountNexusPOS" xml:space="preserve"><value>تعديل الحساب | NexusPOS</value></data>
+  <data name="AccountEditor_CreateAccountNexusPOS" xml:space="preserve"><value>إنشاء حساب جديد | NexusPOS</value></data>
+  <data name="AccountEditor_LoadEmployee" xml:space="preserve"><value>عرض بيانات الموظف</value></data>
+  <data name="AccountEditor_Active" xml:space="preserve"><value>نشط (Active)</value></data>
+  <data name="AccountEditor_Inactive" xml:space="preserve"><value>غير نشط (Inactive)</value></data>
+  <data name="AccountEditor_SaveChanges" xml:space="preserve"><value>حفظ التعديلات</value></data>
+  <data name="AccountEditor_SaveAccount" xml:space="preserve"><value>حفظ الحساب</value></data>
+  <data name="AccountEditor_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="AccountEditor_EditTheLoginRoleAnd" xml:space="preserve"><value>عدّل بيانات الدخول والدور والحالة. كلمة المرور لا تتغير إلا إذا كتبت واحدة جديدة.</value></data>
+  <data name="AccountEditor_TypeTheEmployeeCodeTo" xml:space="preserve"><value>اكتب كود الموظف لتظهر بياناته، ثم أنشئ بيانات الدخول واختر الدور.</value></data>
+  <data name="AccountEditor_EnterTheEmployeeCode" xml:space="preserve"><value>أدخل كود الموظف.</value></data>
+  <data name="AccountEditor_EmployeeName" xml:space="preserve"><value>اسم الموظف</value></data>
+  <data name="AccountEditor_JobTitle" xml:space="preserve"><value>الوظيفة</value></data>
+  <data name="AccountEditor_EmployeeStatus" xml:space="preserve"><value>حالة الموظف</value></data>
+  <data name="AccountEditor_EmployeeTypeRole" xml:space="preserve"><value>نوع الموظف (الدور)</value></data>
+  <data name="AccountEditor_TheUsernameIsRequired" xml:space="preserve"><value>اسم المستخدم مطلوب.</value></data>
+  <data name="AccountEditor_ThePasswordIsRequired" xml:space="preserve"><value>كلمة المرور مطلوبة.</value></data>
+  <data name="AccountEditor_ConfirmThePassword" xml:space="preserve"><value>أكّد كلمة المرور.</value></data>
+  <data name="AccountEditor_NewPasswordOptional" xml:space="preserve"><value>كلمة مرور جديدة (اختياري)</value></data>
+  <data name="AccountEditor_ConfirmTheNewPassword" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
+  <data name="AccountEditor_AccountStatus" xml:space="preserve"><value>حالة الحساب</value></data>
+  <data name="AccountEditor_AccountCreated" xml:space="preserve"><value>تاريخ إنشاء الحساب</value></data>
+  <data name="AccountEditor_CreatedBy" xml:space="preserve"><value>أنشأه</value></data>
+  <data name="AccountEditor_LastModified" xml:space="preserve"><value>آخر تعديل</value></data>
+  <data name="AccountEditor_ModifiedBy" xml:space="preserve"><value>عدّله</value></data>
+  <data name="AccountEditor_LastSignIn" xml:space="preserve"><value>آخر تسجيل دخول</value></data>
+  <data name="AccountEditor_Account" xml:space="preserve"><value>بيانات الحساب</value></data>
+  <data name="AccountEditor_ThisEmployeeIsNotActive" xml:space="preserve"><value>هذا الموظف غير نشط، ولا يمكن إنشاء حساب له.</value></data>
+  <data name="AccountEditor_NotSetChooseARole" xml:space="preserve"><value>غير محدد: اختر الدور</value></data>
+  <data name="AccountsManagement_LoginAccountsNexusPOS" xml:space="preserve"><value>حسابات الدخول | NexusPOS</value></data>
+  <data name="AccountsManagement_CreateAccount" xml:space="preserve"><value>إنشاء حساب جديد</value></data>
+  <data name="AccountsManagement_YouDoNotHavePermission" xml:space="preserve"><value>لا تملك صلاحية إنشاء الحسابات.</value></data>
+  <data name="AccountsManagement_SearchByCodeNameUsername" xml:space="preserve"><value>ابحث بكود الموظف أو الاسم أو Username أو البريد...</value></data>
+  <data name="AccountsManagement_Accounts" xml:space="preserve"><value>حساب</value></data>
+  <data name="AccountsManagement_NoMatchingAccounts" xml:space="preserve"><value>لا توجد حسابات مطابقة.</value></data>
+  <data name="AccountsManagement_LoginAccounts" xml:space="preserve"><value>حسابات الدخول</value></data>
+  <data name="AccountsManagement_EditAccount" xml:space="preserve"><value>تعديل الحساب</value></data>
+  <data name="AccountsManagement_PersonalPermissions" xml:space="preserve"><value>صلاحيات فردية لهذا الحساب</value></data>
+  <data name="AccountsManagement_DeactivateAccount" xml:space="preserve"><value>تعطيل الحساب</value></data>
+  <data name="AccountsManagement_ActivateAccount" xml:space="preserve"><value>تفعيل الحساب</value></data>
+  <data name="AccountsManagement_DeleteAccount" xml:space="preserve"><value>حذف الحساب</value></data>
+  <data name="AccountsManagement_TheAccountWasCreated" xml:space="preserve"><value>تم إنشاء الحساب بنجاح.</value></data>
+  <data name="AccountsManagement_TheAccountWasDeactivatedThe" xml:space="preserve"><value>تم تعطيل الحساب. لن يستطيع المستخدم تسجيل الدخول وتبقى كل عملياته السابقة.</value></data>
+  <data name="AccountsManagement_TheAccountWasActivated" xml:space="preserve"><value>تم تفعيل الحساب.</value></data>
+  <data name="AccountsManagement_TheAccountWasDeletedIts" xml:space="preserve"><value>تم حذف الحساب مع الاحتفاظ بسجلاته التاريخية.</value></data>
+  <data name="Choice_OK" xml:space="preserve"><value>موافق</value></data>
+  <data name="CloseShift_CloseShiftNexusPOS" xml:space="preserve"><value>إنهاء الوردية | NexusPOS</value></data>
+  <data name="CloseShift_ConfirmClosing" xml:space="preserve"><value>تأكيد إنهاء الوردية</value></data>
+  <data name="CloseShift_NotesOptional" xml:space="preserve"><value>ملاحظات (اختياري)</value></data>
+  <data name="CloseShift_ReviewTheShiftThenEnter" xml:space="preserve"><value>راجع بيانات الوردية ثم سجّل المبلغ الموجود فعليًا معك لكل طريقة دفع.</value></data>
+  <data name="CloseShift_ShiftDetails" xml:space="preserve"><value>بيانات الوردية</value></data>
+  <data name="CloseShift_AmountsHeldAtClosing" xml:space="preserve"><value>المبالغ الفعلية عند الإنهاء</value></data>
+  <data name="CloseShift_ShiftNumber" xml:space="preserve"><value>رقم الوردية</value></data>
+  <data name="CloseShift_ShiftStarted" xml:space="preserve"><value>بداية الوردية</value></data>
+  <data name="CloseShift_OpeningCash" xml:space="preserve"><value>عهدة بداية الوردية</value></data>
+  <data name="CloseShift_TotalSalesInTheShift" xml:space="preserve"><value>إجمالي المبيعات خلال الوردية</value></data>
+  <data name="CloseShift_PaymentMethod" xml:space="preserve"><value>طريقة الدفع</value></data>
+  <data name="CloseShift_Expected" xml:space="preserve"><value>المتوقع</value></data>
+  <data name="CloseShift_ActualAmount" xml:space="preserve"><value>المبلغ الفعلي</value></data>
+  <data name="CloseShift_TotalEntered" xml:space="preserve"><value>إجمالي المبالغ المسجلة: </value></data>
+  <data name="CloseShift_InvalidAmountNumbersOnlyAt" xml:space="preserve"><value>المبلغ غير صحيح: أرقام فقط وبخانتين عشريتين كحد أقصى.</value></data>
+  <data name="CloseShift_CashCannotBeNegative" xml:space="preserve"><value>النقدية لا تكون سالبة.</value></data>
+  <data name="CloseShift_TheShiftWillBeClosed" xml:space="preserve"><value>سيتم إنهاء الوردية بالمبالغ المسجلة ولا يمكن تعديلها بعد ذلك. هل تريد المتابعة؟</value></data>
+  <data name="CloseShift_ConfirmClosingTheShift" xml:space="preserve"><value>تأكيد إنهاء الوردية</value></data>
+  <data name="CloseShift_ShiftClosed" xml:space="preserve"><value>تم إنهاء الوردية</value></data>
+  <data name="CloseShift_StatusBalancedNoDifference" xml:space="preserve"><value>الحالة: تمام. لا يوجد فرق.</value></data>
+  <data name="Login_NexusPOSSignIn" xml:space="preserve"><value>NexusPOS - تسجيل الدخول</value></data>
+  <data name="Login_WelcomeBackToNexusPOS" xml:space="preserve"><value>مرحبًا بك مجددًا في NexusPOS!</value></data>
+  <data name="Login_UsernameOrEmail" xml:space="preserve"><value>اسم المستخدم أو البريد الإلكتروني</value></data>
+  <data name="Login_RememberMe" xml:space="preserve"><value>تذكرني</value></data>
+  <data name="Login_ForgotYourPassword" xml:space="preserve"><value>نسيت كلمة المرور؟</value></data>
+  <data name="Login_SmartManagementForMoreSales" xml:space="preserve"><value>إدارة ذكية.. لمبيعات أكثر</value></data>
+  <data name="Login_ShowHidePassword" xml:space="preserve"><value>إظهار / إخفاء كلمة المرور</value></data>
+  <data name="Login_ToResetYourPasswordPlease" xml:space="preserve"><value>لإعادة تعيين كلمة المرور، تواصل مع مدير النظام.</value></data>
+  <data name="Login_SigningIn" xml:space="preserve"><value>جارٍ تسجيل الدخول...</value></data>
+  <data name="MyPermissions_MyPermissionsNexusPOS" xml:space="preserve"><value>صلاحياتي | NexusPOS</value></data>
+  <data name="MyPermissions_User" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="MyPermissions_Role" xml:space="preserve"><value>الدور</value></data>
+  <data name="MyPermissions_TheAdminAccountHasEvery" xml:space="preserve"><value>حساب Admin يملك كل صلاحيات النظام.</value></data>
+  <data name="MyPermissions_ViewOnlyPermissionsAreChanged" xml:space="preserve"><value>هذه الشاشة للعرض فقط. تعديل الصلاحيات يتم من شاشة الأدوار بواسطة المسؤول.</value></data>
+  <data name="MyPermissions_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="MyPermissions_Granted" xml:space="preserve"><value>ممنوحة</value></data>
+  <data name="MyPermissions_NotGranted" xml:space="preserve"><value>غير ممنوحة</value></data>
+  <data name="PermissionOverrides_SearchByPermissionNameOr" xml:space="preserve"><value>ابحث باسم الصلاحية أو كودها...</value></data>
+  <data name="PermissionOverrides_AllModules" xml:space="preserve"><value>كل الأقسام</value></data>
+  <data name="PermissionOverrides_AllPermissions" xml:space="preserve"><value>كل الصلاحيات</value></data>
+  <data name="PermissionOverrides_PersonalSettingsOnly" xml:space="preserve"><value>المعدّلة لهذا الحساب فقط</value></data>
+  <data name="PermissionOverrides_Module" xml:space="preserve"><value>القسم</value></data>
+  <data name="PermissionOverrides_Permission" xml:space="preserve"><value>الصلاحية</value></data>
+  <data name="PermissionOverrides_FromTheRole" xml:space="preserve"><value>من الدور</value></data>
+  <data name="PermissionOverrides_Yes" xml:space="preserve"><value>نعم</value></data>
+  <data name="PermissionOverrides_PersonalSetting" xml:space="preserve"><value>التعديل الشخصي</value></data>
+  <data name="PermissionOverrides_ReasonRequired" xml:space="preserve"><value>السبب (إجباري عند المنح أو المنع)</value></data>
+  <data name="PermissionOverrides_Effective" xml:space="preserve"><value>الفعلي</value></data>
+  <data name="PermissionOverrides_Permissions" xml:space="preserve"><value>صلاحية</value></data>
+  <data name="PermissionOverrides_NoMatchingPermissions" xml:space="preserve"><value>لا توجد صلاحيات مطابقة.</value></data>
+  <data name="PermissionOverrides_PersonalPermissionsOfTheAccount" xml:space="preserve"><value>الصلاحيات الفردية للحساب</value></data>
+  <data name="PermissionOverrides_ThereAreUnsavedChangesClose" xml:space="preserve"><value>توجد تعديلات لم تُحفظ. هل تريد إغلاق النافذة بدون حفظها؟</value></data>
+  <data name="PermissionOverrides_FollowTheRole" xml:space="preserve"><value>حسب الدور</value></data>
+  <data name="PermissionOverrides_Grant" xml:space="preserve"><value>منح لهذا الحساب</value></data>
+  <data name="PermissionOverrides_Deny" xml:space="preserve"><value>منع لهذا الحساب</value></data>
+  <data name="PermissionOverrides_Allowed" xml:space="preserve"><value>مسموح</value></data>
+  <data name="PermissionOverrides_NotAllowed" xml:space="preserve"><value>غير مسموح</value></data>
+  <data name="ProductUnits_ProductUnitsAndPurchasingData" xml:space="preserve"><value>وحدات وبيانات شراء المنتج | NexusPOS</value></data>
+  <data name="ProductUnits_None" xml:space="preserve"><value>— بدون —</value></data>
+  <data name="ProductUnits_SavePurchasingData" xml:space="preserve"><value>حفظ بيانات الشراء</value></data>
+  <data name="ProductUnits_ManufacturerBrand" xml:space="preserve"><value>الشركة المصنعة / البراند</value></data>
+  <data name="ProductUnits_UsualSupplier" xml:space="preserve"><value>المورد المعتاد</value></data>
+  <data name="ProductUnits_PurchasingData" xml:space="preserve"><value>بيانات الشراء</value></data>
+  <data name="ProductUnits_ProductUnits" xml:space="preserve"><value>وحدات المنتج</value></data>
+  <data name="ProductUnits_QuickPick" xml:space="preserve"><value>— اختيار سريع —</value></data>
+  <data name="ProductUnits_BaseUnitFactor1" xml:space="preserve"><value>وحدة أساسية (المعامل 1)</value></data>
+  <data name="ProductUnits_AllowedForPurchase" xml:space="preserve"><value>مسموح للشراء</value></data>
+  <data name="ProductUnits_AllowedForSale" xml:space="preserve"><value>مسموح للبيع</value></data>
+  <data name="ProductUnits_AddUnit" xml:space="preserve"><value>إضافة وحدة</value></data>
+  <data name="ProductUnits_QuickPick_2" xml:space="preserve"><value>اختيار سريع</value></data>
+  <data name="ProductUnits_Code" xml:space="preserve"><value>الرمز</value></data>
+  <data name="ProductUnits_ArabicName" xml:space="preserve"><value>الاسم بالعربية</value></data>
+  <data name="ProductUnits_EnglishName" xml:space="preserve"><value>الاسم بالإنجليزية</value></data>
+  <data name="ProductUnits_FactorToBaseUnit" xml:space="preserve"><value>المعامل إلى الوحدة الأساسية</value></data>
+  <data name="ProductUnits_AddAUnit" xml:space="preserve"><value>إضافة وحدة</value></data>
+  <data name="ProductUnits_Arabic" xml:space="preserve"><value>العربية</value></data>
+  <data name="ProductUnits_English" xml:space="preserve"><value>الإنجليزية</value></data>
+  <data name="ProductUnits_Factor" xml:space="preserve"><value>المعامل</value></data>
+  <data name="ProductUnits_Base" xml:space="preserve"><value>أساسية</value></data>
+  <data name="ProductUnits_Purchase" xml:space="preserve"><value>شراء</value></data>
+  <data name="ProductUnits_Sale" xml:space="preserve"><value>بيع</value></data>
+  <data name="ProductUnits_Active" xml:space="preserve"><value>نشطة</value></data>
+  <data name="ProductUnits_Inactive" xml:space="preserve"><value>معطلة</value></data>
+  <data name="ProductUnits_Units" xml:space="preserve"><value>وحدات</value></data>
+  <data name="ProductUnits_NoUnitsDefinedTheProduct" xml:space="preserve"><value>لا توجد وحدات معرّفة؛ يُشترى المنتج بوحدته الأساسية.</value></data>
+  <data name="ProductUnits_DeactivateUnit" xml:space="preserve"><value>تعطيل الوحدة</value></data>
+  <data name="ProductUnits_ActivateUnit" xml:space="preserve"><value>تفعيل الوحدة</value></data>
+  <data name="ProductUnits_EnterTheCodeAndThe" xml:space="preserve"><value>أدخل الرمز والاسم بالعربية والإنجليزية.</value></data>
+  <data name="ProductUnits_TheFactorMustBeGreater" xml:space="preserve"><value>المعامل يجب أن يكون أكبر من صفر.</value></data>
+  <data name="ProductUnits_ThisCodeIsAlreadyUsed" xml:space="preserve"><value>هذا الرمز مستخدم بالفعل لهذا المنتج.</value></data>
+  <data name="ProductUnits_TheProductAlreadyHasA" xml:space="preserve"><value>للمنتج وحدة أساسية بالفعل.</value></data>
+  <data name="ProductUnits_TheUnitWasAdded" xml:space="preserve"><value>تمت إضافة الوحدة.</value></data>
+  <data name="ProductUnits_PurchasingDataSaved" xml:space="preserve"><value>تم حفظ بيانات الشراء.</value></data>
+  <data name="PurchaseOrderDetails_PurchaseOrderDetailsNexusPOS" xml:space="preserve"><value>تفاصيل طلب الشراء | NexusPOS</value></data>
+  <data name="PurchaseOrderDetails_PurchaseOrder" xml:space="preserve"><value>طلب شراء </value></data>
+  <data name="PurchaseOrderDetails_SupplierPhone" xml:space="preserve"><value>هاتف المورد</value></data>
+  <data name="PurchaseOrderDetails_CreatedOn" xml:space="preserve"><value>تاريخ الإنشاء</value></data>
+  <data name="PurchaseOrderDetails_RejectedBy" xml:space="preserve"><value>رفضه</value></data>
+  <data name="PurchaseOrderDetails_RejectedOn" xml:space="preserve"><value>تاريخ الرفض</value></data>
+  <data name="PurchaseOrderDetails_RejectionReason" xml:space="preserve"><value>سبب الرفض</value></data>
+  <data name="PurchaseOrderDetails_ReceivedBy" xml:space="preserve"><value>استلمه</value></data>
+  <data name="PurchaseOrderDetails_ReceivedOn" xml:space="preserve"><value>تاريخ الاستلام</value></data>
+  <data name="PurchaseOrderDetails_Notes" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="PurchaseOrderDetails_Code" xml:space="preserve"><value>كود المنتج</value></data>
+  <data name="PurchaseOrderDetails_Unit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="PurchaseOrderDetails_UnitPrice" xml:space="preserve"><value>سعر الوحدة</value></data>
+  <data name="PurchaseOrderDetails_LineTotal" xml:space="preserve"><value>إجمالي الصنف</value></data>
+  <data name="PurchaseOrderDetails_Items" xml:space="preserve"><value>أصناف</value></data>
+  <data name="PurchaseOrderDetails_TheOrderHasNoItems" xml:space="preserve"><value>لا توجد أصناف في الطلب.</value></data>
+  <data name="PurchaseOrderDetails_RequestedItems" xml:space="preserve"><value>الأصناف المطلوبة</value></data>
+  <data name="PurchaseOrderDetails_OrderTotal" xml:space="preserve"><value>إجمالي الطلب: </value></data>
+  <data name="PurchaseOrderDetails_EditQuantity" xml:space="preserve"><value>تعديل الكمية</value></data>
+  <data name="PurchaseOrderDetails_RemoveItem" xml:space="preserve"><value>حذف الصنف</value></data>
+  <data name="PurchaseOrderDetails_CurrentStock" xml:space="preserve"><value>الرصيد الحالي</value></data>
+  <data name="PurchaseOrderDetails_Minimum" xml:space="preserve"><value>الحد الأدنى</value></data>
+  <data name="PurchaseOrderDetails_DailyRate" xml:space="preserve"><value>المعدل اليومي</value></data>
+  <data name="PurchaseOrderDetails_CoversDays" xml:space="preserve"><value>تكفي لـ (يوم)</value></data>
+  <data name="PurchaseOrderDetails_RequestedBaseUnits" xml:space="preserve"><value>المطلوب (وحدة أساسية)</value></data>
+  <data name="PurchaseOrderDetails_SuggestedQty" xml:space="preserve"><value>الكمية المقترحة</value></data>
+  <data name="PurchaseOrderDetails_NoSalesData" xml:space="preserve"><value>لا بيانات مبيعات</value></data>
+  <data name="PurchaseOrderDetails_Alert" xml:space="preserve"><value>تنبيه</value></data>
+  <data name="PurchaseOrderDetails_SalesRank" xml:space="preserve"><value>ترتيب المبيعات</value></data>
+  <data name="PurchaseOrderDetails_NoData" xml:space="preserve"><value>لا توجد بيانات.</value></data>
+  <data name="PurchaseOrderDetails_ItemAnalysisFromRealSales" xml:space="preserve"><value>تحليل الأصناف (من المبيعات وحركات المخزون الفعلية)</value></data>
+  <data name="PurchaseOrderDetails_ASuggestionIsOnlyShown" xml:space="preserve"><value>الكمية المقترحة تُحسب فقط عند وجود مبيعات فعلية، وتغطي 30 يومًا من المبيعات مع الحد الأدنى. المبيعات على مستوى المنشأة كلها.</value></data>
+  <data name="PurchaseOrderDetails_BestSellers" xml:space="preserve"><value>الأكثر مبيعًا: </value></data>
+  <data name="PurchaseOrderDetails_SlowestSellers" xml:space="preserve"><value>الأقل مبيعًا: </value></data>
+  <data name="PurchaseOrderDetails_AtMinimum" xml:space="preserve"><value>عند الحد الأدنى</value></data>
+  <data name="PurchaseOrderDetails_NearStockOut" xml:space="preserve"><value>قارب على النفاد</value></data>
+  <data name="PurchaseOrderDetails_Approve" xml:space="preserve"><value>موافقة</value></data>
+  <data name="PurchaseOrderDetails_Reject" xml:space="preserve"><value>رفض</value></data>
+  <data name="PurchaseOrderDetails_ReceiveGoods" xml:space="preserve"><value>استلام البضاعة</value></data>
+  <data name="PurchaseOrderDetails_PrintOrder" xml:space="preserve"><value>طباعة الطلب</value></data>
+  <data name="PurchaseOrderDetails_ThisOrderWasChangedBy" xml:space="preserve"><value>تم تعديل هذا الطلب من مستخدم آخر. سيتم تحديث الشاشة الآن.</value></data>
+  <data name="PurchaseOrderDetails_ConfirmRemoval" xml:space="preserve"><value>تأكيد الحذف</value></data>
+  <data name="PurchaseOrderDetails_ConfirmApproval" xml:space="preserve"><value>تأكيد الموافقة</value></data>
+  <data name="PurchaseOrderDetails_TheOrderWasApprovedStock" xml:space="preserve"><value>تمت الموافقة على الطلب. لم يتغير المخزون.</value></data>
+  <data name="PurchaseOrderDetails_RejectPurchaseOrder" xml:space="preserve"><value>رفض طلب الشراء</value></data>
+  <data name="PurchaseOrderDetails_ReasonForRejectionOptional" xml:space="preserve"><value>اكتب سبب الرفض (اختياري):</value></data>
+  <data name="PurchaseOrderDetails_TheOrderWasRejected" xml:space="preserve"><value>تم رفض الطلب.</value></data>
+  <data name="PurchaseOrderDetails_ConfirmReceiving" xml:space="preserve"><value>تأكيد الاستلام</value></data>
+  <data name="PurchaseOrderDetails_TheGoodsWereReceivedAnd" xml:space="preserve"><value>تم استلام البضاعة وتحديث المخزون.</value></data>
+  <data name="PurchaseOrderEditor_NewPurchaseOrderNexusPOS" xml:space="preserve"><value>طلب شراء جديد | NexusPOS</value></data>
+  <data name="PurchaseOrderEditor_SavePurchaseOrder" xml:space="preserve"><value>حفظ طلب الشراء</value></data>
+  <data name="PurchaseOrderEditor_GeneratedAutomaticallyOnSave" xml:space="preserve"><value>يُنشأ تلقائيًا عند الحفظ</value></data>
+  <data name="PurchaseOrderEditor_OrderNumber" xml:space="preserve"><value>رقم طلب الشراء</value></data>
+  <data name="PurchaseOrderEditor_CreatedOn" xml:space="preserve"><value>تاريخ ووقت الإنشاء</value></data>
+  <data name="PurchaseOrderEditor_EnterProductCodeOrBarcode" xml:space="preserve"><value>أدخل كود المنتج أو الباركود ثم Enter</value></data>
+  <data name="PurchaseOrderEditor_Find" xml:space="preserve"><value>بحث</value></data>
+  <data name="PurchaseOrderEditor_AddToOrder" xml:space="preserve"><value>إضافة إلى الطلب</value></data>
+  <data name="PurchaseOrderEditor_PurchaseUnit" xml:space="preserve"><value>وحدة الشراء</value></data>
+  <data name="PurchaseOrderEditor_AddItems" xml:space="preserve"><value>إضافة الأصناف</value></data>
+  <data name="PurchaseOrderEditor_Brand" xml:space="preserve"><value>الشركة / البراند</value></data>
+  <data name="PurchaseOrderEditor_Unit" xml:space="preserve"><value>وحدة القياس</value></data>
+  <data name="PurchaseOrderEditor_NoItemsAddedYet" xml:space="preserve"><value>لم تتم إضافة أصناف بعد.</value></data>
+  <data name="PurchaseOrderEditor_EditQuantityOrUnit" xml:space="preserve"><value>تعديل الكمية أو الوحدة</value></data>
+  <data name="PurchaseOrderEditor_Remove" xml:space="preserve"><value>حذف</value></data>
+  <data name="PurchaseOrderEditor_Brand_2" xml:space="preserve"><value>الشركة</value></data>
+  <data name="PurchaseOrderEditor_LinkedSupplier" xml:space="preserve"><value>المورد المرتبط</value></data>
+  <data name="PurchaseOrderEditor_UnitPrice" xml:space="preserve"><value>سعر الوحدة: </value></data>
+  <data name="PurchaseOrderEditor_EnterAProductCodeOr" xml:space="preserve"><value>أدخل كود المنتج أو الباركود.</value></data>
+  <data name="PurchaseOrderEditor_ThisProductDoesNotExist" xml:space="preserve"><value>هذا المنتج غير موجود في النظام. أضفه أولًا من شاشة المنتجات ثم أعد المحاولة.</value></data>
+  <data name="PurchaseOrderEditor_ThisProductIsInactiveAnd" xml:space="preserve"><value>هذا المنتج غير نشط ولا يمكن شراؤه.</value></data>
+  <data name="PurchaseOrderEditor_NoPurchaseUnitIsAllowed" xml:space="preserve"><value>لا توجد وحدة شراء مسموحة لهذا المنتج. عرّفها من شاشة وحدات المنتج.</value></data>
+  <data name="PurchaseOrderEditor_ThisProductHasNoPurchase" xml:space="preserve"><value>لا يوجد سعر شراء معرّف لهذا المنتج. حدده في بيانات المنتج أولًا.</value></data>
+  <data name="PurchaseOrderEditor_CouldNotLoadTheProduct" xml:space="preserve"><value>تعذر جلب بيانات المنتج.</value></data>
+  <data name="PurchaseOrderEditor_EnterAQuantityGreaterThan" xml:space="preserve"><value>أدخل كمية أكبر من صفر.</value></data>
+  <data name="PurchaseOrderEditor_ChooseASupplierFromThe" xml:space="preserve"><value>اختر موردًا من القائمة. (المورد مطلوب)</value></data>
+  <data name="PurchaseOrderEditor_AddAtLeastOneItem" xml:space="preserve"><value>أضف صنفًا واحدًا على الأقل.</value></data>
+  <data name="PurchaseOrderEditor_ChooseTheSupplier" xml:space="preserve"><value>اختر المورد.</value></data>
+  <data name="PurchaseOrderEditor_TheSupplierDoesNotExist" xml:space="preserve"><value>المورد غير موجود أو غير نشط.</value></data>
+  <data name="PurchaseOrderEditor_YourAccountHasNoBranch" xml:space="preserve"><value>حسابك غير مرتبط بفرع. اربطه بموظف له فرع.</value></data>
+  <data name="PurchaseOrderEditor_TheQuantityMustBeGreater" xml:space="preserve"><value>الكمية يجب أن تكون أكبر من صفر.</value></data>
+  <data name="PurchaseOrderEditor_TheProductDoesNotExist" xml:space="preserve"><value>المنتج غير موجود.</value></data>
+  <data name="PurchaseOrderEditor_TheProductIsInactive" xml:space="preserve"><value>المنتج غير نشط.</value></data>
+  <data name="PurchaseOrderEditor_ThisPurchaseUnitIsNot" xml:space="preserve"><value>وحدة الشراء غير مسموحة لهذا المنتج.</value></data>
+  <data name="PurchaseOrderEditor_ThisProductHasNoPurchase_2" xml:space="preserve"><value>لا يوجد سعر شراء لهذا المنتج.</value></data>
+  <data name="PurchaseOrderEditor_InvalidValue" xml:space="preserve"><value>قيمة غير صحيحة.</value></data>
+  <data name="PurchaseOrderPrinter_Print" xml:space="preserve"><value>طباعة</value></data>
+  <data name="PurchasePrompts_EditItem" xml:space="preserve"><value>تعديل الصنف</value></data>
+  <data name="PurchasePrompts_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Returns_ReturnsNexusPOS" xml:space="preserve"><value>المرتجعات | NexusPOS</value></data>
+  <data name="Returns_EnterAnInvoiceNumberTo" xml:space="preserve"><value>أدخل رقم الفاتورة للبدء</value></data>
+  <data name="Returns_EnterAValidInvoiceNumber" xml:space="preserve"><value>اكتب رقم فاتورة صحيح.</value></data>
+  <data name="Returns_InvalidData" xml:space="preserve"><value>بيانات غير صحيحة</value></data>
+  <data name="Returns_InvoiceNotFound" xml:space="preserve"><value>لم يتم العثور على الفاتورة.</value></data>
+  <data name="Returns_AnIncompleteInvoiceCannotBe" xml:space="preserve"><value>لا يمكن إرجاع فاتورة غير مكتملة.</value></data>
+  <data name="Returns_OnlyCompletedAndPaidInvoices" xml:space="preserve"><value>يمكن إرجاع الفواتير المكتملة والمدفوعة فقط.</value></data>
+  <data name="Returns_CouldNotLoadTheInvoice" xml:space="preserve"><value>تعذر تحميل الفاتورة</value></data>
+  <data name="Returns_CouldNotLoadTheInvoice_2" xml:space="preserve"><value>تعذر تحميل الفاتورة.</value></data>
+  <data name="Returns_CouldNotSearchForThe" xml:space="preserve"><value>تعذر البحث عن الفاتورة</value></data>
+  <data name="Returns_FindTheInvoiceFirst" xml:space="preserve"><value>ابحث عن الفاتورة أولًا.</value></data>
+  <data name="Returns_Notice" xml:space="preserve"><value>تنبيه</value></data>
+  <data name="Returns_EnterTheReturnReason" xml:space="preserve"><value>اكتب سبب الإرجاع.</value></data>
+  <data name="Returns_MissingData" xml:space="preserve"><value>بيانات ناقصة</value></data>
+  <data name="Returns_EnterAReturnQuantityAbove" xml:space="preserve"><value>حدد كمية إرجاع أكبر من صفر ولا تتجاوز الكمية المتاحة لكل صنف.</value></data>
+  <data name="Returns_InvalidQuantities" xml:space="preserve"><value>كميات غير صحيحة</value></data>
+  <data name="Returns_Done" xml:space="preserve"><value>تم بنجاح</value></data>
+  <data name="Returns_CouldNotRecordTheReturn" xml:space="preserve"><value>تعذر تسجيل المرتجع</value></data>
+  <data name="SaleReturn_FindInvoice" xml:space="preserve"><value>بحث عن الفاتورة</value></data>
+  <data name="SaleReturn_ConfirmReturn" xml:space="preserve"><value>تأكيد المرتجع</value></data>
+  <data name="SaleReturn_SameAsTheOriginalPayment" xml:space="preserve"><value>نفس طريقة الدفع الأصلية (افتراضي)</value></data>
+  <data name="SaleReturn_Select" xml:space="preserve"><value>تحديد</value></data>
+  <data name="SaleReturn_Sold" xml:space="preserve"><value>الكمية المباعة</value></data>
+  <data name="SaleReturn_ReturnedBefore" xml:space="preserve"><value>سبق إرجاعه</value></data>
+  <data name="SaleReturn_CanReturn" xml:space="preserve"><value>المتبقي للإرجاع</value></data>
+  <data name="SaleReturn_ReturnQty" xml:space="preserve"><value>كمية المرتجع</value></data>
+  <data name="SaleReturn_OriginalPrice" xml:space="preserve"><value>سعر البيع الأصلي</value></data>
+  <data name="SaleReturn_RefundValue" xml:space="preserve"><value>قيمة المرتجع</value></data>
+  <data name="SaleReturn_Condition" xml:space="preserve"><value>حالة المنتج</value></data>
+  <data name="SaleReturn_Items" xml:space="preserve"><value>صنف</value></data>
+  <data name="SaleReturn_NoItems" xml:space="preserve"><value>لا توجد أصناف.</value></data>
+  <data name="SaleReturn_SalesReturns" xml:space="preserve"><value>المرتجعات</value></data>
+  <data name="SaleReturn_Day" xml:space="preserve"><value>اليوم</value></data>
+  <data name="SaleReturn_Time" xml:space="preserve"><value>الوقت</value></data>
+  <data name="SaleReturn_OpenShift" xml:space="preserve"><value>رقم الوردية المفتوحة</value></data>
+  <data name="SaleReturn_Employee" xml:space="preserve"><value>الموظف الذي ينفذ المرتجع</value></data>
+  <data name="SaleReturn_ReturnDetails" xml:space="preserve"><value>بيانات عملية المرتجع</value></data>
+  <data name="SaleReturn_InvoiceNumber" xml:space="preserve"><value>رقم الفاتورة</value></data>
+  <data name="SaleReturn_EnterTheInvoiceNumber" xml:space="preserve"><value>أدخل رقم الفاتورة.</value></data>
+  <data name="SaleReturn_FindTheInvoice" xml:space="preserve"><value>البحث عن الفاتورة</value></data>
+  <data name="SaleReturn_InvoiceNo" xml:space="preserve"><value>رقم الفاتورة</value></data>
+  <data name="SaleReturn_IssuedAt" xml:space="preserve"><value>تاريخ ووقت الإصدار</value></data>
+  <data name="SaleReturn_SoldBy" xml:space="preserve"><value>الموظف الذي نفذ البيع</value></data>
+  <data name="SaleReturn_Customer" xml:space="preserve"><value>العميل</value></data>
+  <data name="SaleReturn_InvoiceTotal" xml:space="preserve"><value>إجمالي الفاتورة</value></data>
+  <data name="SaleReturn_Payment" xml:space="preserve"><value>طريقة الدفع</value></data>
+  <data name="SaleReturn_Status" xml:space="preserve"><value>حالة الفاتورة</value></data>
+  <data name="SaleReturn_Invoice" xml:space="preserve"><value>بيانات الفاتورة</value></data>
+  <data name="SaleReturn_SelectAll" xml:space="preserve"><value>تحديد كل المنتجات</value></data>
+  <data name="SaleReturn_ClearSelection" xml:space="preserve"><value>إلغاء التحديد</value></data>
+  <data name="SaleReturn_ProductsToReturn" xml:space="preserve"><value>المنتجات المراد إرجاعها</value></data>
+  <data name="SaleReturn_ReturnReason" xml:space="preserve"><value>سبب المرتجع</value></data>
+  <data name="SaleReturn_RefundMethod" xml:space="preserve"><value>طريقة رد الأموال</value></data>
+  <data name="SaleReturn_TransactionReferenceOptional" xml:space="preserve"><value>مرجع العملية (اختياري)</value></data>
+  <data name="SaleReturn_TotalRefund" xml:space="preserve"><value>إجمالي قيمة المرتجع</value></data>
+  <data name="SaleReturn_ConfirmTheReturn" xml:space="preserve"><value>تأكيد المرتجع</value></data>
+  <data name="SaleReturn_Resellable" xml:space="preserve"><value>صالح لإعادة البيع</value></data>
+  <data name="SaleReturn_Damaged" xml:space="preserve"><value>تالف</value></data>
+  <data name="SaleReturn_Expired" xml:space="preserve"><value>منتهي الصلاحية</value></data>
+  <data name="SaleReturn_EnterAValidInvoiceNumber" xml:space="preserve"><value>اكتب رقم فاتورة صحيح (أرقام فقط).</value></data>
+  <data name="SaleReturn_Completed" xml:space="preserve"><value>مكتملة</value></data>
+  <data name="SaleReturn_NotCompleted" xml:space="preserve"><value>غير مكتملة</value></data>
+  <data name="SaleReturn_EverythingOnThisInvoiceHas" xml:space="preserve"><value>تم إرجاع كل أصناف هذه الفاتورة بالفعل.</value></data>
+  <data name="SaleReturn_TheOriginalPaymentMethod" xml:space="preserve"><value>نفس طريقة الدفع الأصلية</value></data>
+  <data name="SaleReturn_ThisInvoiceBelongsToAnother" xml:space="preserve"><value>هذه الفاتورة من فرع آخر، وإتمام المرتجع يحتاج موافقة مشرف.</value></data>
+  <data name="SaleReturn_RefundingWithAMethodOther" xml:space="preserve"><value>رد المبلغ بطريقة غير طريقة الدفع الأصلية يحتاج موافقة مشرف.</value></data>
+  <data name="SaleReturn_RefundedWithADifferentMethod" xml:space="preserve"><value>(رد بطريقة مختلفة عن الأصلية)</value></data>
+  <data name="SaleReturn_Done" xml:space="preserve"><value>تم</value></data>
+  <data name="Sales_AllCategories" xml:space="preserve"><value>جميع الأقسام</value></data>
+  <data name="Sales_AllCategories_2" xml:space="preserve"><value>كل الأقسام</value></data>
+  <data name="Sales_HideProducts" xml:space="preserve"><value>إخفاء المنتجات</value></data>
+  <data name="Sales_ShowProducts" xml:space="preserve"><value>عرض المنتجات</value></data>
+  <data name="Sales_OutOfStock" xml:space="preserve"><value>غير متوفر</value></data>
+  <data name="Sales_NoProductMatchesThisCode" xml:space="preserve"><value>لا يوجد منتج بهذا الكود أو الباركود.</value></data>
+  <data name="Sales_Search" xml:space="preserve"><value>البحث</value></data>
+  <data name="Sales_AddProductManually" xml:space="preserve"><value>إضافة منتج يدوي</value></data>
+  <data name="Sales_ProductCodeOrBarcode" xml:space="preserve"><value>كود المنتج أو الباركود</value></data>
+  <data name="Sales_EnterTheProductCodeOr" xml:space="preserve"><value>أدخل كود المنتج أو الباركود.</value></data>
+  <data name="Sales_Stock" xml:space="preserve"><value>المخزون</value></data>
+  <data name="Sales_CouldNotApplyTheTax" xml:space="preserve"><value>تعذر تطبيق إعداد الضريبة على الفاتورة، وستظهر الضريبة صفرًا.</value></data>
+  <data name="Sales_Tax" xml:space="preserve"><value>الضريبة</value></data>
+  <data name="Sales_Inclusive" xml:space="preserve"><value> - شامل</value></data>
+  <data name="Sales_Tax0" xml:space="preserve"><value>الضريبة (0%):</value></data>
+  <data name="Sales_UseTheDeleteButtonTo" xml:space="preserve"><value>استخدم زر الحذف لإزالة المنتج من الفاتورة.</value></data>
+  <data name="Sales_TheInvoiceWasNotFound" xml:space="preserve"><value>الفاتورة غير موجودة.</value></data>
+  <data name="Sales_TheProductIsNotOn" xml:space="preserve"><value>المنتج غير موجود في الفاتورة.</value></data>
+  <data name="Sales_RemoveAllProductsFromThe" xml:space="preserve"><value>هل تريد حذف كل المنتجات من الفاتورة؟</value></data>
+  <data name="Sales_ClearCart" xml:space="preserve"><value>تفريغ السلة</value></data>
+  <data name="Sales_CancelThisInvoiceAndStart" xml:space="preserve"><value>هل تريد إلغاء هذه الفاتورة والبدء بفاتورة جديدة؟</value></data>
+  <data name="Sales_CancelInvoice" xml:space="preserve"><value>إلغاء الفاتورة</value></data>
+  <data name="Sales_UnknownPaymentMethod" xml:space="preserve"><value>وسيلة الدفع غير معروفة.</value></data>
+  <data name="Sales_Payment" xml:space="preserve"><value>الدفع</value></data>
+  <data name="Sales_AddProductsToTheInvoice" xml:space="preserve"><value>أضف منتجات إلى الفاتورة أولاً.</value></data>
+  <data name="Sales_SplitPayment" xml:space="preserve"><value>الدفع المقسّم</value></data>
+  <data name="Sales_EnterTheAmount" xml:space="preserve"><value>أدخل المبلغ.</value></data>
+  <data name="Sales_TheFirstAmountMustBe" xml:space="preserve"><value>المبلغ الأول يجب أن يكون أكبر من صفر وأقل من المتبقي.</value></data>
+  <data name="Sales_ChooseTheFirstPaymentMethod" xml:space="preserve"><value>اختر وسيلة الدفع الأولى</value></data>
+  <data name="Sales_ChooseTheSecondPaymentMethod" xml:space="preserve"><value>اختر وسيلة الدفع الثانية</value></data>
+  <data name="Sales_ChooseTwoDifferentPaymentMethods" xml:space="preserve"><value>يجب اختيار وسيلتي دفع مختلفتين.</value></data>
+  <data name="Sales_EWallet" xml:space="preserve"><value>المحفظة الإلكترونية</value></data>
+  <data name="Sales_EWalletProviderName" xml:space="preserve"><value>اسم مزود المحفظة الإلكترونية</value></data>
+  <data name="Sales_EnterTheWalletProviderName" xml:space="preserve"><value>اكتب اسم مزود المحفظة.</value></data>
+  <data name="Sales_AddAtLeastOneProduct" xml:space="preserve"><value>أضف منتجاً واحداً على الأقل قبل إتمام البيع.</value></data>
+  <data name="Sales_CompleteSale" xml:space="preserve"><value>إتمام البيع</value></data>
+  <data name="Sales_ThereIsNoInvoiceTo" xml:space="preserve"><value>لا توجد فاتورة للطباعة. أضف منتجات أو أتمم عملية بيع أولاً.</value></data>
+  <data name="Sales_PrintInvoice" xml:space="preserve"><value>طباعة الفاتورة</value></data>
+  <data name="Sales_SalesNexusPOS" xml:space="preserve"><value>المبيعات | NexusPOS</value></data>
+  <data name="Sales_IncreaseQuantity" xml:space="preserve"><value>زيادة الكمية</value></data>
+  <data name="Sales_DecreaseQuantity" xml:space="preserve"><value>إنقاص الكمية</value></data>
+  <data name="Sales_RemoveFromInvoice" xml:space="preserve"><value>حذف من الفاتورة</value></data>
+  <data name="Sales_ScanBarcode" xml:space="preserve"><value>مسح باركود</value></data>
+  <data name="Sales_Available" xml:space="preserve"><value>متوفر</value></data>
+  <data name="Sales_SearchByCodeBarcodeOr" xml:space="preserve"><value>ابحث بالكود أو الباركود أو اسم المنتج...</value></data>
+  <data name="Sales_InvoiceItems" xml:space="preserve"><value>العناصر المباعة</value></data>
+  <data name="Sales_Qty" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Sales_NoProductsAddedYet" xml:space="preserve"><value>لم تتم إضافة أي منتج بعد.</value></data>
+  <data name="Sales_Subtotal" xml:space="preserve"><value>المجموع الفرعي:</value></data>
+  <data name="Sales_Discount" xml:space="preserve"><value>الخصم:</value></data>
+  <data name="Sales_Tax_2" xml:space="preserve"><value>الضريبة:</value></data>
+  <data name="Sales_GrandTotal" xml:space="preserve"><value>الإجمالي الكلي:</value></data>
+  <data name="Sales_ProductsAreHiddenPressShow" xml:space="preserve"><value>المنتجات غير معروضة. اضغط «عرض المنتجات» أو ابحث بالكود أو اسم المنتج أو اختر قسمًا.</value></data>
+  <data name="Sales_Categories" xml:space="preserve"><value>الأقسام</value></data>
+  <data name="Sales_Cash" xml:space="preserve"><value>نقدًا</value></data>
+  <data name="Sales_BankCard" xml:space="preserve"><value>بطاقة بنكية</value></data>
+  <data name="Sales_InstapayWallet" xml:space="preserve"><value>محفظة Instapay</value></data>
+  <data name="Sales_EWallet_2" xml:space="preserve"><value>محفظة إلكترونية</value></data>
+  <data name="Sales_SplitPayment_2" xml:space="preserve"><value>دفع مقسّم</value></data>
+  <data name="StartShift_StartANewShiftNexusPOS" xml:space="preserve"><value>بدء وردية جديدة | NexusPOS</value></data>
+  <data name="StartShift_LoadDetails" xml:space="preserve"><value>عرض البيانات</value></data>
+  <data name="StartShift_StartShift" xml:space="preserve"><value>بدء الوردية</value></data>
+  <data name="StartShift_EnterTheOpeningCashIt" xml:space="preserve"><value>أدخل مبلغ العهدة (يمكن أن يكون صفرًا).</value></data>
+  <data name="StartShift_StartANewShift" xml:space="preserve"><value>بدء وردية جديدة</value></data>
+  <data name="StartShift_TypeYourEmployeeCodeTo" xml:space="preserve"><value>اكتب كود الموظف لتظهر بياناتك، ثم سجّل العهدة التي معك لبدء البيع.</value></data>
+  <data name="StartShift_InvalidAmountNumbersOnlyNot" xml:space="preserve"><value>المبلغ غير صحيح: أرقام فقط، لا يقل عن صفر، وبخانتين عشريتين كحد أقصى.</value></data>
+  <data name="StockCountSheet_StockCountNexusPOS" xml:space="preserve"><value>الجرد | NexusPOS</value></data>
+  <data name="StockCountSheet_SearchByProductNameCode" xml:space="preserve"><value>ابحث باسم المنتج أو الكود أو الباركود</value></data>
+  <data name="StockCountSheet_AllProducts" xml:space="preserve"><value>كل المنتجات</value></data>
+  <data name="StockCountSheet_NotCountedYet" xml:space="preserve"><value>لم يُعدّ بعد</value></data>
+  <data name="StockCountSheet_Counted" xml:space="preserve"><value>تم عدّها</value></data>
+  <data name="StockCountSheet_WithShortage" xml:space="preserve"><value>بها عجز</value></data>
+  <data name="StockCountSheet_WithSurplus" xml:space="preserve"><value>بها زيادة</value></data>
+  <data name="StockCountSheet_Matching" xml:space="preserve"><value>مطابقة</value></data>
+  <data name="StockCountSheet_SystemBalanceAtCountStart" xml:space="preserve"><value>رصيد النظام وقت بدء الجرد</value></data>
+  <data name="StockCountSheet_CountUnit" xml:space="preserve"><value>وحدة العد</value></data>
+  <data name="StockCountSheet_CountedQty" xml:space="preserve"><value>الكمية الفعلية</value></data>
+  <data name="StockCountSheet_Action" xml:space="preserve"><value>إجراء</value></data>
+  <data name="StockCountSheet_SaveDraft" xml:space="preserve"><value>حفظ كمسودة</value></data>
+  <data name="StockCountSheet_ApproveTheCount" xml:space="preserve"><value>اعتماد الجرد</value></data>
+  <data name="StockCountSheet_CancelTheCount" xml:space="preserve"><value>إلغاء الجرد</value></data>
+  <data name="StockCountSheet_StockCount" xml:space="preserve"><value>جرد المخزون</value></data>
+  <data name="StockCountSheet_CountNumber" xml:space="preserve"><value>رقم الجرد</value></data>
+  <data name="StockCountSheet_CountedBy" xml:space="preserve"><value>الموظف الذي يقوم بالجرد</value></data>
+  <data name="StockCountSheet_StartedOn" xml:space="preserve"><value>تاريخ ووقت بداية الجرد</value></data>
+  <data name="StockCountSheet_LeaveEmptyIfThisProduct" xml:space="preserve"><value>اتركه فارغًا إذا لم يُعدّ هذا المنتج</value></data>
+  <data name="StockCountSheet_ClearTheCountOfThis" xml:space="preserve"><value>إلغاء عدّ هذا المنتج</value></data>
+  <data name="StockCountSheet_InvalidQuantity" xml:space="preserve"><value>كمية غير صحيحة</value></data>
+  <data name="StockCountSheet_Matching_2" xml:space="preserve"><value>مطابق</value></data>
+  <data name="StockCountSheet_TheCountWasSavedAs" xml:space="preserve"><value>تم حفظ الجرد كمسودة. يمكنك متابعته لاحقًا من سجل الجرد.</value></data>
+  <data name="StockCountSheet_EnterTheCountedQuantityOf" xml:space="preserve"><value>أدخل الكمية الفعلية لمنتج واحد على الأقل قبل الاعتماد.</value></data>
+  <data name="StockCountSheet_TheCountWillBeApproved" xml:space="preserve"><value>سيتم اعتماد الجرد بالكميات المحفوظة فيه.</value></data>
+  <data name="StockCountSheet_ThisCannotBeUndoneContinue" xml:space="preserve"><value>
+
+لا يمكن التراجع عن الاعتماد. هل تريد المتابعة؟</value></data>
+  <data name="StockCountSheet_ThisCountWillBeCancelled" xml:space="preserve"><value>سيتم إلغاء هذا الجرد دون تغيير أي رصيد. هل تريد المتابعة؟</value></data>
+  <data name="StockCountSheet_ThereAreUnsavedQuantitiesSave" xml:space="preserve"><value>توجد كميات لم تُحفظ. هل تريد حفظ الجرد كمسودة قبل الإغلاق؟</value></data>
+  <data name="StockCounts_StockCountsNexusPOS" xml:space="preserve"><value>سجل الجرد | NexusPOS</value></data>
+  <data name="StockCounts_StartANewCount" xml:space="preserve"><value>بدء جرد جديد</value></data>
+  <data name="StockCounts_SearchByCountNumberOr" xml:space="preserve"><value>ابحث برقم الجرد أو اسم الموظف...</value></data>
+  <data name="StockCounts_CountNo" xml:space="preserve"><value>رقم الجرد</value></data>
+  <data name="StockCounts_CountedBy" xml:space="preserve"><value>الموظف</value></data>
+  <data name="StockCounts_Started" xml:space="preserve"><value>بداية الجرد</value></data>
+  <data name="StockCounts_ApprovedOn" xml:space="preserve"><value>تاريخ الاعتماد</value></data>
+  <data name="StockCounts_Items" xml:space="preserve"><value>الأصناف</value></data>
+  <data name="StockCounts_TotalShortage" xml:space="preserve"><value>إجمالي العجز</value></data>
+  <data name="StockCounts_TotalSurplus" xml:space="preserve"><value>إجمالي الزيادة</value></data>
+  <data name="StockCounts_Counts" xml:space="preserve"><value>جرد</value></data>
+  <data name="StockCounts_NoMatchingStockCounts" xml:space="preserve"><value>لا توجد عمليات جرد مطابقة.</value></data>
+  <data name="StockCounts_StockCounts" xml:space="preserve"><value>سجل الجرد</value></data>
+  <data name="StockCounts_ContinueTheCount" xml:space="preserve"><value>متابعة الجرد</value></data>
+  <data name="StockCounts_ViewTheCount" xml:space="preserve"><value>عرض الجرد</value></data>
+  <data name="StockCounts_OnlyAnOpenCountCan" xml:space="preserve"><value>يمكن إلغاء الجرد المفتوح فقط</value></data>
+  <data name="StockCounts_AllBranches" xml:space="preserve"><value>جميع الفروع</value></data>
+  <data name="StockCounts_TheCurrentSystemBalancesOf" xml:space="preserve"><value>سيتم تثبيت أرصدة النظام الحالية لكل المنتجات الآن، وستُقارَن بها الكميات الفعلية التي تُدخلها. هل تريد بدء جرد جديد؟</value></data>
+  <data name="StockCounts_ACountIsAlreadyOpen" xml:space="preserve"><value>يوجد جرد مفتوح</value></data>
+  <data name="StockCounts_CouldNotStartTheCount" xml:space="preserve"><value>تعذر بدء الجرد</value></data>
+  <data name="StockCounts_CouldNotOpenTheCount" xml:space="preserve"><value>تعذر فتح الجرد</value></data>
+  <data name="StockCounts_Open" xml:space="preserve"><value>مفتوح</value></data>
+  <data name="StockCounts_Approved" xml:space="preserve"><value>معتمد</value></data>
+  <data name="StockCounts_ThisCountIsNoLonger" xml:space="preserve"><value>هذا الجرد لم يعد مفتوحًا (تم اعتماده أو إلغاؤه).</value></data>
+  <data name="StockCounts_TheProductIsNotPart" xml:space="preserve"><value>المنتج ليس ضمن هذا الجرد.</value></data>
+  <data name="StockCounts_YourAccountHasNoBranch" xml:space="preserve"><value>حسابك غير مرتبط بفرع. اربط المستخدم بموظف له فرع أولًا.</value></data>
+  <data name="StockCounts_ThereAreNoProductsTo" xml:space="preserve"><value>لا توجد منتجات للجرد.</value></data>
+  <data name="StockCounts_TheCountOrABalance" xml:space="preserve"><value>تم تعديل الجرد أو الرصيد بواسطة عملية أخرى. أعد فتح الجرد وحاول مرة أخرى.</value></data>
+  <data name="SupervisorApproval_SupervisorApprovalNexusPOS" xml:space="preserve"><value>موافقة المشرف | NexusPOS</value></data>
+  <data name="SupervisorApproval_SupervisorUsername" xml:space="preserve"><value>اسم مستخدم المشرف</value></data>
+  <data name="SupervisorApproval_SupervisorPassword" xml:space="preserve"><value>كلمة مرور المشرف</value></data>
+  <data name="SupervisorApproval_EnterTheSupervisorSUsername" xml:space="preserve"><value>اكتب اسم مستخدم المشرف.</value></data>
+  <data name="SupervisorApproval_EnterTheSupervisorSPassword" xml:space="preserve"><value>اكتب كلمة مرور المشرف.</value></data>
+  <data name="SupervisorApproval_Approve" xml:space="preserve"><value>اعتماد</value></data>
+  <data name="SupervisorApproval_SupervisorApproval" xml:space="preserve"><value>موافقة المشرف</value></data>
+  <data name="SupplierEditor_AddNewSupplier" xml:space="preserve"><value>إضافة مورد جديد</value></data>
+  <data name="SupplierEditor_EditSupplier" xml:space="preserve"><value>تعديل بيانات المورد</value></data>
+  <data name="SupplierEditor_EnterTheSupplierSDetails" xml:space="preserve"><value>أدخل بيانات المورد. الحقل المطلوب ينبّهك عند الحفظ إذا تُرك فارغًا.</value></data>
+  <data name="SupplierEditor_SaveSupplier" xml:space="preserve"><value>حفظ المورد</value></data>
+  <data name="SupplierEditor_GeneratedAutomaticallyWhenSaved" xml:space="preserve"><value>يُنشأ تلقائيًا عند الحفظ</value></data>
+  <data name="SupplierEditor_SupplierCode" xml:space="preserve"><value>كود المورد</value></data>
+  <data name="SupplierEditor_PhoneNumber" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="SupplierEditor_SupplierNameIsRequired" xml:space="preserve"><value>اسم المورد مطلوب.</value></data>
+  <data name="SupplierEditor_TheNameIsTooShort" xml:space="preserve"><value>اسم المورد قصير جدًا (حرفان على الأقل).</value></data>
+  <data name="SupplierEditor_TheNameIsLongerThan" xml:space="preserve"><value>اسم المورد أطول من 200 حرف.</value></data>
+  <data name="SupplierEditor_ThePhoneNumberIsNot" xml:space="preserve"><value>رقم الهاتف غير صحيح. استخدم أرقامًا فقط (يمكن استخدام + و - والمسافات).</value></data>
+  <data name="SupplierEditor_TheTaxNumberIsNot" xml:space="preserve"><value>الرقم الضريبي غير صحيح. استخدم من 4 إلى 30 حرفًا أو رقمًا بدون مسافات.</value></data>
+  <data name="SupplierEditor_TheAddressIsLongerThan" xml:space="preserve"><value>العنوان أطول من 300 حرف.</value></data>
+  <data name="SupplierEditor_AnotherSupplierHasTheSame" xml:space="preserve"><value>يوجد مورد آخر بنفس الاسم.</value></data>
+  <data name="SupplierEditor_ThisTaxNumberBelongsTo" xml:space="preserve"><value>الرقم الضريبي مسجل لمورد آخر.</value></data>
+  <data name="SupplierEditor_CouldNotCheckTheData" xml:space="preserve"><value>تعذر التحقق من البيانات</value></data>
+  <data name="SupplierEditor_CheckInput" xml:space="preserve"><value>مراجعة البيانات</value></data>
+  <data name="UserAccounts_CouldNotLoadAccounts" xml:space="preserve"><value>تعذر تحميل الحسابات: </value></data>
+  <data name="UserAccounts_Inactive" xml:space="preserve"><value>معطّل</value></data>
+  <data name="UserAccounts_EnterTheUsernameFirst" xml:space="preserve"><value>اكتب اسم المستخدم أولًا.</value></data>
+  <data name="UserAccounts_EnterThePasswordFirst" xml:space="preserve"><value>اكتب كلمة المرور أولًا.</value></data>
+  <data name="UserAccounts_ChooseTheEmployeeLinkedTo" xml:space="preserve"><value>اختر الموظف المرتبط بالحساب.</value></data>
+  <data name="UserAccounts_ChooseTheUserSRole" xml:space="preserve"><value>اختر دور المستخدم.</value></data>
+  <data name="UserAccounts_CouldNotCreateTheAccount" xml:space="preserve"><value>تعذر إنشاء الحساب: </value></data>
+  <data name="UserAccounts_SelectAnAccountFirst" xml:space="preserve"><value>اختر حسابًا أولًا.</value></data>
+  <data name="UserAccounts_TheAccountWasDeactivated" xml:space="preserve"><value>تم تعطيل الحساب.</value></data>
+  <data name="UserAccounts_CouldNotChangeTheAccount" xml:space="preserve"><value>تعذر تغيير حالة الحساب: </value></data>
+  <data name="UserAccounts_ChooseTheNewRole" xml:space="preserve"><value>اختر الدور الجديد.</value></data>
+  <data name="UserAccounts_ConfirmRoleChange" xml:space="preserve"><value>تأكيد تغيير الدور</value></data>
+  <data name="UserAccounts_TheRoleWasChanged" xml:space="preserve"><value>تم تغيير الدور.</value></data>
+  <data name="UserAccounts_CouldNotChangeTheRole" xml:space="preserve"><value>تعذر تغيير الدور: </value></data>
+  <data name="UserAccounts_TypeTheNewPasswordAt" xml:space="preserve"><value>اكتب كلمة المرور الجديدة (8 أحرف على الأقل) في حقل كلمة المرور، ثم اضغط «إعادة تعيين كلمة المرور».</value></data>
+  <data name="UserAccounts_ConfirmReset" xml:space="preserve"><value>تأكيد إعادة التعيين</value></data>
+  <data name="UserAccounts_CouldNotResetThePassword" xml:space="preserve"><value>تعذرت إعادة تعيين كلمة المرور: </value></data>
+  <data name="Main_ThemeToDark" xml:space="preserve"><value>الوضع الداكن</value></data>
+  <data name="Main_ThemeToLight" xml:space="preserve"><value>الوضع الفاتح</value></data>
+  <data name="Main_ChangeTheme" xml:space="preserve"><value>تغيير المظهر (فاتح / داكن)</value></data>
+  <data name="Col_Code" xml:space="preserve"><value>الكود</value></data>
+  <data name="Col_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Col_Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="Col_ShiftNo" xml:space="preserve"><value>رقم الوردية</value></data>
+  <data name="Col_ShiftStart" xml:space="preserve"><value>بداية الوردية</value></data>
+  <data name="Col_ShiftEnd" xml:space="preserve"><value>نهاية الوردية</value></data>
+  <data name="Col_OpeningBalance" xml:space="preserve"><value>رصيد الافتتاح</value></data>
+  <data name="Col_ClosingBalance" xml:space="preserve"><value>رصيد الإغلاق</value></data>
+  <data name="Col_CreationDate" xml:space="preserve"><value>تاريخ الإنشاء</value></data>
+  <data name="Col_Permission" xml:space="preserve"><value>الصلاحية</value></data>
+  <data name="Inv_Unit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="Inv_CostPrice" xml:space="preserve"><value>سعر التكلفة</value></data>
+  <data name="Inv_StockValue" xml:space="preserve"><value>قيمة المخزون</value></data>
+  <data name="Inv_StatusAvailable" xml:space="preserve"><value>متوفر</value></data>
+  <data name="Inv_StatusLow" xml:space="preserve"><value>منخفض</value></data>
+  <data name="Inv_StatusOut" xml:space="preserve"><value>نفد</value></data>
+  <data name="Inv_AllStock" xml:space="preserve"><value>كل المخزون</value></data>
+  <data name="Inv_LowOnly" xml:space="preserve"><value>المنخفض فقط</value></data>
+  <data name="Inv_OutOnly" xml:space="preserve"><value>النافد فقط</value></data>
+  <data name="Inv_Stocktaking" xml:space="preserve"><value>الجرد</value></data>
+  <data name="Inv_NoItems" xml:space="preserve"><value>لا توجد أصناف مطابقة</value></data>
+  <data name="Inv_Items" xml:space="preserve"><value>الأصناف</value></data>
+  <data name="Inv_SearchItem" xml:space="preserve"><value>بحث بالاسم أو الكود أو الباركود</value></data>
+  <data name="Mov_Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Mov_Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Mov_Change" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Mov_Reference" xml:space="preserve"><value>المرجع</value></data>
+  <data name="Mov_Notes" xml:space="preserve"><value>الملاحظات</value></data>
+  <data name="Mov_By" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="Mov_AllTypes" xml:space="preserve"><value>كل الأنواع</value></data>
+  <data name="Mov_NoMovements" xml:space="preserve"><value>لا توجد حركات مطابقة</value></data>
+  <data name="Mov_Movements" xml:space="preserve"><value>الحركات</value></data>
+  <data name="Mov_Search" xml:space="preserve"><value>بحث بالمنتج أو المرجع أو الملاحظات</value></data>
+  <data name="MovType_PurchaseReceipt" xml:space="preserve"><value>استلام مشتريات</value></data>
+  <data name="MovType_Sale" xml:space="preserve"><value>بيع</value></data>
+  <data name="MovType_CustomerReturn" xml:space="preserve"><value>مرتجع عميل</value></data>
+  <data name="MovType_SupplierReturn" xml:space="preserve"><value>مرتجع مورد</value></data>
+  <data name="MovType_AdjustmentIncrease" xml:space="preserve"><value>تسوية بالزيادة</value></data>
+  <data name="MovType_AdjustmentDecrease" xml:space="preserve"><value>تسوية بالنقص</value></data>
+  <data name="MovType_Reversal" xml:space="preserve"><value>عكس حركة</value></data>
+  <data name="Pay_WindowTitle" xml:space="preserve"><value>إتمام الدفع | NexusPOS</value></data>
+  <data name="Pay_Title" xml:space="preserve"><value>إتمام الدفع</value></data>
+  <data name="Pay_Subtitle" xml:space="preserve"><value>اختر طريقة الدفع وأدخل المبلغ</value></data>
+  <data name="Pay_InvoiceTotal" xml:space="preserve"><value>إجمالي الفاتورة</value></data>
+  <data name="Pay_PrimaryMethod" xml:space="preserve"><value>طريقة الدفع الأساسية</value></data>
+  <data name="Pay_Instructions" xml:space="preserve"><value>تعليمات الدفع</value></data>
+  <data name="Pay_SelectMethodHint" xml:space="preserve"><value>اختر طريقة دفع لعرض التعليمات.</value></data>
+  <data name="Pay_SelectWalletProvider" xml:space="preserve"><value>اختر مزوّد المحفظة</value></data>
+  <data name="Pay_PrimaryAmount" xml:space="preserve"><value>مبلغ الدفع الأساسي</value></data>
+  <data name="Pay_Split" xml:space="preserve"><value>تقسيم الدفع على طريقتين</value></data>
+  <data name="Pay_SecondaryTitle" xml:space="preserve"><value>الدفع الثانوي</value></data>
+  <data name="Pay_SecondaryMethod" xml:space="preserve"><value>طريقة الدفع الثانوية</value></data>
+  <data name="Pay_SecondaryAmount" xml:space="preserve"><value>مبلغ الدفع الثانوي</value></data>
+  <data name="Pay_Outstanding" xml:space="preserve"><value>الرصيد المتبقي</value></data>
+  <data name="Pay_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Pay_Confirm" xml:space="preserve"><value>تأكيد الدفع</value></data>
+  <data name="Pay_InvoiceNo" xml:space="preserve"><value>فاتورة رقم {0}</value></data>
+  <data name="Pay_Money" xml:space="preserve"><value>{0} ج.م</value></data>
+  <data name="Pay_ErrorTitle" xml:space="preserve"><value>خطأ في الدفع</value></data>
+  <data name="Pay_ExceedsBalance" xml:space="preserve"><value>المبلغ أكبر من الرصيد المتبقي.</value></data>
+  <data name="Pay_NoOutstanding" xml:space="preserve"><value>لا يوجد رصيد متبقٍ على هذه الفاتورة.</value></data>
+  <data name="Pay_SelectPrimary" xml:space="preserve"><value>اختر طريقة الدفع الأساسية.</value></data>
+  <data name="Pay_SelectWallet" xml:space="preserve"><value>اختر مزوّد المحفظة.</value></data>
+  <data name="Pay_PrimaryPositive" xml:space="preserve"><value>يجب أن يكون مبلغ الدفع الأساسي أكبر من صفر.</value></data>
+  <data name="Pay_PaymentExceeds" xml:space="preserve"><value>المبلغ المدفوع أكبر من الرصيد المتبقي.</value></data>
+  <data name="Pay_SelectSecondary" xml:space="preserve"><value>اختر طريقة الدفع الثانوية.</value></data>
+  <data name="Pay_DifferentMethods" xml:space="preserve"><value>اختر طريقتي دفع مختلفتين.</value></data>
+  <data name="Pay_SecondaryPositive" xml:space="preserve"><value>يجب أن يكون مبلغ الدفع الثانوي أكبر من صفر.</value></data>
+  <data name="Pay_TotalExceeds" xml:space="preserve"><value>إجمالي المبلغ أكبر من الرصيد المتبقي.</value></data>
+  <data name="Pay_Cash_Title" xml:space="preserve"><value>دفع نقدي</value></data>
+  <data name="Pay_Cash_Text" xml:space="preserve"><value>استلم النقد من العميل ثم أكّد الدفع.</value></data>
+  <data name="Pay_Card_Title" xml:space="preserve"><value>دفع بالبطاقة</value></data>
+  <data name="Pay_Card_Text" xml:space="preserve"><value>1. أدخل مبلغ الفاتورة في جهاز نقاط البيع.
+2. اترك العميل يستخدم بطاقته.
+3. تأكد من نجاح العملية قبل التأكيد هنا.</value></data>
+  <data name="Pay_Insta_Title" xml:space="preserve"><value>تحويل إنستاباي</value></data>
+  <data name="Pay_Insta_Text" xml:space="preserve"><value>1. اعرض بيانات الدفع المعتمدة للمتجر أو رمز QR.
+2. يُتمّ العميل التحويل.
+3. تأكد من وصول المبلغ قبل تأكيد الدفع.</value></data>
+  <data name="Pay_Wallet_Title" xml:space="preserve"><value>محفظة إلكترونية</value></data>
+  <data name="Pay_Wallet_Text" xml:space="preserve"><value>1. اختر مزوّد محفظة العميل أدناه.
+2. اتبع تعليمات الدفع الخاصة بالمزوّد.
+3. تأكد من وصول المبلغ قبل تأكيد الدفع.</value></data>
+  <data name="Pay_Method_Cash" xml:space="preserve"><value>نقدي</value></data>
+  <data name="Pay_Method_Card" xml:space="preserve"><value>بطاقة</value></data>
+  <data name="Pay_Method_EWallet" xml:space="preserve"><value>محفظة إلكترونية</value></data>
+  <data name="Pay_Method_InstaPay" xml:space="preserve"><value>إنستاباي</value></data>
+  <data name="Pay_Method_BankTransfer" xml:space="preserve"><value>تحويل بنكي</value></data>
 </root>

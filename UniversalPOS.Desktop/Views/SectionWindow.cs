@@ -35,7 +35,7 @@ public sealed class SectionWindow : Window
     private readonly DataGrid _grid = new()
     {
         AutoGenerateColumns = true, IsReadOnly = true, CanUserAddRows = false,
-        CanUserReorderColumns = false, CanUserResizeColumns = true, CanUserSortColumns = true,
+        CanUserReorderColumns = false, CanUserResizeColumns = false, CanUserSortColumns = true,
         EnableRowVirtualization = true, EnableColumnVirtualization = true,
         HeadersVisibility = DataGridHeadersVisibility.Column, GridLinesVisibility = DataGridGridLinesVisibility.Horizontal,
         BorderThickness = new Thickness(0), RowHeaderWidth = 0, MinRowHeight = 45,
@@ -219,7 +219,7 @@ public sealed class SectionWindow : Window
         }
         if (_section is "Products" or "Suppliers" or "Purchases" or "Inventory")
         {
-            _addButton.Content = _section == "Suppliers" ? (IsArabic ? "+ إضافة مورد" : "+ Add supplier") : _section == "Purchases" ? (IsArabic ? "+ فاتورة شراء" : "+ New purchase") : _section == "Inventory" ? (IsArabic ? "+ بدء الجرد" : "+ Start stock count") : (IsArabic ? "+ إضافة منتج" : "+ Add product");
+            _addButton.Content = _section == "Suppliers" ? (IsArabic ? "+ إضافة مورد" : "+ Add supplier") : _section == "Purchases" ? (IsArabic ? "+ فاتورة شراء" : "+ New purchase") : _section == "Inventory" ? (IsArabic ? "سجل الجرد" : "Stock counts") : (IsArabic ? "+ إضافة منتج" : "+ Add product");
             DockPanel.SetDock(_addButton, Dock.Right); toolbar.Children.Add(_addButton);
         }
         if (_section == "Products")
@@ -415,7 +415,7 @@ public sealed class SectionWindow : Window
     private void RefreshLocalizedChrome()
     {
         _refreshButton.Content = IsArabic ? "تحديث البيانات" : "Refresh data";
-        if (_section is "Products" or "Suppliers" or "Purchases" or "Inventory") _addButton.Content = _section == "Suppliers" ? (IsArabic ? "+ إضافة مورد" : "+ Add supplier") : _section == "Purchases" ? (IsArabic ? "+ فاتورة شراء" : "+ New purchase") : _section == "Inventory" ? (IsArabic ? "+ بدء الجرد" : "+ Start stock count") : (IsArabic ? "+ إضافة منتج" : "+ Add product");
+        if (_section is "Products" or "Suppliers" or "Purchases" or "Inventory") _addButton.Content = _section == "Suppliers" ? (IsArabic ? "+ إضافة مورد" : "+ Add supplier") : _section == "Purchases" ? (IsArabic ? "+ فاتورة شراء" : "+ New purchase") : _section == "Inventory" ? (IsArabic ? "سجل الجرد" : "Stock counts") : (IsArabic ? "+ إضافة منتج" : "+ Add product");
         _searchBox.ToolTip = IsArabic ? "ابحث بالاسم أو الكود أو الباركود" : "Search by name, code or barcode";
         _pageTitle.Text = _section switch
         {
@@ -648,8 +648,10 @@ public sealed class SectionWindow : Window
         {
             try
             {
-                var window = new StocktakingWindow(_db, IsArabic) { Owner = this };
-                if (window.ShowDialog() == true) LoadRows();
+                // Stock counts: history + start / continue / approve (see StockCountsWindow).
+                var window = new StockCountsWindow { Owner = this };
+                window.ShowDialog();
+                if (window.Changed) LoadRows();
             }
             catch (Exception ex)
             {

@@ -28,6 +28,26 @@ namespace UniversalPOS.Domain.Entities
         /// <summary>Reorder level; stock at or below it is flagged for re-supply.</summary>
         public decimal MinStock { get; private set; }
 
+        /// <summary>Manufacturer / brand shown on purchase orders (optional).</summary>
+        public string? Manufacturer { get; private set; }
+
+        /// <summary>Supplier this product is normally bought from (optional).</summary>
+        public int? PreferredSupplierId { get; private set; }
+
+        /// <summary>
+        /// Medicines (and anything with an expiry date) are stocked by batch: each batch has its own number, expiry date, cost and
+        /// quantity per branch, and sales take the batch that expires first. Off for ordinary products.
+        /// </summary>
+        public bool TracksBatches { get; private set; }
+
+        public void SetBatchTracking(bool enabled) => TracksBatches = enabled;
+
+        public void SetPurchasingInfo(string? manufacturer, int? preferredSupplierId)
+        {
+            Manufacturer = string.IsNullOrWhiteSpace(manufacturer) ? null : manufacturer.Trim();
+            PreferredSupplierId = preferredSupplierId is > 0 ? preferredSupplierId : null;
+        }
+
         public Product(string name, decimal price, string barcode, int categoryId, UnitOfMeasure unitOfMeasure = UnitOfMeasure.Piece, string? code = null, decimal costPrice = 0m, decimal minStock = 0m)
         {
             if (string.IsNullOrWhiteSpace(name))

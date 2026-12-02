@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using UniversalPOS.Application.Authentication;
 using UniversalPOS.Application.CashManagement;
 using UniversalPOS.Domain.Enums;
+using UniversalPOS.Desktop.UI;
 
 namespace UniversalPOS.Desktop.Views;
 
@@ -16,6 +17,7 @@ public sealed partial class CashMovementWindow : Window
 {
     private readonly int _shiftId;
     private readonly bool _arabic;
+    private readonly FormValidator _form = new();
     private bool _saving;
 
     public CashMovementWindow(int shiftId, bool arabic)
@@ -34,6 +36,11 @@ public sealed partial class CashMovementWindow : Window
         HeaderSubtitle.Text = T(
             "إضافة إيداع أو سحب أو مصروف أو توريد للخزنة",
             "Record a deposit, withdrawal, expense, or safe drop");
+
+        // required fields: the red * and the message appear only when saving with one of them missing
+        _form.Require(MovementTypeCombo, T("اختر نوع الحركة.", "Select a movement type."), MovementTypeLabel);
+        _form.Require(AmountTextBox, T("أدخل المبلغ.", "Enter the amount."), AmountLabel);
+        _form.Require(ReasonTextBox, T("اكتب سبب الحركة.", "Enter a reason for this movement."), ReasonLabel);
 
         MovementTypeLabel.Text = T("نوع الحركة", "Movement type");
         AmountLabel.Text = T("المبلغ (جنيه مصري)", "Amount (EGP)");
@@ -79,11 +86,11 @@ public sealed partial class CashMovementWindow : Window
 
         HideError();
 
-        if (MovementTypeCombo.SelectedItem is not MovementOption option)
-        {
-            ShowError(T("اختر نوع الحركة.", "Select a movement type."));
+        _form.Clear();
+        if (!_form.Validate())
             return;
-        }
+
+        var option = (MovementOption)MovementTypeCombo.SelectedItem;
 
         if (!TryParseAmount(AmountTextBox.Text, out decimal amount) ||
             amount <= 0m ||
@@ -93,22 +100,13 @@ public sealed partial class CashMovementWindow : Window
                 "أدخل مبلغًا موجبًا حتى منزلتين عشريتين.",
                 "Enter a positive amount with at most two decimal places."));
 
+            _form.ShowError(AmountTextBox, T("المبلغ غير صحيح.", "The amount is not valid."));
             AmountTextBox.Focus();
             AmountTextBox.SelectAll();
             return;
         }
 
         string reason = ReasonTextBox.Text.Trim();
-
-        if (string.IsNullOrWhiteSpace(reason))
-        {
-            ShowError(T(
-                "اكتب سبب الحركة.",
-                "Enter a reason for this movement."));
-
-            ReasonTextBox.Focus();
-            return;
-        }
 
         _saving = true;
         SaveButton.IsEnabled = false;

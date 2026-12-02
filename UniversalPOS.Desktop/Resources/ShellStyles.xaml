@@ -132,4 +132,76 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!-- Global CheckBox. The tick is drawn in a LeftToRight container so it is never mirrored when the window is RTL
+         (the default template flips the glyph in Arabic); the label still follows the window's FlowDirection. -->
+    <Style TargetType="CheckBox">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="BorderBrush" Value="#8AA0BA"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <BulletDecorator Background="Transparent" VerticalAlignment="Center">
+                        <BulletDecorator.Bullet>
+                            <Grid Width="18" Height="18" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                                <Border x:Name="Box" CornerRadius="4" BorderThickness="1.5"
+                                        Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"/>
+                                <Path x:Name="Tick" Data="M 4,9.5 L 7.5,13 L 14,5.5" Stroke="White" StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed"/>
+                                <Rectangle x:Name="Dash" Width="8" Height="2" Fill="White" Visibility="Collapsed"/>
+                            </Grid>
+                        </BulletDecorator.Bullet>
+                        <ContentPresenter Margin="8,0,8,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                    </BulletDecorator>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="#0B6CD9"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="#0B6CD9"/>
+                            <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter TargetName="Box" Property="Background" Value="#0B6CD9"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="#0B6CD9"/>
+                            <Setter TargetName="Dash" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="BorderBrush" Value="#0B6CD9"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="#EEF3F9"/>
+        <Setter Property="Foreground" Value="#142B48"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="MinHeight" Value="44"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="BorderBrush" Value="#E1EAF5"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+    <!-- Unified DataGrid: fixed (not user-resizable) columns, one header look, light horizontal lines.
+         A screen can still override single values (row height, header style) when it has a reason to. -->
+    <Style TargetType="DataGrid">
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="CanUserResizeColumns" Value="False"/>
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#E1EAF5"/>
+        <Setter Property="RowHeaderWidth" Value="0"/>
+        <Setter Property="MinRowHeight" Value="44"/>
+        <Setter Property="BorderBrush" Value="#D7E0ED"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="RowBackground" Value="White"/>
+    </Style>
 </ResourceDictionary>

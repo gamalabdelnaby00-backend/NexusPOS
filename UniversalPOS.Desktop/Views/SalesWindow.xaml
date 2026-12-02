@@ -466,7 +466,7 @@
 
                 <StackPanel Grid.Column="1" Margin="16,0">
                     <TextBlock Text="{x:Static v:SalesText.PaymentMethodLabel}" FontSize="11" Foreground="#8A9AB0" Margin="6,0,0,4"/>
-                    <UniformGrid Rows="1" Columns="4">
+                    <UniformGrid Rows="1" Columns="5">
                         <Button x:Name="CashButton" Style="{StaticResource PaymentButton}" Tag="Cash" Click="PaymentMethod_Click" Background="#EAF4FF" BorderBrush="#0A74F0" BorderThickness="2">
                             <Grid>
                                 <StackPanel HorizontalAlignment="Center">
@@ -507,6 +507,17 @@
                                     <TextBlock Text="{x:Static v:SalesText.EWallet}" FontWeight="SemiBold" Foreground="{StaticResource Ink}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                 </StackPanel>
                                 <Border x:Name="EWalletCheck" Width="20" Height="20" CornerRadius="10" Background="#0A74F0" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-4,-8,-4,0" Visibility="Collapsed">
+                                    <Path Data="{StaticResource SIcon.Check}" Fill="White" Width="12" Height="12" Stretch="Uniform"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+                        <Button x:Name="BankTransferButton" Style="{StaticResource PaymentButton}" Tag="BankTransfer" Click="PaymentMethod_Click" Background="White" BorderBrush="#D6E0EC" BorderThickness="1">
+                            <Grid>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Path Data="{StaticResource SIcon.Wallet}" Fill="#2B7A43" Width="30" Height="30" Stretch="Uniform"/>
+                                    <TextBlock Text="{x:Static v:SalesText.BankTransfer}" FontWeight="SemiBold" Foreground="{StaticResource Ink}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <Border x:Name="BankTransferCheck" Width="20" Height="20" CornerRadius="10" Background="#0A74F0" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-4,-8,-4,0" Visibility="Collapsed">
                                     <Path Data="{StaticResource SIcon.Check}" Fill="White" Width="12" Height="12" Stretch="Uniform"/>
                                 </Border>
                             </Grid>

@@ -16,7 +16,7 @@ public sealed class HomePage : UserControl
     public HomePage(string displayName, IEnumerable<HomeTile> tiles)
     {
         var stack = new StackPanel();
-        stack.Children.Add(UiKit.PageTitle("Home", UiKit.T("الرئيسية", "Home")));
+        stack.Children.Add(UiKit.PageTitle("Home", AppLanguage.R("Home_Home")));
         stack.Children.Add(new TextBlock
         {
             Text = UiKit.T($"أهلاً بك، {displayName}", $"Welcome, {displayName}"), FontSize = 20, FontWeight = FontWeights.SemiBold,
@@ -24,7 +24,7 @@ public sealed class HomePage : UserControl
         });
         stack.Children.Add(new TextBlock
         {
-            Text = UiKit.T("اختر القسم الذي تريد العمل عليه.", "Choose the section you want to work on."),
+            Text = AppLanguage.R("Home_ChooseTheSectionYouWant"),
             FontSize = 13, Foreground = UiKit.Muted, Margin = new Thickness(0, 0, 0, 18)
         });
 

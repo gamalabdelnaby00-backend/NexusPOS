@@ -25,25 +25,6 @@ public class InitialDataSeeder
 
     public async Task SeedAsync()
     {
-        string username =
-            _configuration["InitialAdmin:UserName"]?.Trim() ?? "";
-
-        string displayName =
-            _configuration["InitialAdmin:DisplayName"]?.Trim() ?? "";
-
-        string password =
-            _configuration["InitialAdmin:Password"] ?? "";
-
-        if (string.IsNullOrWhiteSpace(username) ||
-            string.IsNullOrWhiteSpace(displayName) ||
-            password.Length < 8)
-        {
-            throw new InvalidOperationException(
-                "Initial admin settings are missing or invalid. " +
-                "Configure a username, display name, and password " +
-                "of at least 8 characters in User Secrets.");
-        }
-
         await using var transaction =
             await _db.Database.BeginTransactionAsync();
 
@@ -63,30 +44,58 @@ public class InitialDataSeeder
             await _db.SaveChangesAsync();
         }
 
-        var user = await _db.Users
-            .SingleOrDefaultAsync(u => u.UserName == username);
+        // The initial administrator settings are only needed when there is no usable administrator yet.
+        // An existing installation must start normally even if the settings are no longer configured.
+        bool adminExists = await _db.UserRoles.AnyAsync(ur =>
+            ur.RoleId == role.Id &&
+            _db.Users.Any(u => u.Id == ur.UserId && !u.IsDeleted && u.IsActive));
 
-        if (user is null)
+        if (!adminExists)
         {
-            user = new User(
-                username,
-                displayName,
-                PasswordHashing.Hash(password));
+            string username =
+                _configuration["InitialAdmin:UserName"]?.Trim() ?? "";
 
-            _db.Users.Add(user);
-            await _db.SaveChangesAsync();
-        }
+            string displayName =
+                _configuration["InitialAdmin:DisplayName"]?.Trim() ?? "";
 
-        bool hasAdminRole = await _db.UserRoles.AnyAsync(
-            ur => ur.UserId == user.Id &&
-                  ur.RoleId == role.Id);
+            string password =
+                _configuration["InitialAdmin:Password"] ?? "";
 
-        if (!hasAdminRole)
-        {
-            _db.UserRoles.Add(
-                new UserRole(user.Id, role.Id));
+            if (string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(displayName) ||
+                password.Length < 8)
+            {
+                throw new InvalidOperationException(
+                    "Initial admin settings are missing or invalid. " +
+                    "Configure a username, display name, and password " +
+                    "of at least 8 characters in User Secrets.");
+            }
 
-            await _db.SaveChangesAsync();
+            var user = await _db.Users
+                .SingleOrDefaultAsync(u => u.UserName == username);
+
+            if (user is null)
+            {
+                user = new User(
+                    username,
+                    displayName,
+                    PasswordHashing.Hash(password));
+
+                _db.Users.Add(user);
+                await _db.SaveChangesAsync();
+            }
+
+            bool hasAdminRole = await _db.UserRoles.AnyAsync(
+                ur => ur.UserId == user.Id &&
+                      ur.RoleId == role.Id);
+
+            if (!hasAdminRole)
+            {
+                _db.UserRoles.Add(
+                    new UserRole(user.Id, role.Id));
+
+                await _db.SaveChangesAsync();
+            }
         }
 
         // Settings row: tax disabled until an Admin or Manager enables it.

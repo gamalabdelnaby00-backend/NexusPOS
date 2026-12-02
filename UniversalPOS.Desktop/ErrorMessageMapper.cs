@@ -16,12 +16,13 @@ public static class ErrorMessageMapper
             ServiceErrors.ShiftRequired or ServiceErrors.ShiftNotOpen => text["ShiftRequired"],
             ServiceErrors.ShiftNotOwned => text["ShiftNotOwned"],
             ServiceErrors.InsufficientStock => text["InsufficientStock"],
+            ServiceErrors.StockExpired => text["StockExpired"],
             ServiceErrors.PermissionDenied => text["PermissionDenied"],
             _ => ex switch
             {
                 UnauthorizedAccessException => text["PermissionDenied"],
                 // Domain/business-rule messages are written for people; database failures are not.
-                InvalidOperationException or ArgumentException => ex.Message,
+                InvalidOperationException or ArgumentException => ServiceMessages.Localize(ex.Message, AppLanguage.IsArabic),
                 _ => text["SaveFailed"]
             }
         };

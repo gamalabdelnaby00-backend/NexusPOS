@@ -1,9 +1,13 @@
 ﻿
 using UniversalPOS.Application.Abstractions;
 using UniversalPOS.Application.Abstractions.Repositories;
+using UniversalPOS.Application.Authentication;
+using UniversalPOS.Application.Batches;
 using UniversalPOS.Domain.Entities;
 using UniversalPOS.Application.Common;
 using UniversalPOS.Domain.Enums;
+
+using UniversalPOS.Application.Security;
 
 namespace UniversalPOS.Application.Sales;
 
@@ -13,13 +17,22 @@ public class CompleteSaleService
     private readonly IStockRepository _stockRepository;
     private readonly IUnitOfWork _unitOfWork;
     private readonly ICashShiftRepository? _shiftRepository;
+    private readonly PermissionChecker? _permissions;
+    private readonly CurrentUserSession? _session;
+    private readonly BatchInventoryService? _batches;
 
     public CompleteSaleService(
         ISaleRepository saleRepository,
         IStockRepository stockRepository,
         IUnitOfWork unitOfWork,
-        ICashShiftRepository? shiftRepository = null)
+        ICashShiftRepository? shiftRepository = null,
+        PermissionChecker? permissions = null,
+        CurrentUserSession? session = null,
+        BatchInventoryService? batches = null)
     {
+        _permissions = permissions;
+        _session = session;
+        _batches = batches;
         _saleRepository = saleRepository;
         _stockRepository = stockRepository;
         _unitOfWork = unitOfWork;
@@ -30,6 +43,8 @@ public class CompleteSaleService
     {
         if (saleId <= 0)
             throw new ArgumentOutOfRangeException(nameof(saleId));
+
+        _permissions?.DemandPermission(PermissionCodes.Sales.Complete);
 
         await _unitOfWork.ExecuteInTransactionAsync(async () =>
         {
@@ -43,6 +58,9 @@ public class CompleteSaleService
             if (sale.Status != SaleReturnStatus.Draft)
                 throw new InvalidOperationException(
                     "Only draft sales can be completed.");
+
+            // The sale must be the signed-in user's own, made in the shift that is active now.
+            SaleGuard.EnsureOwner(sale, _session);
 
             if (sale.UserId is null or <= 0)
                 throw new InvalidOperationException(
@@ -74,9 +92,12 @@ public class CompleteSaleService
                 var balance = await _stockRepository
                     .GetBalanceAsync(productId);
 
+                // A product that this branch has never received has no balance row here: nothing is in stock.
                 if (balance is null)
-                    throw new InvalidOperationException(
-                        $"Stock balance was not found for product {productId}.");
+                    throw ServiceErrors.Create(ServiceErrors.InsufficientStock,
+                        $"Insufficient stock for product {productId}. " +
+                        $"Available: 0, " +
+                        $"Required: {requiredQuantity}.");
 
                 if (balance.Quantity < requiredQuantity)
                     throw ServiceErrors.Create(ServiceErrors.InsufficientStock,
@@ -87,14 +108,23 @@ public class CompleteSaleService
                 balances.Add(productId, balance);
             }
 
-            // 4b. Cash received must be recorded against an open shift owned by the seller.
+            // 4a. Products stocked by batch only sell from batches that have not expired: refuse before anything changes.
+            var trackedProducts = _batches is null
+                ? new HashSet<int>()
+                : (await _batches.TrackedAmongAsync(requiredQuantities.Keys.ToList())).ToHashSet();
+
+            foreach (int trackedId in trackedProducts)
+                await _batches!.EnsureSellableAsync(trackedId, requiredQuantities[trackedId]);
+
+            // 4b. A sale made in a shift can only be completed while that shift is open and owned by the seller, whatever the
+            //     payment method; the cash that was received is recorded against it.
             decimal cashReceived = sale.Payments
                 .Where(p => p.Method == PaymentMethod.Cash)
                 .Sum(p => p.Amount);
 
             CashShift? cashShift = null;
             // Sales made without a shift (Admin) do not touch any drawer.
-            if (cashReceived > 0m && _shiftRepository is not null && sale.CashShiftId is not null)
+            if (_shiftRepository is not null && sale.CashShiftId is not null)
             {
                 cashShift = await _shiftRepository.GetByIdAsync(sale.CashShiftId.Value);
 
@@ -121,6 +151,32 @@ public class CompleteSaleService
 
                 await _stockRepository.UpdateBalanceAsync(balance);
 
+                if (trackedProducts.Contains(productId))
+                {
+                    // Batch-stocked: each line takes the batch that expires first, and one movement is kept per batch it drew on.
+                    foreach (var item in sale.Items.Where(i => i.ProductId == productId))
+                    {
+                        foreach (var part in await _batches!.AllocateForSaleAsync(item))
+                        {
+                            var batchMovement = new StockMovement(
+                                productId,
+                                StockMovementType.Sale,
+                                -part.Quantity,
+                                "Sale",
+                                sale.Id.ToString(),
+                                "Stock deducted for completed sale",
+                                sale.UserId.Value);
+
+                            if (part.BatchId is int batchId)
+                                batchMovement.LinkBatch(batchId);
+
+                            await _stockRepository.AddMovementAsync(batchMovement);
+                        }
+                    }
+
+                    continue;
+                }
+
                 var movement = new StockMovement(
                     productId,
                     StockMovementType.Sale,
@@ -134,7 +190,7 @@ public class CompleteSaleService
             }
 
             // 6b. Record the cash that entered the drawer, in the same transaction as the sale.
-            if (cashShift is not null)
+            if (cashShift is not null && cashReceived > 0m)
             {
                 await _shiftRepository!.AddCashMovementAsync(new CashMovement(
                     cashShift.Id,

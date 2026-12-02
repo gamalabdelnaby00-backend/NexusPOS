@@ -20,6 +20,11 @@ public sealed class SystemSetting
 
     public string DefaultLanguage { get; private set; } = "ar-EG";
     public string DefaultTheme { get; private set; } = "Light";
+    public const string DefaultExpiryAlertDays = "30,60,90";
+
+    /// <summary>The alert periods for medicines nearing expiry, in days, comma separated (for example "30,60,90").</summary>
+    public string ExpiryAlertDays { get; private set; } = DefaultExpiryAlertDays;
+
     public DateTime UpdatedAtUtc { get; private set; } = DateTime.UtcNow;
     public int? UpdatedByUserId { get; private set; }
 
@@ -40,6 +45,31 @@ public sealed class SystemSetting
         if (maxCashierPercent is < 0m or > 100m) throw new ArgumentOutOfRangeException(nameof(maxCashierPercent));
         if (updatedByUserId is <= 0) throw new ArgumentOutOfRangeException(nameof(updatedByUserId));
         MaxCashierDiscountPercent = maxCashierPercent;
+        Touch(updatedByUserId);
+    }
+
+    /// <summary>The alert periods in days, smallest first; the defaults when none were saved.</summary>
+    public IReadOnlyList<int> GetExpiryAlertDays()
+    {
+        var days = (ExpiryAlertDays ?? string.Empty)
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(d => int.TryParse(d, out int v) ? v : 0)
+            .Where(v => v is >= 1 and <= 730)
+            .Distinct().OrderBy(v => v).ToList();
+
+        return days.Count > 0 ? days : new List<int> { 30, 60, 90 };
+    }
+
+    public void ConfigureExpiryAlerts(IEnumerable<int> days, int? updatedByUserId)
+    {
+        ArgumentNullException.ThrowIfNull(days);
+        if (updatedByUserId is <= 0) throw new ArgumentOutOfRangeException(nameof(updatedByUserId));
+
+        var list = days.Distinct().OrderBy(d => d).ToList();
+        if (list.Count is 0 or > 5) throw new ArgumentException("Between 1 and 5 alert periods are required.", nameof(days));
+        if (list.Any(d => d is < 1 or > 730)) throw new ArgumentOutOfRangeException(nameof(days), "Each period must be between 1 and 730 days.");
+
+        ExpiryAlertDays = string.Join(",", list);
         Touch(updatedByUserId);
     }
 

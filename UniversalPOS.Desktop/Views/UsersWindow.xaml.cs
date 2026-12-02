@@ -126,7 +126,7 @@ public sealed partial class UsersWindow : Window
     private void AddColumn(string header, string path, int width) => _grid.Columns.Add(new DataGridTextColumn { Header = header, Binding = new System.Windows.Data.Binding(path), Width = new DataGridLength(width) });
     private void OpenAdd()
     {
-        var window = new AddEmployeeWindow(App.Services.GetRequiredService<EmployeeService>(), App.Services.GetRequiredService<PermissionChecker>()) { Owner = this };
+        var window = new AddEmployeeWindow(Api.EmployeeGateways.Current, App.Services.GetRequiredService<PermissionChecker>()) { Owner = this };
         if (window.ShowDialog() == true) _ = LoadAsync();
     }
     private void UpdateActionButtons()

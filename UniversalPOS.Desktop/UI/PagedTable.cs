@@ -24,6 +24,8 @@ public sealed class PagedTable<T> : Border
 {
     private readonly IReadOnlyList<TableColumn<T>> _columns;
     private readonly string _noun;
+    /// <summary>Minimum pixel width of one proportional column unit (a column of width 1.5 is never narrower than 1.5 units).</summary>
+    private const double MinWidthPerUnit = 92;
     private readonly StackPanel _rows = new();
     private readonly TextBlock _info = new() { FontSize = 13, VerticalAlignment = VerticalAlignment.Center, Foreground = UiKit.Ink };
     private readonly StackPanel _pager = new() { Orientation = Orientation.Horizontal, FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Center };
@@ -66,18 +68,41 @@ public sealed class PagedTable<T> : Border
         var headerGrid = (Grid)header.Child;
         for (int c = 0; c < _columns.Count; c++)
         {
-            var title = new TextBlock { Text = _columns[c].Header, FontWeight = FontWeights.SemiBold, FontSize = 13, Foreground = UiKit.Ink, VerticalAlignment = VerticalAlignment.Center };
+            var title = new TextBlock { Text = _columns[c].Header, FontWeight = FontWeights.SemiBold, FontSize = 13, Foreground = UiKit.Ink, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
             var headerCell = Cell(title, c, HorizontalAlignment.Center);
             Grid.SetColumn(headerCell, c);
             headerGrid.Children.Add(headerCell);
         }
-        DockPanel.SetDock(header, Dock.Top);
-        root.Children.Add(header);
 
         var body = new StackPanel();
         body.Children.Add(_rows);
         body.Children.Add(_empty);
-        root.Children.Add(body);
+
+        // Header and rows share one horizontally scrollable area: every column keeps a readable minimum width
+        // and the grid scrolls sideways (footer stays fixed) instead of squeezing or clipping the data.
+        header.ClearValue(DockPanel.DockProperty);
+        var tableArea = new StackPanel();
+        tableArea.Children.Add(header);
+        tableArea.Children.Add(body);
+        double minTableWidth = _columns.Sum(c => c.Width) * MinWidthPerUnit;
+        var scroll = new ScrollViewer
+        {
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Content = tableArea
+        };
+        // Fill the available width when there is room, otherwise keep the minimum and scroll.
+        scroll.SizeChanged += (_, _) => tableArea.Width = Math.Max(minTableWidth, scroll.ViewportWidth);
+        // A horizontal scroller must not swallow the mouse wheel of the page that scrolls vertically.
+        scroll.PreviewMouseWheel += (_, e) =>
+        {
+            if (e.Handled) return;
+            e.Handled = true;
+            var forwarded = new System.Windows.Input.MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
+            { RoutedEvent = UIElement.MouseWheelEvent, Source = scroll };
+            (scroll.Parent as UIElement)?.RaiseEvent(forwarded);
+        };
+        root.Children.Add(scroll);
         Child = root;
         Render();
     }
@@ -93,7 +118,7 @@ public sealed class PagedTable<T> : Border
     {
         var grid = new Grid();
         foreach (var col in _columns)
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(col.Width, GridUnitType.Star) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(col.Width, GridUnitType.Star), MinWidth = col.Width * MinWidthPerUnit });
         return new Border
         {
             Background = header ? UiKit.TableHeader : Brushes.White,

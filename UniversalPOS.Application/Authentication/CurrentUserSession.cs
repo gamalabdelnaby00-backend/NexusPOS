@@ -10,18 +10,11 @@ public sealed class CurrentUserSession
     public int? CashShiftId { get; private set; }
     public int? TerminalId { get; private set; }
 
-    public IReadOnlyCollection<string> Roles { get; private set; }
-        = Array.Empty<string>();
-    public IReadOnlyCollection<string> Permissions { get; private set; }
-    = Array.Empty<string>();
+    public IReadOnlyCollection<string> Roles { get; private set; } = Array.Empty<string>();
+    public IReadOnlyCollection<string> Permissions { get; private set; } = Array.Empty<string>();
     public bool IsAuthenticated => UserId.HasValue;
 
-    public void SignIn(
-        int userId,
-        string userName,
-        string displayName,
-        IEnumerable<string> roles,
-        IEnumerable<string> permissions)
+    public void SignIn(int userId,string userName,string displayName,IEnumerable<string> roles,IEnumerable<string> permissions)
     {
         if (userId <= 0)
             throw new ArgumentOutOfRangeException(nameof(userId));
@@ -30,22 +23,18 @@ public sealed class CurrentUserSession
         UserName = userName;
         DisplayName = displayName;
 
-        Roles = roles.Distinct(
-            StringComparer.OrdinalIgnoreCase).ToArray();
+        Roles = roles.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
 
-        Permissions = permissions.Distinct(
-            StringComparer.OrdinalIgnoreCase).ToArray();
+        Permissions = permissions.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
     }
 
     public void SetActiveShift(int cashShiftId, int terminalId)
     {
         if (!IsAuthenticated)
-            throw new InvalidOperationException(
-                "A user must sign in before opening a shift.");
+            throw new InvalidOperationException("A user must sign in before opening a shift.");
 
         if (cashShiftId <= 0 || terminalId <= 0)
-            throw new ArgumentOutOfRangeException(
-                nameof(cashShiftId));
+            throw new ArgumentOutOfRangeException(nameof(cashShiftId));
 
         CashShiftId = cashShiftId;
         TerminalId = terminalId;

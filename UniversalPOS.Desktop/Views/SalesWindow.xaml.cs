@@ -14,6 +14,7 @@ using System.Windows.Threading;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualBasic;
+using UniversalPOS.Desktop.UI;
 using UniversalPOS.Application.Abstractions.Repositories;
 using UniversalPOS.Application.Authentication;
 using UniversalPOS.Application.DTOs.Sales;
@@ -39,17 +40,14 @@ namespace UniversalPOS.Desktop.Views
         private static readonly SolidColorBrush BlueBrush = Frozen(Color.FromRgb(0x0A, 0x74, 0xF0));
         private static readonly SolidColorBrush InkBrush = Frozen(Color.FromRgb(0x12, 0x29, 0x4A));
 
-        private readonly CreateSaleService _createSaleService;
-        private readonly AddProductToSaleService _addProductToSaleService;
-        private readonly GetProductsService _getProductsService;
-        private readonly GetSaleDetailsService _getSaleDetailsService;
-        private readonly RegisterPaymentService _registerPaymentService;
-        private readonly CompleteSaleService _completeSaleService;
-        private readonly CancelSaleService _cancelSaleService;
-        private readonly SaleAdjustmentService _saleAdjustmentService;
-        private readonly ISaleRepository _saleRepository;
+        // Every access resolves a NEW service graph (its own short-lived DbContext). Services held for the whole life of
+        // the window kept tracked entities in memory, so a quantity, tax or payment changed by another service was never
+        // seen again: the screen asked for a payment based on stale totals and completion then failed with
+        // "Sale must be fully paid". Within one operation, copy the service into a local variable and reuse that local.
+        // Database or API, decided once by Api:BaseUrl; the screen does not care which.
+        private static Api.ISalesGateway Pos => Api.SalesGateways.Current;
 
-        private readonly List<Product> _allProducts = new();
+        private readonly List<PosProduct> _allProducts = new();
         private readonly List<CartItemViewModel> _cartItems = new();
         private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromSeconds(20) };
         private Dictionary<int, decimal> _stock = new();
@@ -71,20 +69,10 @@ namespace UniversalPOS.Desktop.Views
             InitializeComponent();
             FlowDirection = LocalizationManager.Current.FlowDirection;
 
-            var services = App.Services;
-            var currentUser = services.GetRequiredService<CurrentUserSession>();
+            var currentUser = App.Services.GetRequiredService<CurrentUserSession>();
             CashierNameText.Text = currentUser.DisplayName ?? currentUser.UserName ?? "Unknown user";
             CashierRoleText.Text = string.Join(" / ", currentUser.Roles);
 
-            _createSaleService = services.GetRequiredService<CreateSaleService>();
-            _addProductToSaleService = services.GetRequiredService<AddProductToSaleService>();
-            _getProductsService = services.GetRequiredService<GetProductsService>();
-            _getSaleDetailsService = services.GetRequiredService<GetSaleDetailsService>();
-            _registerPaymentService = services.GetRequiredService<RegisterPaymentService>();
-            _completeSaleService = services.GetRequiredService<CompleteSaleService>();
-            _cancelSaleService = services.GetRequiredService<CancelSaleService>();
-            _saleAdjustmentService = services.GetRequiredService<SaleAdjustmentService>();
-            _saleRepository = services.GetRequiredService<ISaleRepository>();
 
             UpdateClock();
             _clock.Tick += (_, _) => UpdateClock();
@@ -133,17 +121,13 @@ namespace UniversalPOS.Desktop.Views
         /// <summary>Loads active products, their available quantities and the categories. Nothing is displayed yet.</summary>
         private async Task LoadProductsAsync()
         {
-            var products = await _getProductsService.ExecuteAsync();
+            var products = await Pos.GetProductsAsync();
+            await Api.ApiImages.PrefetchAsync(products.Select(p => p.ImageKey));   // API mode only: the pictures come from the server once
             _allProducts.Clear();
             _allProducts.AddRange(products.Where(p => p.IsActive));
 
-            using (var scope = App.Services.CreateScope())
-            {
-                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-                _stock = await db.StockBalances.AsNoTracking().ToDictionaryAsync(b => b.ProductId, b => b.Quantity);
-                _categories = await db.Categories.AsNoTracking().OrderBy(c => c.Name)
-                    .Select(c => new CategoryOption(c.Id, c.Name)).ToListAsync();
-            }
+            _stock = new Dictionary<int, decimal>(await Pos.GetStockAsync());
+            _categories = (await Pos.GetCategoriesAsync()).Select(c => new CategoryOption(c.Id, c.Name)).ToList();
 
             BuildCategoryControls();
             RefreshProductView();
@@ -151,7 +135,7 @@ namespace UniversalPOS.Desktop.Views
 
         private async Task CreateNewSaleAsync()
         {
-            _currentSaleId = await _createSaleService.ExecuteAsync();
+            _currentSaleId = await Pos.CreateSaleAsync();
             ReceiptNumberText.Text = T($"فاتورة رقم {_currentSaleId}", $"Invoice #{_currentSaleId}");
             _cartItems.Clear();
             await RefreshCartAsync();
@@ -167,13 +151,13 @@ namespace UniversalPOS.Desktop.Views
         {
             _syncingCategory = true;
             SectionComboBox.Items.Clear();
-            SectionComboBox.Items.Add(T("جميع الأقسام", "All categories"));
+            SectionComboBox.Items.Add(AppLanguage.R("Sales_AllCategories"));
             foreach (var category in _categories) SectionComboBox.Items.Add(category.Name);
             SectionComboBox.SelectedIndex = SelectedCategoryIndex();
             _syncingCategory = false;
 
             CategoriesPanel.Children.Clear();
-            CategoriesPanel.Children.Add(CreateCategoryButton(null, T("كل الأقسام", "All categories")));
+            CategoriesPanel.Children.Add(CreateCategoryButton(null, AppLanguage.R("Sales_AllCategories_2")));
             foreach (var category in _categories)
                 CategoriesPanel.Children.Add(CreateCategoryButton(category.Id, category.Name));
             UpdateCategoryHighlight();
@@ -252,10 +236,10 @@ namespace UniversalPOS.Desktop.Views
             || _selectedCategoryId.HasValue
             || AvailabilityComboBox.SelectedIndex > 0;
 
-        private IEnumerable<Product> FilterProducts()
+        private IEnumerable<PosProduct> FilterProducts()
         {
             string query = SearchBox.Text?.Trim() ?? "";
-            IEnumerable<Product> result = _allProducts;
+            IEnumerable<PosProduct> result = _allProducts;
 
             if (_selectedCategoryId is int categoryId)
                 result = result.Where(p => p.CategoryId == categoryId);
@@ -280,7 +264,7 @@ namespace UniversalPOS.Desktop.Views
             if (!_ready) return;
 
             bool visible = ProductsAreVisible;
-            ShowProductsButton.Content = visible ? T("إخفاء المنتجات", "Hide products") : T("عرض المنتجات", "Show products");
+            ShowProductsButton.Content = visible ? AppLanguage.R("Sales_HideProducts") : AppLanguage.R("Sales_ShowProducts");
             SearchHint.Visibility = string.IsNullOrEmpty(SearchBox.Text) ? Visibility.Visible : Visibility.Collapsed;
 
             if (!visible)
@@ -304,7 +288,7 @@ namespace UniversalPOS.Desktop.Views
                 ProductsItems.ItemsSource = null;
                 ProductsScroll.Visibility = Visibility.Collapsed;
                 ProductsEmptyState.Visibility = Visibility.Visible;
-                ProductsEmptyText.Text = T("لا توجد منتجات مطابقة.", "No matching products.");
+                ProductsEmptyText.Text = AppLanguage.R("ProductAnalysis_NoMatchingProducts");
                 PagerPanel.Children.Clear();
                 return;
             }
@@ -317,7 +301,7 @@ namespace UniversalPOS.Desktop.Views
             BuildPager(pages);
         }
 
-        private ProductCardViewModel ToCard(Product product)
+        private ProductCardViewModel ToCard(PosProduct product)
         {
             decimal quantity = StockOf(product.Id);
             bool inStock = quantity > 0m;
@@ -330,14 +314,14 @@ namespace UniversalPOS.Desktop.Views
                 Price = product.Price,
                 Quantity = quantity,
                 InStock = inStock,
-                StockText = inStock ? T($"متاح: {quantity:0.##}", $"In stock: {quantity:0.##}") : T("غير متوفر", "Out of stock"),
+                StockText = inStock ? T($"متاح: {quantity:0.##}", $"In stock: {quantity:0.##}") : AppLanguage.R("Sales_OutOfStock"),
                 StockBrush = inStock ? GreenBrush : RedBrush,
                 InStockVisibility = inStock ? Visibility.Visible : Visibility.Collapsed,
                 ImageSource = LoadProductImage(product)
             };
         }
 
-        private static ImageSource? LoadProductImage(Product product)
+        private static ImageSource? LoadProductImage(PosProduct product)
         {
             try
             {
@@ -456,7 +440,7 @@ namespace UniversalPOS.Desktop.Views
 
             if (match is null)
             {
-                MessageBox.Show(T("لا يوجد منتج بهذا الكود أو الباركود.", "No product matches this code or barcode."), T("البحث", "Search"), MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(AppLanguage.R("Sales_NoProductMatchesThisCode"), AppLanguage.R("Sales_Search"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -464,7 +448,7 @@ namespace UniversalPOS.Desktop.Views
             await AddProductToCartAsync(match);
         }
 
-        private Product? FindProduct(string codeOrBarcode) =>
+        private PosProduct? FindProduct(string codeOrBarcode) =>
             _allProducts.FirstOrDefault(p =>
                 string.Equals(p.Barcode, codeOrBarcode, StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(p.Code, codeOrBarcode, StringComparison.OrdinalIgnoreCase));
@@ -477,13 +461,14 @@ namespace UniversalPOS.Desktop.Views
 
         private async void AddManualProduct_Click(object sender, RoutedEventArgs e)
         {
-            var input = Interaction.InputBox(T("أدخل كود المنتج أو الباركود:", "Enter the product code or barcode:"), T("إضافة منتج يدوي", "Add product manually"), "");
-            if (string.IsNullOrWhiteSpace(input)) return;
+            var input = PromptWindow.Ask(this, AppLanguage.R("Sales_AddProductManually"), AppLanguage.R("Sales_ProductCodeOrBarcode"),
+                AppLanguage.R("Sales_EnterTheProductCodeOr"));
+            if (input is null) return;
 
             var match = FindProduct(input.Trim());
             if (match is null)
             {
-                MessageBox.Show(T("لا يوجد منتج بهذا الكود أو الباركود.", "No product matches this code or barcode."), T("إضافة منتج يدوي", "Add product manually"), MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(AppLanguage.R("Sales_NoProductMatchesThisCode"), AppLanguage.R("Sales_AddProductManually"), MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -502,21 +487,21 @@ namespace UniversalPOS.Desktop.Views
             if (product is not null) await AddProductToCartAsync(product);
         }
 
-        private async Task AddProductToCartAsync(Product product)
+        private async Task AddProductToCartAsync(PosProduct product)
         {
             decimal available = StockOf(product.Id);
             decimal inCart = _cartItems.Where(i => i.ProductId == product.Id).Sum(i => i.Quantity);
 
             if (available <= 0m)
             {
-                MessageBox.Show(T($"المنتج «{product.Name}» غير متوفر في المخزون.", $"Product '{product.Name}' is out of stock."), T("المخزون", "Stock"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(T($"المنتج «{product.Name}» غير متوفر في المخزون.", $"Product '{product.Name}' is out of stock."), AppLanguage.R("Sales_Stock"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             if (inCart + 1m > available)
             {
                 MessageBox.Show(T($"الكمية المتاحة من «{product.Name}» هي {available:0.##} فقط، وقد أضفتها كلها إلى الفاتورة.", $"Only {available:0.##} of '{product.Name}' are available, and all of them are already on the invoice."),
-                    T("المخزون", "Stock"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                    AppLanguage.R("Sales_Stock"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -524,7 +509,7 @@ namespace UniversalPOS.Desktop.Views
             {
                 if (!_currentSaleId.HasValue) await CreateNewSaleAsync();
 
-                await _addProductToSaleService.ExecuteAsync(_currentSaleId!.Value, product.Barcode, 1m);
+                await Pos.AddProductAsync(_currentSaleId!.Value, product.Barcode, 1m);
                 await RefreshCartAsync();
             });
         }
@@ -540,8 +525,7 @@ namespace UniversalPOS.Desktop.Views
 
             await ApplyConfiguredTaxAsync(saleId);
 
-            var details = await _getSaleDetailsService.ExecuteAsync(saleId);
-            var sale = await _saleRepository.GetByIdAsync(saleId);
+            var details = await Pos.GetDetailsAsync(saleId);
 
             _cartItems.Clear();
             int index = 1;
@@ -562,7 +546,7 @@ namespace UniversalPOS.Desktop.Views
             CartItems.ItemsSource = _cartItems.ToList();
             EmptyCartText.Visibility = _cartItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
-            UpdateTotals(sale, details.TotalAmount);
+            UpdateTotals(details);
         }
 
         /// <summary>
@@ -573,41 +557,36 @@ namespace UniversalPOS.Desktop.Views
         {
             try
             {
-                await _saleAdjustmentService.ApplyConfiguredTaxAsync(saleId);
+                await Pos.ApplyConfiguredTaxAsync(saleId);
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Trace.WriteLine("Could not apply the configured tax: " + ex);
                 if (_taxWarningShown) return;
                 _taxWarningShown = true;
-                MessageBox.Show(T("تعذر تطبيق إعداد الضريبة على الفاتورة، وستظهر الضريبة صفرًا.", "Could not apply the tax setting to the invoice; tax will show as zero."), T("الضريبة", "Tax"),
+                MessageBox.Show(AppLanguage.R("Sales_CouldNotApplyTheTax"), AppLanguage.R("Sales_Tax"),
                     MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
-        private void UpdateTotals(Sale? sale, decimal fallbackTotal)
+        private void UpdateTotals(SaleDetailsDto details)
         {
-            decimal subtotal = sale?.Subtotal ?? fallbackTotal;
-            decimal discount = sale?.DiscountAmount ?? 0m;
-            decimal tax = sale?.TaxAmount ?? 0m;
-            decimal total = sale?.TotalAmount ?? fallbackTotal;
+            SubtotalText.Text = details.Subtotal.ToString("N2");
+            DiscountText.Text = details.DiscountAmount.ToString("N2");
+            DiscountPercentText.Text = (details.Subtotal > 0m ? details.DiscountAmount / details.Subtotal * 100m : 0m).ToString("0.##") + "%";
 
-            SubtotalText.Text = subtotal.ToString("N2");
-            DiscountText.Text = discount.ToString("N2");
-            DiscountPercentText.Text = (subtotal > 0m ? discount / subtotal * 100m : 0m).ToString("0.##") + "%";
-
-            if (sale?.TaxRate is decimal rate)
+            if (details.TaxRate is decimal rate)
             {
-                string name = string.IsNullOrWhiteSpace(sale.TaxName) ? T("الضريبة", "Tax") : sale.TaxName;
-                VatLabelText.Text = $"{name} ({rate:0.##}%){(sale.TaxIncluded ? T(" - شامل", " - inclusive") : "")}:";
+                string name = string.IsNullOrWhiteSpace(details.TaxName) ? AppLanguage.R("Sales_Tax") : details.TaxName;
+                VatLabelText.Text = $"{name} ({rate:0.##}%){(details.TaxIncluded ? AppLanguage.R("Sales_Inclusive") : "")}:";
             }
             else
             {
-                VatLabelText.Text = T("الضريبة (0%):", "Tax (0%):");
+                VatLabelText.Text = AppLanguage.R("Sales_Tax0");
             }
 
-            VatText.Text = tax.ToString("N2");
-            TotalText.Text = total.ToString("N2");
+            VatText.Text = details.TaxAmount.ToString("N2");
+            TotalText.Text = details.TotalAmount.ToString("N2");
         }
 
         // =========================================================
@@ -621,7 +600,7 @@ namespace UniversalPOS.Desktop.Views
             decimal available = StockOf(item.ProductId);
             if (item.Quantity + 1m > available)
             {
-                MessageBox.Show(T($"الكمية المتاحة من «{item.Name}» هي {available:0.##} فقط.", $"Only {available:0.##} of '{item.Name}' are available."), T("المخزون", "Stock"),
+                MessageBox.Show(T($"الكمية المتاحة من «{item.Name}» هي {available:0.##} فقط.", $"Only {available:0.##} of '{item.Name}' are available."), AppLanguage.R("Sales_Stock"),
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -635,7 +614,7 @@ namespace UniversalPOS.Desktop.Views
 
             if (item.Quantity <= 1m)
             {
-                MessageBox.Show(T("استخدم زر الحذف لإزالة المنتج من الفاتورة.", "Use the delete button to remove the product from the invoice."), T("تعديل الكمية", "Edit quantity"),
+                MessageBox.Show(AppLanguage.R("Sales_UseTheDeleteButtonTo"), AppLanguage.R("PurchaseOrderDetails_EditQuantity"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -649,13 +628,7 @@ namespace UniversalPOS.Desktop.Views
             {
                 if (!_currentSaleId.HasValue) return;
 
-                var sale = await _saleRepository.GetByIdAsync(_currentSaleId.Value)
-                    ?? throw new InvalidOperationException(T("الفاتورة غير موجودة.", "The invoice was not found."));
-                var saleItem = sale.Items.FirstOrDefault(x => x.ProductId == item.ProductId)
-                    ?? throw new InvalidOperationException(T("المنتج غير موجود في الفاتورة.", "The product is not on the invoice."));
-
-                sale.ChangeItemQuantity(saleItem, newQuantity);
-                await _saleRepository.UpdateAsync(sale);
+                await Pos.ChangeItemQuantityAsync(_currentSaleId.Value, item.ProductId, newQuantity);
                 await RefreshCartAsync();
             });
         }
@@ -668,7 +641,7 @@ namespace UniversalPOS.Desktop.Views
         {
             if (sender is not Button button || button.Tag is not CartItemViewModel item) return;
 
-            var answer = MessageBox.Show(T($"هل تريد حذف {item.Name} من الفاتورة؟", $"Remove {item.Name} from the invoice?"), T("تأكيد الحذف", "Confirm removal"),
+            var answer = MessageBox.Show(T($"هل تريد حذف {item.Name} من الفاتورة؟", $"Remove {item.Name} from the invoice?"), AppLanguage.R("PurchaseOrderDetails_ConfirmRemoval"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (answer != MessageBoxResult.Yes) return;
 
@@ -676,13 +649,7 @@ namespace UniversalPOS.Desktop.Views
             {
                 if (!_currentSaleId.HasValue) return;
 
-                var sale = await _saleRepository.GetByIdAsync(_currentSaleId.Value)
-                    ?? throw new InvalidOperationException(T("الفاتورة غير موجودة.", "The invoice was not found."));
-                var saleItem = sale.Items.FirstOrDefault(x => x.ProductId == item.ProductId);
-                if (saleItem is null) return;
-
-                sale.RemoveItem(saleItem);
-                await _saleRepository.UpdateAsync(sale);
+                await Pos.RemoveItemAsync(_currentSaleId.Value, item.ProductId);
                 await RefreshCartAsync();
             });
         }
@@ -691,7 +658,7 @@ namespace UniversalPOS.Desktop.Views
         {
             if (_cartItems.Count == 0) return;
 
-            var answer = MessageBox.Show(T("هل تريد حذف كل المنتجات من الفاتورة؟", "Remove all products from the invoice?"), T("تفريغ السلة", "Clear cart"),
+            var answer = MessageBox.Show(AppLanguage.R("Sales_RemoveAllProductsFromThe"), AppLanguage.R("Sales_ClearCart"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (answer != MessageBoxResult.Yes) return;
 
@@ -699,24 +666,20 @@ namespace UniversalPOS.Desktop.Views
             {
                 if (!_currentSaleId.HasValue) return;
 
-                var sale = await _saleRepository.GetByIdAsync(_currentSaleId.Value)
-                    ?? throw new InvalidOperationException(T("الفاتورة غير موجودة.", "The invoice was not found."));
-                foreach (var saleItem in sale.Items.ToList()) sale.RemoveItem(saleItem);
-
-                await _saleRepository.UpdateAsync(sale);
+                await Pos.ClearItemsAsync(_currentSaleId.Value);
                 await RefreshCartAsync();
             });
         }
 
         private async void CancelSale_Click(object sender, RoutedEventArgs e)
         {
-            var answer = MessageBox.Show(T("هل تريد إلغاء هذه الفاتورة والبدء بفاتورة جديدة؟", "Cancel this invoice and start a new one?"), T("إلغاء الفاتورة", "Cancel invoice"),
+            var answer = MessageBox.Show(AppLanguage.R("Sales_CancelThisInvoiceAndStart"), AppLanguage.R("Sales_CancelInvoice"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (answer != MessageBoxResult.Yes) return;
 
             await RunSafelyAsync(async () =>
             {
-                if (_currentSaleId.HasValue) await _cancelSaleService.ExecuteAsync(_currentSaleId.Value);
+                if (_currentSaleId.HasValue) await Pos.CancelAsync(_currentSaleId.Value);
                 await CreateNewSaleAsync();
             });
         }
@@ -731,7 +694,7 @@ namespace UniversalPOS.Desktop.Views
 
             if (!Enum.TryParse(button.Tag?.ToString(), true, out PaymentMethod method))
             {
-                MessageBox.Show(T("وسيلة الدفع غير معروفة.", "Unknown payment method."), T("الدفع", "Payment"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(AppLanguage.R("Sales_UnknownPaymentMethod"), AppLanguage.R("Sales_Payment"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -745,6 +708,7 @@ namespace UniversalPOS.Desktop.Views
             StylePaymentButton(CardButton, CardCheck, method == PaymentMethod.Card);
             StylePaymentButton(InstaPayButton, InstaPayCheck, method == PaymentMethod.InstaPay);
             StylePaymentButton(EWalletButton, EWalletCheck, method == PaymentMethod.EWallet);
+            StylePaymentButton(BankTransferButton, BankTransferCheck, method == PaymentMethod.BankTransfer);
         }
 
         private static void StylePaymentButton(Button button, Border check, bool selected)
@@ -765,42 +729,32 @@ namespace UniversalPOS.Desktop.Views
             {
                 if (!_currentSaleId.HasValue) return;
 
-                var details = await _getSaleDetailsService.ExecuteAsync(_currentSaleId.Value);
+                var details = await Pos.GetDetailsAsync(_currentSaleId.Value);
                 if (details.Items.Count == 0)
                 {
-                    MessageBox.Show(T("أضف منتجات إلى الفاتورة أولاً.", "Add products to the invoice first."), T("الدفع المقسّم", "Split payment"), MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(AppLanguage.R("Sales_AddProductsToTheInvoice"), AppLanguage.R("Sales_SplitPayment"), MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
                 var remaining = details.RemainingAmount;
 
-                var amountText = Interaction.InputBox(
-                    T($"المتبقي: {remaining:N2}\n", $"Remaining: {remaining:N2}\n") + T("أدخل المبلغ الذي ستدفعه بوسيلة الدفع الأولى:", "Enter the amount to pay with the first payment method:"),
-                    T("الدفع المقسّم", "Split payment"),
-                    (remaining / 2m).ToString("0.00", CultureInfo.InvariantCulture));
+                var amountText = PromptWindow.Ask(this, AppLanguage.R("Sales_SplitPayment"),
+                    T($"المتبقي: {remaining:N2}. أدخل المبلغ الذي ستدفعه بوسيلة الدفع الأولى", $"Remaining: {remaining:N2}. Enter the amount to pay with the first payment method"),
+                    AppLanguage.R("Sales_EnterTheAmount"), (remaining / 2m).ToString("0.00", CultureInfo.InvariantCulture),
+                    text => !AmountParser.TryParse(text, out var value) || value <= 0m || value >= remaining
+                        ? AppLanguage.R("Sales_TheFirstAmountMustBe")
+                        : null);
+                if (amountText is null || !AmountParser.TryParse(amountText, out var firstAmount)) return;
 
-                if (!decimal.TryParse(amountText, NumberStyles.Number, CultureInfo.InvariantCulture, out var firstAmount) &&
-                    !decimal.TryParse(amountText, NumberStyles.Number, CultureInfo.CurrentCulture, out firstAmount))
-                {
-                    return;
-                }
-
-                if (firstAmount <= 0 || firstAmount >= remaining)
-                {
-                    MessageBox.Show(T("المبلغ الأول يجب أن يكون أكبر من صفر وأقل من المتبقي.", "The first amount must be greater than zero and less than the remaining balance."), T("الدفع المقسّم", "Split payment"),
-                        MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
-
-                var firstMethod = AskPaymentMethod(T("اختر وسيلة الدفع الأولى", "Choose the first payment method"));
+                var firstMethod = AskPaymentMethod(AppLanguage.R("Sales_ChooseTheFirstPaymentMethod"));
                 if (!firstMethod.HasValue) return;
 
-                var secondMethod = AskPaymentMethod(T("اختر وسيلة الدفع الثانية", "Choose the second payment method"));
+                var secondMethod = AskPaymentMethod(AppLanguage.R("Sales_ChooseTheSecondPaymentMethod"), firstMethod);
                 if (!secondMethod.HasValue) return;
 
                 if (firstMethod.Value == secondMethod.Value)
                 {
-                    MessageBox.Show(T("يجب اختيار وسيلتي دفع مختلفتين.", "Choose two different payment methods."), T("الدفع المقسّم", "Split payment"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(AppLanguage.R("Sales_ChooseTwoDifferentPaymentMethods"), AppLanguage.R("Sales_SplitPayment"), MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -821,7 +775,7 @@ namespace UniversalPOS.Desktop.Views
 
                 var secondAmount = remaining - firstAmount;
 
-                await _registerPaymentService.ExecuteSplitPaymentAsync(
+                await Pos.RegisterSplitPaymentAsync(
                     _currentSaleId.Value, firstAmount, firstMethod.Value,
                     secondAmount, secondMethod.Value, firstProvider, secondProvider);
 
@@ -829,22 +783,17 @@ namespace UniversalPOS.Desktop.Views
             });
         }
 
-        private static PaymentMethod? AskPaymentMethod(string title)
+        private PaymentMethod? AskPaymentMethod(string title, PaymentMethod? exclude = null)
         {
-            var answer = Interaction.InputBox(
-                T("اكتب إحدى القيم التالية بالإنجليزية:\n", "Type one of the following values:\n") + "Cash\nCard\nInstaPay\nEWallet", title, "Cash");
-
-            if (Enum.TryParse(answer, true, out PaymentMethod method)) return method;
-
-            MessageBox.Show(T("وسيلة الدفع غير صحيحة.", "Invalid payment method."), title, MessageBoxButton.OK, MessageBoxImage.Warning);
-            return null;
+            // pick from a list instead of typing an English word
+            var methods = Enum.GetValues<PaymentMethod>().Where(m => m != exclude).ToList();
+            int? index = ChoiceWindow.Ask(this, AppLanguage.R("Sales_SplitPayment"), title, methods.Select(ShiftText.MethodName).ToList());
+            return index is int chosen ? methods[chosen] : null;
         }
 
-        private static string? AskWalletProvider()
-        {
-            var provider = Interaction.InputBox(T("أدخل اسم مزود المحفظة الإلكترونية:", "Enter the e-wallet provider name:"), T("المحفظة الإلكترونية", "E-wallet"), "");
-            return string.IsNullOrWhiteSpace(provider) ? null : provider.Trim();
-        }
+        private string? AskWalletProvider() =>
+            PromptWindow.Ask(this, AppLanguage.R("Sales_EWallet"), AppLanguage.R("Sales_EWalletProviderName"),
+                AppLanguage.R("Sales_EnterTheWalletProviderName"));
 
         // =========================================================
         // COMPLETE PAYMENT
@@ -856,10 +805,10 @@ namespace UniversalPOS.Desktop.Views
             {
                 if (!_currentSaleId.HasValue) return;
 
-                var details = await _getSaleDetailsService.ExecuteAsync(_currentSaleId.Value);
+                var details = await Pos.GetDetailsAsync(_currentSaleId.Value);
                 if (details.Items.Count == 0)
                 {
-                    MessageBox.Show(T("أضف منتجاً واحداً على الأقل قبل إتمام البيع.", "Add at least one product before completing the sale."), T("إتمام البيع", "Complete sale"),
+                    MessageBox.Show(AppLanguage.R("Sales_AddAtLeastOneProduct"), AppLanguage.R("Sales_CompleteSale"),
                         MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
@@ -879,7 +828,7 @@ namespace UniversalPOS.Desktop.Views
                 }
 
                 // The registered payment never exceeds the outstanding balance of the invoice.
-                await _registerPaymentService.ExecuteAsync(_currentSaleId.Value, remaining, _selectedPaymentMethod, walletProvider);
+                await Pos.RegisterPaymentAsync(_currentSaleId.Value, remaining, _selectedPaymentMethod, walletProvider);
 
                 await FinishSaleAndShowInvoiceAsync();
             });
@@ -891,11 +840,20 @@ namespace UniversalPOS.Desktop.Views
             var completedSaleId = _currentSaleId.Value;
 
             // Completes the sale and deducts stock in one transaction.
-            await _completeSaleService.ExecuteAsync(completedSaleId);
+            await Pos.CompleteAsync(completedSaleId);
             _lastCompletedSaleId = completedSaleId;
 
-            var details = await _getSaleDetailsService.ExecuteAsync(completedSaleId);
-            ShowInvoicePreview(details);
+            var details = await Pos.GetDetailsAsync(completedSaleId);
+            try
+            {
+                // The invoice as designed in Settings; printed straight away when automatic printing is on.
+                await ReceiptPrinter.ShowAsync(this, details, autoPrint: true);
+            }
+            catch (Exception ex)
+            {
+                // The sale is already complete; a printing problem must not leave the screen on the finished invoice.
+                MessageBox.Show(Msg(ex), AppLanguage.R("Sales_PrintInvoice"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
 
             await LoadProductsAsync();      // quantities changed
             await CreateNewSaleAsync();
@@ -912,113 +870,21 @@ namespace UniversalPOS.Desktop.Views
                 int? saleId = _cartItems.Count > 0 ? _currentSaleId : _lastCompletedSaleId;
                 if (!saleId.HasValue)
                 {
-                    MessageBox.Show(T("لا توجد فاتورة للطباعة. أضف منتجات أو أتمم عملية بيع أولاً.", "There is no invoice to print. Add products or complete a sale first."), T("طباعة الفاتورة", "Print invoice"),
+                    MessageBox.Show(AppLanguage.R("Sales_ThereIsNoInvoiceTo"), AppLanguage.R("Sales_PrintInvoice"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
-                var details = await _getSaleDetailsService.ExecuteAsync(saleId.Value);
-                ShowInvoicePreview(details);
+                var details = await Pos.GetDetailsAsync(saleId.Value);
+                await ReceiptPrinter.ShowAsync(this, details, autoPrint: false);
             });
         }
-
-        private void ShowInvoicePreview(SaleDetailsDto details)
-        {
-            var document = new FlowDocument
-            {
-                PagePadding = new Thickness(35),
-                FontFamily = new FontFamily("Segoe UI"),
-                FontSize = 14
-            };
-
-            document.Blocks.Add(new Paragraph(new Run("UNIVERSAL POS"))
-            {
-                FontSize = 24, FontWeight = FontWeights.Bold, TextAlignment = TextAlignment.Center
-            });
-            document.Blocks.Add(new Paragraph(new Run($"Invoice #{details.Id}")) { TextAlignment = TextAlignment.Center });
-            document.Blocks.Add(new Paragraph(new Run($"Date: {details.SaleDate}")));
-
-            var table = new Table();
-            table.Columns.Add(new TableColumn { Width = new GridLength(3, GridUnitType.Star) });
-            table.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
-            table.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
-            table.Columns.Add(new TableColumn { Width = new GridLength(1, GridUnitType.Star) });
-
-            var header = new TableRow();
-            header.Cells.Add(CreateCell("Product", true));
-            header.Cells.Add(CreateCell("Qty", true));
-            header.Cells.Add(CreateCell("Price", true));
-            header.Cells.Add(CreateCell("Total", true));
-            var headerGroup = new TableRowGroup();
-            headerGroup.Rows.Add(header);
-            table.RowGroups.Add(headerGroup);
-
-            var rows = new TableRowGroup();
-            foreach (var item in details.Items)
-            {
-                var row = new TableRow();
-                row.Cells.Add(CreateCell(item.ProductName));
-                row.Cells.Add(CreateCell(item.Quantity.ToString("0.###")));
-                row.Cells.Add(CreateCell(item.UnitPrice.ToString("N2")));
-                row.Cells.Add(CreateCell(item.TotalPrice.ToString("N2")));
-                rows.Rows.Add(row);
-            }
-            table.RowGroups.Add(rows);
-            document.Blocks.Add(table);
-
-            document.Blocks.Add(new Paragraph(new Run($"Total: {details.TotalAmount:N2}"))
-            {
-                FontSize = 18, FontWeight = FontWeights.Bold, TextAlignment = TextAlignment.Right,
-                Margin = new Thickness(0, 20, 0, 0)
-            });
-
-            var previewWindow = new Window
-            {
-                Title = $"Invoice #{details.Id}", Width = 750, Height = 650,
-                WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this
-            };
-
-            var panel = new DockPanel();
-            var printButton = new Button
-            {
-                Content = "Print Invoice", Padding = new Thickness(18, 8, 18, 8),
-                Margin = new Thickness(10), HorizontalAlignment = HorizontalAlignment.Right
-            };
-            DockPanel.SetDock(printButton, Dock.Bottom);
-
-            printButton.Click += (_, _) =>
-            {
-                var printDialog = new PrintDialog();
-                if (printDialog.ShowDialog() == true)
-                {
-                    document.PageWidth = printDialog.PrintableAreaWidth;
-                    document.PageHeight = printDialog.PrintableAreaHeight;
-                    printDialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, $"Invoice #{details.Id}");
-                }
-            };
-
-            panel.Children.Add(printButton);
-            panel.Children.Add(new FlowDocumentScrollViewer
-            {
-                Document = document, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(10)
-            });
-
-            previewWindow.Content = panel;
-            previewWindow.ShowDialog();
-        }
-
-        private static TableCell CreateCell(string text, bool isHeader = false) =>
-            new(new Paragraph(new Run(text)))
-            {
-                Padding = new Thickness(5),
-                BorderBrush = Brushes.LightGray,
-                BorderThickness = new Thickness(0, 0, 0, 1),
-                FontWeight = isHeader ? FontWeights.Bold : FontWeights.Normal
-            };
 
         // =========================================================
         // SAFE EXECUTION
         // =========================================================
+
+        private static string Msg(Exception ex) => Api.ApiMode.IsEnabled ? Api.ApiErrors.ToUserMessage(ex) : ErrorMessageMapper.ToUserMessage(ex);
 
         private async Task RunSafelyAsync(Func<Task> operation)
         {
@@ -1031,7 +897,7 @@ namespace UniversalPOS.Desktop.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ErrorMessageMapper.ToUserMessage(ex), T("خطأ", "Error"), MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Msg(ex), AppLanguage.R("Products_Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1083,39 +949,40 @@ namespace UniversalPOS.Desktop.Views
         public static bool IsArabic => AppearanceManager.Current.Language.Equals("ar", StringComparison.OrdinalIgnoreCase);
         public static string T(string arabic, string english) => IsArabic ? arabic : english;
 
-        public static string WindowTitle => T("المبيعات | NexusPOS", "Sales | NexusPOS");
-        public static string Increase => T("زيادة الكمية", "Increase quantity");
-        public static string Decrease => T("إنقاص الكمية", "Decrease quantity");
-        public static string RemoveFromInvoice => T("حذف من الفاتورة", "Remove from invoice");
-        public static string SalesTitle => T("مبيعات", "Sales");
-        public static string AddManual => T("إضافة منتج يدوي", "Add product manually");
-        public static string ScanBarcode => T("مسح باركود", "Scan barcode");
-        public static string AllStatuses => T("جميع الحالات", "All statuses");
-        public static string Available => T("متوفر", "Available");
-        public static string OutOfStockShort => T("غير متوفر", "Out of stock");
-        public static string SearchHint => T("ابحث بالكود أو الباركود أو اسم المنتج...", "Search by code, barcode or product name...");
-        public static string InvoiceItems => T("العناصر المباعة", "Invoice items");
-        public static string ColProduct => T("المنتج", "Product");
-        public static string ColQuantity => T("الكمية", "Qty");
-        public static string ColUnitPrice => T("سعر الوحدة", "Unit price");
-        public static string ColTotal => T("الإجمالي", "Total");
-        public static string EmptyCart => T("لم تتم إضافة أي منتج بعد.", "No products added yet.");
-        public static string Subtotal => T("المجموع الفرعي:", "Subtotal:");
-        public static string Discount => T("الخصم:", "Discount:");
-        public static string Tax => T("الضريبة:", "Tax:");
-        public static string GrandTotal => T("الإجمالي الكلي:", "Grand total:");
-        public static string Products => T("المنتجات", "Products");
-        public static string ProductsHidden => T("المنتجات غير معروضة. اضغط «عرض المنتجات» أو ابحث بالكود أو اسم المنتج أو اختر قسمًا.", "Products are hidden. Press “Show products”, search by code or name, or choose a category.");
-        public static string Categories => T("الأقسام", "Categories");
-        public static string CompleteSale => T("إتمام البيع", "Complete sale");
-        public static string PaymentMethodLabel => T("طريقة الدفع", "Payment method");
-        public static string Cash => T("نقدًا", "Cash");
-        public static string Card => T("بطاقة بنكية", "Bank card");
-        public static string InstaPay => T("محفظة Instapay", "Instapay wallet");
-        public static string EWallet => T("محفظة إلكترونية", "E-wallet");
-        public static string ClearCart => T("تفريغ السلة", "Clear cart");
-        public static string CancelButton => T("إلغاء", "Cancel");
-        public static string SplitPayment => T("دفع مقسّم", "Split payment");
-        public static string PrintInvoice => T("طباعة الفاتورة", "Print invoice");
+        public static string WindowTitle => AppLanguage.R("Sales_SalesNexusPOS");
+        public static string Increase => AppLanguage.R("Sales_IncreaseQuantity");
+        public static string Decrease => AppLanguage.R("Sales_DecreaseQuantity");
+        public static string RemoveFromInvoice => AppLanguage.R("Sales_RemoveFromInvoice");
+        public static string SalesTitle => AppLanguage.R("Reports_Sales");
+        public static string AddManual => AppLanguage.R("Sales_AddProductManually");
+        public static string ScanBarcode => AppLanguage.R("Sales_ScanBarcode");
+        public static string AllStatuses => AppLanguage.R("Products_AllStatuses");
+        public static string Available => AppLanguage.R("Sales_Available");
+        public static string OutOfStockShort => AppLanguage.R("Sales_OutOfStock");
+        public static string SearchHint => AppLanguage.R("Sales_SearchByCodeBarcodeOr");
+        public static string InvoiceItems => AppLanguage.R("Sales_InvoiceItems");
+        public static string ColProduct => AppLanguage.R("ProductAnalysis_Product");
+        public static string ColQuantity => AppLanguage.R("Sales_Qty");
+        public static string ColUnitPrice => AppLanguage.R("PurchaseOrderDetails_UnitPrice");
+        public static string ColTotal => AppLanguage.R("Purchases_Total");
+        public static string EmptyCart => AppLanguage.R("Sales_NoProductsAddedYet");
+        public static string Subtotal => AppLanguage.R("Sales_Subtotal");
+        public static string Discount => AppLanguage.R("Sales_Discount");
+        public static string Tax => AppLanguage.R("Sales_Tax_2");
+        public static string GrandTotal => AppLanguage.R("Sales_GrandTotal");
+        public static string Products => AppLanguage.R("Products_Products_2");
+        public static string ProductsHidden => AppLanguage.R("Sales_ProductsAreHiddenPressShow");
+        public static string Categories => AppLanguage.R("Sales_Categories");
+        public static string CompleteSale => AppLanguage.R("Sales_CompleteSale");
+        public static string PaymentMethodLabel => AppLanguage.R("CloseShift_PaymentMethod");
+        public static string Cash => AppLanguage.R("Sales_Cash");
+        public static string Card => AppLanguage.R("Sales_BankCard");
+        public static string InstaPay => AppLanguage.R("Sales_InstapayWallet");
+        public static string BankTransfer => AppLanguage.R("ShiftText_BankTransfer");
+        public static string EWallet => AppLanguage.R("Sales_EWallet_2");
+        public static string ClearCart => AppLanguage.R("Sales_ClearCart");
+        public static string CancelButton => AppLanguage.R("AccountEditor_Cancel");
+        public static string SplitPayment => AppLanguage.R("Sales_SplitPayment_2");
+        public static string PrintInvoice => AppLanguage.R("Sales_PrintInvoice");
     }
 }

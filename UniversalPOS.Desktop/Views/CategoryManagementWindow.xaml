@@ -1,7 +1,8 @@
 ﻿<Window x:Class="UniversalPOS.Desktop.Views.CategoryManagementWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="إدارة التصنيفات"
+        xmlns:loc="clr-namespace:UniversalPOS.Desktop"
+        Title="{loc:Tr Ui_CategoryManagement}"
         Width="1000"
         Height="700"
         MinWidth="760"
@@ -60,12 +61,12 @@
 
         <!-- Header -->
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="إدارة التصنيفات"
+            <TextBlock Text="{loc:Tr Ui_CategoryManagement}"
                        FontSize="27"
                        FontWeight="Bold"
                        Foreground="#142B48"/>
 
-            <TextBlock Text="إضافة التصنيفات وتعديل بياناتها وإدارة حالتها"
+            <TextBlock Text="{loc:Tr Ui_AddCategoriesEditThemAnd}"
                        FontSize="14"
                        Foreground="#718096"
                        Margin="0,7,0,0"/>
@@ -88,35 +89,35 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Margin="0,0,14,0">
-                    <TextBlock Text="اسم التصنيف *"
+                    <TextBlock Text="{loc:Tr Ui_CategoryName}"
                                Foreground="#142B48"
                                FontWeight="SemiBold"/>
                     <TextBox x:Name="NameTextBox"
                              MaxLength="100"
-                             ToolTip="اكتب اسم التصنيف"/>
+                             ToolTip="{loc:Tr Ui_EnterTheCategoryName}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Margin="0,0,14,0">
-                    <TextBlock Text="كود التصنيف"
+                    <TextBlock Text="{loc:Tr Ui_CategoryCode}"
                                Foreground="#142B48"
                                FontWeight="SemiBold"/>
                     <TextBox x:Name="CodeTextBox"
                              MaxLength="50"
-                             ToolTip="كود اختياري للتصنيف"/>
+                             ToolTip="{loc:Tr Ui_OptionalCategoryCode}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="2"
                             Orientation="Horizontal"
                             VerticalAlignment="Bottom">
-                    <Button Content="إضافة تصنيف"
+                    <Button Content="{loc:Tr Ui_AddCategory}"
                             Style="{StaticResource PrimaryButton}"
                             Click="AddButton_Click"/>
 
-                    <Button Content="حفظ التعديل"
+                    <Button Content="{loc:Tr Ui_SaveChanges}"
                             Style="{StaticResource PrimaryButton}"
                             Click="UpdateButton_Click"/>
 
-                    <Button Content="مسح الحقول"
+                    <Button Content="{loc:Tr Ui_ClearFields}"
                             Style="{StaticResource SecondaryButton}"
                             Click="ClearButton_Click"/>
                 </StackPanel>
@@ -147,23 +148,23 @@
                       SelectionChanged="CategoriesGrid_SelectionChanged">
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="الكود"
+                    <DataGridTextColumn Header="{loc:Tr Ui_Code}"
                                         Binding="{Binding Id}"
                                         Width="70"/>
 
-                    <DataGridTextColumn Header="اسم التصنيف"
+                    <DataGridTextColumn Header="{loc:Tr Ui_CategoryName2}"
                                         Binding="{Binding Name}"
                                         Width="2*"/>
 
-                    <DataGridTextColumn Header="كود التصنيف"
+                    <DataGridTextColumn Header="{loc:Tr Ui_CategoryCode}"
                                         Binding="{Binding Code}"
                                         Width="*"/>
 
-                    <DataGridTextColumn Header="عدد المنتجات"
+                    <DataGridTextColumn Header="{loc:Tr Ui_Products}"
                                         Binding="{Binding ProductCount}"
                                         Width="110"/>
 
-                    <DataGridTemplateColumn Header="الحالة" Width="110">
+                    <DataGridTemplateColumn Header="{loc:Tr Ui_Status}" Width="110">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Border CornerRadius="12"
@@ -178,19 +179,19 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn Header="الإجراءات" Width="190">
+                    <DataGridTemplateColumn Header="{loc:Tr Ui_Actions}" Width="190">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal"
                                             HorizontalAlignment="Center">
-                                    <Button Content="تعديل"
+                                    <Button Content="{loc:Tr Ui_Edit}"
                                             Style="{StaticResource PrimaryButton}"
                                             Padding="10,5"
                                             Margin="2"
                                             Tag="{Binding}"
                                             Click="EditRowButton_Click"/>
 
-                                    <Button Content="تفعيل / تعطيل"
+                                    <Button Content="{loc:Tr Ui_ActivateDeactivate}"
                                             Style="{StaticResource SecondaryButton}"
                                             Padding="8,5"
                                             Margin="2"
@@ -210,7 +211,7 @@
                    Foreground="#64748B"/>
 
         <TextBlock Grid.Row="4"
-                   Text="التصنيفات المرتبطة بمنتجات لا يتم حذفها."
+                   Text="{loc:Tr Ui_CategoriesLinkedToProductsAre}"
                    Foreground="#64748B"
                    Margin="4,8,4,0"/>
     </Grid>

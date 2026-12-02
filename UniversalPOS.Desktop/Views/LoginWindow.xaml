@@ -5,6 +5,7 @@
         Title="NexusPOS - تسجيل الدخول"
         Width="1440" Height="850" MinWidth="900" MinHeight="620"
         WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+        Icon="/Assets/Icons/NexusPOS.ico"
         UseLayoutRounding="True" SnapsToDevicePixels="True" FontFamily="Segoe UI">
 
     <!-- Same palette as the main application: blue #0A74F0, deep blue #0B4FB3, navy #0B2A4F, page #EAF1FA. -->

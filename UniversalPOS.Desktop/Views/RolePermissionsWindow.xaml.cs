@@ -16,7 +16,9 @@ public sealed partial class RolePermissionsWindow : Window
     private static readonly Color Navy = Color.FromRgb(20, 45, 75);
     private static readonly Color Blue = Color.FromRgb(17, 105, 232);
     private static readonly Color Canvas = Color.FromRgb(244, 248, 253);
-    private readonly RolePermissionManagementService _service;
+    private readonly Api.IRolePermissionGateway _service;
+
+    private static string Msg(Exception ex) => Api.ApiMode.IsEnabled ? Api.ApiErrors.ToUserMessage(ex) : ErrorMessageMapper.ToUserMessage(ex);
     private readonly bool _ar = LocalizationManager.Current.LanguageCode.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
     private readonly ComboBox _roles = new() { MinWidth = 260, Height = 38, DisplayMemberPath = "Name", Margin = new Thickness(0, 6, 0, 0) };
     private readonly StackPanel _groups = new();
@@ -26,7 +28,7 @@ public sealed partial class RolePermissionsWindow : Window
     private readonly List<PermissionCheck> _checks = new();
     private IReadOnlyList<RolePermissionGroup> _loadedGroups = Array.Empty<RolePermissionGroup>();
 
-    public RolePermissionsWindow(RolePermissionManagementService service)
+    public RolePermissionsWindow(Api.IRolePermissionGateway service)
     {
         _service = service;
         Title = T("إدارة الأدوار والصلاحيات | NexusPOS", "Role & Permission Management | NexusPOS");
@@ -65,7 +67,7 @@ public sealed partial class RolePermissionsWindow : Window
             if (_roles.Items.Count > 0) _roles.SelectedIndex = 0;
             else { _groups.Children.Clear(); _status.Text = T("لا توجد أدوار يمكنك إدارتها وفق صلاحياتك الحالية.", "No roles are available to manage with your current permissions."); }
         }
-        catch (Exception ex) { _status.Text = ErrorMessageMapper.ToUserMessage(ex); _save.IsEnabled = false; }
+        catch (Exception ex) { _status.Text = Msg(ex); _save.IsEnabled = false; }
     }
 
     private async Task LoadPermissionsAsync()
@@ -88,7 +90,7 @@ public sealed partial class RolePermissionsWindow : Window
             }
             _save.IsEnabled = true; _status.Text = T($"الدور: {role.Name} — عدد الصلاحيات: {_checks.Count}", $"Role: {role.Name} — permissions: {_checks.Count}");
         }
-        catch (Exception ex) { _status.Text = ErrorMessageMapper.ToUserMessage(ex); _save.IsEnabled = false; }
+        catch (Exception ex) { _status.Text = Msg(ex); _save.IsEnabled = false; }
     }
 
     private async Task SaveAsync()
@@ -110,7 +112,7 @@ public sealed partial class RolePermissionsWindow : Window
         }
         catch (Exception ex)
         {
-            _status.Text = ErrorMessageMapper.ToUserMessage(ex);
+            _status.Text = Msg(ex);
             await LoadPermissionsAsync();
         }
         finally { _save.IsEnabled = true; }

@@ -9,7 +9,6 @@ public interface IEmployeeRepository
     Task<IReadOnlyList<DepartmentOption>> GetActiveDepartmentsAsync();
     Task<bool> DepartmentIsActiveAsync(int departmentId);
     Task<IReadOnlyList<EmployeeListRow>> ListAsync();
-    /// <summary>Next free business code in the form EMP-0001, EMP-0002, ...</summary>
     Task<string> GenerateNextCodeAsync();
     Task<bool> UserNameExistsAsync(string userName);
     Task<IReadOnlyList<BranchOption>> GetActiveBranchesAsync();

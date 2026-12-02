@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using UniversalPOS.Application.Authentication;
+using UniversalPOS.Application.Security;
 using UniversalPOS.Desktop.UI;
 
 namespace UniversalPOS.Desktop.Pages;
@@ -13,7 +14,8 @@ public sealed class SettingsPage : UserControl
     public SettingsPage(CurrentUserSession session, Action showMyPermissions)
     {
         var stack = new StackPanel();
-        stack.Children.Add(UiKit.PageTitle("Settings", UiKit.T("الإعدادات", "Settings")));
+        var title = UiKit.PageTitle("Settings", AppLanguage.R("Settings_Settings"));
+        stack.Children.Add(title);
 
         // ---- language
         var language = UiKit.Combo(new[] { "العربية", "English" }, 220);
@@ -26,22 +28,40 @@ public sealed class SettingsPage : UserControl
             AppearanceManager.Current.SetLanguage(language.SelectedIndex == 0 ? "ar" : "en");
         };
         initializing = false;
-        stack.Children.Add(SectionCard(UiKit.T("اللغة", "Language"),
-            UiKit.T("لغة الواجهة واتجاه العرض.", "Interface language and layout direction."), language));
+        stack.Children.Add(SectionCard(AppLanguage.R("Settings_Language"),
+            AppLanguage.R("Settings_InterfaceLanguageAndLayoutDirection"), language));
 
         // ---- account
         var account = new StackPanel();
-        account.Children.Add(Line(UiKit.T("الاسم", "Name"), session.DisplayName ?? string.Empty));
-        account.Children.Add(Line(UiKit.T("اسم المستخدم", "Username"), session.UserName ?? string.Empty));
-        account.Children.Add(Line(UiKit.T("الأدوار", "Roles"), string.Join(", ", session.Roles)));
-        var permissions = UiKit.ActionButton("Shield", UiKit.T("صلاحياتي", "My permissions"), UiKit.Soft, UiKit.Ink, UiKit.B("#C9D9EC"));
+        account.Children.Add(Line(AppLanguage.R("Settings_Name"), session.DisplayName ?? string.Empty));
+        account.Children.Add(Line(AppLanguage.R("Settings_Username"), session.UserName ?? string.Empty));
+        account.Children.Add(Line(AppLanguage.R("Settings_Roles"), string.Join(", ", session.Roles)));
+        var permissions = UiKit.ActionButton("Shield", AppLanguage.R("Settings_MyPermissions"), UiKit.Soft, UiKit.Ink, UiKit.B("#C9D9EC"));
         permissions.HorizontalAlignment = HorizontalAlignment.Left;
         permissions.Margin = new Thickness(0, 12, 0, 0);
         permissions.Click += (_, _) => showMyPermissions();
         account.Children.Add(permissions);
-        stack.Children.Add(SectionCard(UiKit.T("حسابي", "My account"), UiKit.T("بيانات الحساب المسجل دخوله.", "The signed-in account."), account));
+        stack.Children.Add(SectionCard(AppLanguage.R("Settings_MyAccount"), AppLanguage.R("Settings_TheSignedInAccount"), account));
 
-        Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = stack, Padding = new Thickness(0, 0, 4, 0) };
+        var general = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = stack, Padding = new Thickness(0, 0, 4, 0) };
+
+        // The invoice designer is for the people who may change the receipt (Settings.ManageReceipt); everyone else sees the page as before.
+        if (!new PermissionChecker(session).HasPermission(PermissionCodes.Settings.ManageReceipt))
+        {
+            Content = general;
+            return;
+        }
+
+        stack.Children.Remove(title);
+        var tabs = new TabControl { Margin = new Thickness(0, 8, 0, 0) };
+        tabs.Items.Add(new TabItem { Header = UiKit.T("عام", "General"), Content = general });
+        tabs.Items.Add(new TabItem { Header = UiKit.T("بيانات المحل والفاتورة", "Store and invoice"), Content = new InvoiceDesignerView(session.DisplayName) });
+
+        var page = new DockPanel();
+        DockPanel.SetDock(title, Dock.Top);
+        page.Children.Add(title);
+        page.Children.Add(tabs);
+        Content = page;
     }
 
     private static UIElement Line(string label, string value)

@@ -1,5 +1,7 @@
 ﻿
 using UniversalPOS.Application.Abstractions.Repositories;
+using UniversalPOS.Application.Authentication;
+using UniversalPOS.Application.Security;
 using UniversalPOS.Domain.Entities;
 
 namespace UniversalPOS.Application.CashManagement;
@@ -9,12 +11,18 @@ public class OpenCashShiftService
     private readonly IUserRepository _userRepository;
     private readonly IPosTerminalRepository _terminalRepository;
     private readonly ICashShiftRepository _cashShiftRepository;
+    private readonly CurrentUserSession? _session;
+    private readonly PermissionChecker? _permissions;
 
     public OpenCashShiftService(
         IUserRepository userRepository,
         IPosTerminalRepository terminalRepository,
-        ICashShiftRepository cashShiftRepository)
+        ICashShiftRepository cashShiftRepository,
+        CurrentUserSession? session = null,
+        PermissionChecker? permissions = null)
     {
+        _session = session;
+        _permissions = permissions;
         _userRepository = userRepository;
         _terminalRepository = terminalRepository;
         _cashShiftRepository = cashShiftRepository;
@@ -27,6 +35,11 @@ public class OpenCashShiftService
     {
         if (userId <= 0)
             throw new ArgumentOutOfRangeException(nameof(userId));
+
+        // A shift is only ever opened by the signed-in user, for themselves, and only with the permission to open shifts.
+        if (_session is not null && _session.UserId != userId)
+            throw new UnauthorizedAccessException("A shift can only be opened for the signed-in user.");
+        _permissions?.DemandPermission(PermissionCodes.Shifts.Open);
 
         if (terminalId <= 0)
             throw new ArgumentOutOfRangeException(nameof(terminalId));

@@ -51,6 +51,22 @@ public sealed class SettingsService
         });
     }
 
+    public async Task<IReadOnlyList<int>> GetExpiryAlertDaysAsync() => (await _settings.GetAsync()).GetExpiryAlertDays();
+
+    /// <summary>How many days ahead medicines count as "near expiry": from 1 to 5 periods, each 1 to 730 days.</summary>
+    public async Task ConfigureExpiryAlertsAsync(IEnumerable<int> days)
+    {
+        int userId = Demand();
+        await _unitOfWork.ExecuteInTransactionAsync(async () =>
+        {
+            var s = await _settings.GetAsync();
+            string before = s.ExpiryAlertDays;
+            s.ConfigureExpiryAlerts(days, userId);
+            await _audit.AddAsync(new AuditLog(userId, "Settings.ExpiryAlerts", nameof(SystemSetting), s.Id.ToString(),
+                $"before={before}; after={s.ExpiryAlertDays}", null));
+        });
+    }
+
     private int Demand()
     {
         if (!_session.IsAuthenticated || _session.UserId is null)

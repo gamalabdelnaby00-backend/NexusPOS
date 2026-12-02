@@ -12,6 +12,8 @@ public static class ServiceErrors
     public const string ShiftNotOwned = "SHIFT_NOT_OWNED";
     public const string ShiftNotOpen = "SHIFT_NOT_OPEN";
     public const string InsufficientStock = "INSUFFICIENT_STOCK";
+    /// <summary>There is stock, but what is left of it has expired and cannot be sold.</summary>
+    public const string StockExpired = "STOCK_EXPIRED";
     public const string PermissionDenied = "PERMISSION_DENIED";
 
     public static InvalidOperationException Create(string code, string message)

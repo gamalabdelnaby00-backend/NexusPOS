@@ -17,6 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="..\UniversalPOS.Application\UniversalPOS.Application.csproj" />
     <ProjectReference Include="..\UniversalPOS.Domain\UniversalPOS.Domain.csproj" />
+    <ProjectReference Include="..\UniversalPOS.Infrastructure\UniversalPOS.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -19,17 +19,21 @@ namespace UniversalPOS.Desktop
         public PaymentDialog(int saleId, decimal invoiceTotal, decimal paidAmount, RegisterPaymentService registerPaymentService)
         {
             InitializeComponent();
+            FlowDirection = AppLanguage.Direction;
 
             _saleId = saleId;
             _invoiceTotal = invoiceTotal;
             _paidAmount = paidAmount;
             _registerPaymentService = registerPaymentService;
 
-            InvoiceNumberTextBlock.Text = $"Invoice #{saleId}";
-            InvoiceTotalTextBlock.Text = $"{invoiceTotal:N2} EGP";
+            InvoiceNumberTextBlock.Text = string.Format(AppLanguage.R("Pay_InvoiceNo"), saleId);
+            InvoiceTotalTextBlock.Text = string.Format(AppLanguage.R("Pay_Money"), invoiceTotal.ToString("N2"));
 
             PrimaryPaymentMethodComboBox.ItemsSource = Enum.GetValues<PaymentMethod>();
             SecondaryPaymentMethodComboBox.ItemsSource = Enum.GetValues<PaymentMethod>();
+            // The selected value stays the enum; only its displayed name is localized.
+            PrimaryPaymentMethodComboBox.ItemTemplate = MethodTemplate();
+            SecondaryPaymentMethodComboBox.ItemTemplate = MethodTemplate();
             PrimaryPaymentMethodComboBox.SelectionChanged += PrimaryPaymentMethodComboBox_SelectionChanged;
 
             UpdatePaymentInstructions();
@@ -44,6 +48,22 @@ namespace UniversalPOS.Desktop
             SecondaryPaymentAmountTextBox.TextChanged += PaymentAmountTextBox_TextChanged;
 
             UpdateBalance();
+        }
+
+        private sealed class MethodNameConverter : System.Windows.Data.IValueConverter
+        {
+            public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) =>
+                value is PaymentMethod method ? AppLanguage.R("Pay_Method_" + method) : string.Empty;
+
+            public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) =>
+                throw new NotSupportedException();
+        }
+
+        private static DataTemplate MethodTemplate()
+        {
+            var text = new FrameworkElementFactory(typeof(TextBlock));
+            text.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding { Converter = new MethodNameConverter() });
+            return new DataTemplate { VisualTree = text };
         }
 
         private decimal OutstandingBalance => _invoiceTotal - _paidAmount;
@@ -87,10 +107,10 @@ namespace UniversalPOS.Desktop
 
             decimal remaining = OutstandingBalance - firstAmount - secondAmount;
 
-            OutstandingBalanceTextBlock.Text = $"{remaining:N2} EGP";
+            OutstandingBalanceTextBlock.Text = string.Format(AppLanguage.R("Pay_Money"), remaining.ToString("N2"));
             OutstandingBalanceTextBlock.Foreground = remaining < 0 ? System.Windows.Media.Brushes.Red : System.Windows.Media.Brushes.DarkSlateBlue;
 
-            PaymentValidationTextBlock.Text = remaining < 0 ? "Amount exceeds balance." : string.Empty;
+            PaymentValidationTextBlock.Text = remaining < 0 ? AppLanguage.R("Pay_ExceedsBalance") : string.Empty;
         }
 
         private static decimal ParseAmount(string? text)
@@ -103,10 +123,10 @@ namespace UniversalPOS.Desktop
             try
             {
                 if (OutstandingBalance <= 0)
-                    throw new InvalidOperationException("This invoice has no outstanding balance.");
+                    throw new InvalidOperationException(AppLanguage.R("Pay_NoOutstanding"));
 
                 if (PrimaryPaymentMethodComboBox.SelectedItem is not PaymentMethod primaryMethod)
-                    throw new InvalidOperationException("Select the primary payment method.");
+                    throw new InvalidOperationException(AppLanguage.R("Pay_SelectPrimary"));
 
                 decimal primaryAmount = ParseAmount(PrimaryPaymentAmountTextBox.Text);
 
@@ -114,25 +134,25 @@ namespace UniversalPOS.Desktop
 
                 if (primaryMethod == PaymentMethod.EWallet && string.IsNullOrWhiteSpace(primaryWalletProvider))
                 {
-                    throw new InvalidOperationException("Please select a wallet provider.");
+                    throw new InvalidOperationException(AppLanguage.R("Pay_SelectWallet"));
                 }
 
 
                 if (primaryAmount <= 0)
-                    throw new InvalidOperationException("Primary payment amount must be greater than zero.");
+                    throw new InvalidOperationException(AppLanguage.R("Pay_PrimaryPositive"));
 
                 if (primaryAmount > OutstandingBalance)
-                    throw new InvalidOperationException("Payment exceeds the outstanding balance.");
+                    throw new InvalidOperationException(AppLanguage.R("Pay_PaymentExceeds"));
 
                 ConfirmPaymentButton.IsEnabled = false;
 
                 if (EnableSplitPaymentCheckBox.IsChecked == true)
                 {
                     if (SecondaryPaymentMethodComboBox.SelectedItem is not PaymentMethod secondaryMethod)
-                        throw new InvalidOperationException("Select the secondary payment method.");
+                        throw new InvalidOperationException(AppLanguage.R("Pay_SelectSecondary"));
 
                     if (primaryMethod == secondaryMethod)
-                        throw new InvalidOperationException("Select two different payment methods.");
+                        throw new InvalidOperationException(AppLanguage.R("Pay_DifferentMethods"));
 
                     decimal secondaryAmount = ParseAmount(SecondaryPaymentAmountTextBox.Text);
 
@@ -140,15 +160,15 @@ namespace UniversalPOS.Desktop
 
                     if (secondaryMethod == PaymentMethod.EWallet && string.IsNullOrWhiteSpace(secondaryWalletProvider))
                     {
-                        throw new InvalidOperationException("Please select a wallet provider.");
+                        throw new InvalidOperationException(AppLanguage.R("Pay_SelectWallet"));
                     }
 
 
                     if (secondaryAmount <= 0)
-                        throw new InvalidOperationException("Secondary payment amount must be greater than zero.");
+                        throw new InvalidOperationException(AppLanguage.R("Pay_SecondaryPositive"));
 
                     if (primaryAmount + secondaryAmount > OutstandingBalance)
-                        throw new InvalidOperationException("Total payment exceeds the outstanding balance.");
+                        throw new InvalidOperationException(AppLanguage.R("Pay_TotalExceeds"));
 
                     await _registerPaymentService.ExecuteSplitPaymentAsync(_saleId, primaryAmount, primaryMethod, secondaryAmount, secondaryMethod, primaryWalletProvider, secondaryWalletProvider);
                 }
@@ -162,7 +182,7 @@ namespace UniversalPOS.Desktop
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Payment Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(ex.Message, AppLanguage.R("Pay_ErrorTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             finally
             {
@@ -208,33 +228,23 @@ namespace UniversalPOS.Desktop
             switch (method)
             {
                 case PaymentMethod.Cash:
-                    PaymentInstructionsTitle.Text = "Cash Payment";
-                    PaymentInstructionsText.Text =
-                        "Collect the cash from the customer, then confirm the payment.";
+                    PaymentInstructionsTitle.Text = AppLanguage.R("Pay_Cash_Title");
+                    PaymentInstructionsText.Text = AppLanguage.R("Pay_Cash_Text");
                     break;
 
                 case PaymentMethod.Card:
-                    PaymentInstructionsTitle.Text = "Card Payment";
-                    PaymentInstructionsText.Text =
-                        "1. Enter the invoice amount on the POS terminal.\n" +
-                        "2. Let the customer use their card.\n" +
-                        "3. Verify that the transaction succeeded before confirming here.";
+                    PaymentInstructionsTitle.Text = AppLanguage.R("Pay_Card_Title");
+                    PaymentInstructionsText.Text = AppLanguage.R("Pay_Card_Text");
                     break;
 
                 case PaymentMethod.InstaPay:
-                    PaymentInstructionsTitle.Text = "InstaPay Transfer";
-                    PaymentInstructionsText.Text =
-                        "1. Show the store's verified payment details or QR code.\n" +
-                        "2. The customer completes the transfer.\n" +
-                        "3. Verify receipt before confirming payment.";
+                    PaymentInstructionsTitle.Text = AppLanguage.R("Pay_Insta_Title");
+                    PaymentInstructionsText.Text = AppLanguage.R("Pay_Insta_Text");
                     break;
 
                 case PaymentMethod.EWallet:
-                    PaymentInstructionsTitle.Text = "Electronic Wallet";
-                    PaymentInstructionsText.Text =
-                        "1. Select the customer's wallet provider below.\n" +
-                        "2. Follow the provider's payment instructions.\n" +
-                        "3. Verify receipt before confirming payment.";
+                    PaymentInstructionsTitle.Text = AppLanguage.R("Pay_Wallet_Title");
+                    PaymentInstructionsText.Text = AppLanguage.R("Pay_Wallet_Text");
                     break;
             }
         }

@@ -15,14 +15,17 @@ public sealed class RegisterCashMovementService
     private readonly IUnitOfWork _unitOfWork;
     private readonly CurrentUserSession _session;
     private readonly PermissionChecker _permissions;
+    private readonly IShiftManagementRepository? _management;
 
     public RegisterCashMovementService(
         ICashShiftRepository shifts,
         IAuditLogRepository audit,
         IUnitOfWork unitOfWork,
         CurrentUserSession session,
-        PermissionChecker permissions)
+        PermissionChecker permissions,
+        IShiftManagementRepository? management = null)
     {
+        _management = management;
         _shifts = shifts;
         _audit = audit;
         _unitOfWork = unitOfWork;
@@ -61,6 +64,8 @@ public sealed class RegisterCashMovementService
             if (shift.UserId != actorId)
             {
                 _permissions.DemandPermission(PermissionCodes.CashMovements.ViewAll);
+                // ...and only for a shift of a branch the user may see
+                await ShiftBranchGuard.EnsureAsync(_management, _permissions, actorId, shift.Id);
             }
 
             if (shift.Status != CashShiftStatus.Open)

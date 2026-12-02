@@ -1,7 +1,8 @@
 ﻿<Window x:Class="UniversalPOS.Desktop.PaymentDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Process Payment | NexusPOS"
+        xmlns:loc="clr-namespace:UniversalPOS.Desktop"
+        Title="{loc:Tr Pay_WindowTitle}"
         Height="610"
         Width="520"
         MinHeight="610"
@@ -46,12 +47,12 @@
 
         <!-- Header -->
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="Process Payment"
+            <TextBlock Text="{loc:Tr Pay_Title}"
                        FontSize="25"
                        FontWeight="Bold"
                        Foreground="#172B4D"/>
 
-            <TextBlock Text="Select payment method and enter the amount"
+            <TextBlock Text="{loc:Tr Pay_Subtitle}"
                        FontSize="13"
                        Foreground="#64748B"
                        Margin="0,5,0,0"/>
@@ -70,7 +71,7 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="INVOICE TOTAL"
+                    <TextBlock Text="{loc:Tr Pay_InvoiceTotal}"
                                FontSize="11"
                                FontWeight="SemiBold"
                                Foreground="#CBD5E1"/>
@@ -101,7 +102,7 @@
                       VerticalScrollBarVisibility="Auto">
             <StackPanel>
 
-                <TextBlock Text="Primary Payment Method"
+                <TextBlock Text="{loc:Tr Pay_PrimaryMethod}"
                            Style="{StaticResource FieldLabelStyle}"/>
 
                 <ComboBox x:Name="PrimaryPaymentMethodComboBox"
@@ -114,7 +115,7 @@
 
                     <StackPanel>
                         <TextBlock x:Name="PaymentInstructionsTitle"
-                   Text="Payment Instructions"
+                   Text="{loc:Tr Pay_Instructions}"
                    FontSize="18"
                    FontWeight="Bold"
                    Margin="0,0,0,8"/>
@@ -127,13 +128,13 @@
        HorizontalAlignment="Left"
        Margin="0,0,0,10"/>
 
-                        <TextBlock x:Name="PaymentInstructionsText" Text="Select a payment method to see the instructions." TextWrapping="Wrap" FontSize="14"/>
+                        <TextBlock x:Name="PaymentInstructionsText" Text="{loc:Tr Pay_SelectMethodHint}" TextWrapping="Wrap" FontSize="14"/>
 
                         <StackPanel x:Name="WalletProviderPanel"
             Visibility="Collapsed"
             Margin="0,12,0,0">
 
-                            <TextBlock Text="Select Wallet Provider"
+                            <TextBlock Text="{loc:Tr Pay_SelectWalletProvider}"
                FontSize="14"
                FontWeight="SemiBold"
                Margin="0,0,0,6"/>
@@ -153,7 +154,7 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Primary Payment Amount"
+                <TextBlock Text="{loc:Tr Pay_PrimaryAmount}"
                            Style="{StaticResource FieldLabelStyle}"
                            Margin="0,16,0,7"/>
 
@@ -162,7 +163,7 @@
                          Text="0.00"/>
 
                 <CheckBox x:Name="EnableSplitPaymentCheckBox"
-                          Content="Split payment between two methods"
+                          Content="{loc:Tr Pay_Split}"
                           FontSize="13"
                           FontWeight="SemiBold"
                           Foreground="#334155"
@@ -179,19 +180,19 @@
                         Visibility="Collapsed">
 
                     <StackPanel>
-                        <TextBlock Text="SECONDARY PAYMENT"
+                        <TextBlock Text="{loc:Tr Pay_SecondaryTitle}"
                                    FontSize="11"
                                    FontWeight="Bold"
                                    Foreground="#64748B"
                                    Margin="0,0,0,14"/>
 
-                        <TextBlock Text="Secondary Payment Method"
+                        <TextBlock Text="{loc:Tr Pay_SecondaryMethod}"
                                    Style="{StaticResource FieldLabelStyle}"/>
 
                         <ComboBox x:Name="SecondaryPaymentMethodComboBox"
                                   Style="{StaticResource PaymentComboBoxStyle}"/>
 
-                        <TextBlock Text="Secondary Payment Amount"
+                        <TextBlock Text="{loc:Tr Pay_SecondaryAmount}"
                                    Style="{StaticResource FieldLabelStyle}"
                                    Margin="0,14,0,7"/>
 
@@ -221,7 +222,7 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel>
-                        <TextBlock Text="Outstanding Balance"
+                        <TextBlock Text="{loc:Tr Pay_Outstanding}"
                                    FontSize="12"
                                    Foreground="#64748B"/>
 
@@ -251,7 +252,7 @@
                     <ColumnDefinition Width="1.5*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Content="Cancel"
+                <Button Content="{loc:Tr Pay_Cancel}"
                         Height="44"
                         IsCancel="True"
                         FontSize="14"
@@ -263,7 +264,7 @@
 
                 <Button x:Name="ConfirmPaymentButton"
                         Grid.Column="2"
-                        Content="Confirm Payment"
+                        Content="{loc:Tr Pay_Confirm}"
                         Height="44"
                         FontSize="14"
                         FontWeight="SemiBold"
